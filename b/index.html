@@ -1,0 +1,2136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B1917">
+<meta name="color-scheme" content="dark">
+<title>Kadro — концепт B «Студия»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@500..900&family=Sofia+Sans:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1B1917; --panel:#211E1B; --raised:#2A2622; --raised-2:#332E29;
+  --line:#38332D; --line-2:#4C463E;
+  --text:#EFE9DE; --muted:#A79E90; --dim:#948B7C;
+  --accent:#F7B500; --accent-ink:#1B1917; --accent-soft:rgba(247,181,0,.13); --accent-line:rgba(247,181,0,.55);
+  --screen:#131110;
+  --f:"Sofia Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fc:"Sofia Sans Condensed","Sofia Sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --rail:88px; --pw:392px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--text);font:400 14px/1.45 var(--f);display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation;-webkit-user-select:none;user-select:none;text-align:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vh{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0;border:0}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.ic.fill{fill:currentColor;stroke:none}
+.bolt{width:.85em;height:.85em;fill:currentColor;stroke:none;vertical-align:-.06em}
+.num{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.m-only{display:none}
+
+/* mode visibility */
+body[data-mode=photo] [data-for]:not([data-for~=photo]),
+body[data-mode=video] [data-for]:not([data-for~=video]),
+body[data-mode=face] [data-for]:not([data-for~=face]),
+body[data-mode=series] [data-for]:not([data-for~=series]){display:none!important}
+
+/* concept strip */
+.concept{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:6px 16px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line)}
+.concept b{color:var(--text);font-weight:600}
+.concept nav{display:flex;gap:16px;margin-left:auto}
+.concept a{text-decoration:none;color:var(--muted);padding:2px 0}
+.concept a[aria-current]{color:var(--accent)}
+
+/* app shell */
+.app{flex:1;min-height:0;display:grid;grid-template-columns:var(--rail) var(--pw) minmax(0,1fr);grid-template-rows:56px minmax(0,1fr)}
+.top{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding-right:16px;border-bottom:1px solid var(--line)}
+.logo{width:var(--rail);display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;font:800 21px/1 var(--fc);letter-spacing:.01em}
+.logo svg{width:24px;height:24px}
+.top-mid{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
+.top-mid b{color:var(--text);font-weight:600}
+.bal{margin-left:auto;display:flex;align-items:center;gap:2px;height:38px;padding:0 4px 0 14px;border:1px solid var(--line);border-radius:999px}
+.bal-n{display:flex;align-items:center;gap:4px;font:700 16px/1 var(--fc);padding-right:10px}
+.bal-n .bolt{color:var(--accent)}
+.bal button{height:30px;padding:0 12px;border-radius:999px;background:var(--raised-2);font-weight:600;font-size:13px}
+.me{width:38px;height:38px;border-radius:50%;overflow:hidden;border:1px solid var(--line-2)}
+.me svg{width:100%;height:100%}
+
+/* rail */
+.rail{display:flex;flex-direction:column;gap:4px;padding:12px 10px;border-right:1px solid var(--line)}
+.rail button{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px 10px;border-radius:8px;color:var(--muted);font:600 12.5px/1.1 var(--fc);text-align:center;transition:background .15s,color .15s}
+.rail button .ic{width:22px;height:22px}
+.rail button[aria-pressed=true]{color:var(--text);background:var(--raised)}
+.rail button[aria-pressed=true] .ic{color:var(--accent)}
+.rail button[aria-pressed=true]::before{content:"";position:absolute;left:-10px;top:12px;bottom:12px;width:3px;border-radius:0 2px 2px 0;background:var(--accent)}
+.rail .rail-lib{margin-top:auto;border-top:1px solid var(--line);border-radius:0 0 8px 8px;padding-top:14px}
+
+/* panel */
+.panel{display:flex;flex-direction:column;min-height:0;background:var(--panel);border-right:1px solid var(--line)}
+.panel-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px 20px 28px}
+.panel-foot{flex:none;padding:12px 20px 14px;border-top:1px solid var(--line);background:var(--panel)}
+.segbar{display:none}
+.mode-head h1{font:800 44px/.92 var(--fc);letter-spacing:-.005em}
+.mode-head p{margin-top:8px;color:var(--muted);max-width:34ch}
+.promo{display:flex;align-items:center;gap:10px;margin-top:16px;padding:9px 12px;border-radius:6px;background:var(--raised);box-shadow:inset 3px 0 0 var(--accent);font-size:13.5px}
+.promo .ic{color:var(--accent);width:18px;height:18px}
+.promo b{font-weight:600}
+.promo small{margin-left:auto;color:var(--muted);font-size:12.5px}
+.blk{margin-top:24px}
+.blk-h{display:flex;align-items:baseline;gap:10px;margin-bottom:9px}
+.blk-h h2,.blk-h label{font:700 16px/1.2 var(--fc);letter-spacing:.005em}
+.blk-h .aux{color:var(--muted);font-size:12.5px}
+.blk-h .lnk{margin-left:auto}
+.lnk{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:12.5px;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px;padding:4px 0}
+.lnk .ic{width:15px;height:15px}
+
+/* upload slots */
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slotw{position:relative;min-width:0}
+.slot{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:88px;padding:10px 12px;border:1px dashed var(--line-2);border-radius:6px;cursor:pointer;color:var(--text);transition:border-color .15s,background .15s}
+.slot .ic{color:var(--muted);margin-bottom:auto}
+.slot b{font-weight:600;font-size:13.5px;margin-top:10px}
+.slot small{color:var(--muted);font-size:12px;line-height:1.3}
+.slot:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.slot-fill{position:absolute;inset:0;display:flex;align-items:flex-end;border-radius:6px;overflow:hidden;background:var(--raised);border:1px solid var(--line-2)}
+.slot-fill img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot-fill .sf-vid{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}
+.slot-fill span{position:relative;flex:1;min-width:0;padding:16px 8px 6px;font-size:12px;font-weight:600;background:linear-gradient(transparent,rgba(19,17,16,.88));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot-x{position:absolute;top:4px;right:4px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:rgba(19,17,16,.8);color:var(--text)}
+.slot-x .ic{width:16px;height:16px}
+
+/* face choice */
+.faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.face{position:relative;display:block;cursor:pointer;min-width:0}
+.face-b{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 9px;border:1px solid var(--line);border-radius:8px;text-align:center;height:100%}
+.face-b svg.av{width:44px;height:44px;border-radius:50%}
+.face-b b{font:600 12.5px/1.15 var(--fc)}
+.face-b small{display:flex;align-items:center;gap:3px;font-size:11.5px;color:var(--muted);line-height:1.2}
+.face-b small .ic{width:12px;height:12px;color:var(--accent)}
+.face input:checked + .face-b{border-color:var(--accent-line);background:var(--accent-soft)}
+.face input:focus-visible + .face-b{outline:2px solid var(--accent);outline-offset:2px}
+.face-add{border-style:dashed;color:var(--muted);justify-content:center;width:100%}
+.face-add .ic{width:22px;height:22px}
+.rules{margin-top:10px;padding:12px 14px;border-radius:6px;background:var(--raised);font-size:13px;line-height:1.4}
+.rules p{display:flex;gap:9px}
+.rules p + p{margin-top:7px}
+.rules .ic{width:17px;height:17px;margin-top:1px}
+.rules .ok{color:var(--accent)}
+.rules .no{color:var(--muted)}
+.rules em{font-style:normal;color:var(--muted)}
+
+/* prompt */
+.pf{position:relative;border:1px solid var(--line-2);border-radius:8px;background:var(--bg);transition:border-color .15s}
+.pf:focus-within{border-color:var(--accent-line)}
+.pf-wrap{position:relative}
+.pf-back,.pf-in{font:400 15px/1.5 var(--f);padding:12px 14px 6px;margin:0;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal}
+.pf-back{position:absolute;inset:0;color:transparent;pointer-events:none;overflow:hidden}
+.pf-back mark{color:transparent;background:var(--accent-soft);border-radius:3px;box-shadow:0 0 0 1px var(--accent-line)}
+.pf-in{position:relative;display:block;width:100%;min-height:112px;max-height:240px;resize:none;background:transparent;border:0;outline:0;color:var(--text);overflow-y:auto}
+.pf-in::placeholder{color:var(--dim)}
+.pf-bar{display:flex;align-items:center;gap:8px;padding:4px 8px 8px 8px}
+.chipbtn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:6px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--text)}
+.chipbtn .ic{width:16px;height:16px;color:var(--muted)}
+.pf-hint{color:var(--muted);font-size:12px;margin-left:auto}
+.pf.flash{animation:flash .9s var(--ease)}
+@keyframes flash{0%{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}100%{box-shadow:0 0 0 0 transparent}}
+.idea{position:relative;border:1px solid var(--line-2);border-radius:8px;background:var(--bg)}
+.idea:focus-within{border-color:var(--accent-line)}
+.idea .pf-back,.idea .pf-in{white-space:pre;overflow:hidden;padding:12px 14px}
+.idea .pf-in{min-height:0;height:48px}
+.mpop{position:absolute;left:8px;right:8px;top:calc(100% + 4px);z-index:30;padding:4px;border-radius:8px;background:var(--raised-2);border:1px solid var(--line-2);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.mpop button{display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;width:100%;padding:6px 8px;border-radius:6px;text-align:left}
+.mpop button svg{grid-row:1/3;width:30px;height:30px;border-radius:50%}
+.mpop button span{font-size:13.5px}
+.mpop button b{font-weight:700;color:var(--accent)}
+.mpop button small{color:var(--muted);font-size:12px}
+.mpop button[aria-selected=true]{background:var(--line)}
+.mn{color:var(--accent);font-weight:600}
+
+/* params */
+.psum{display:none}
+.params{margin-top:22px;border-bottom:1px solid var(--line)}
+.prm{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.prm-l{font-size:13px;color:var(--muted);line-height:1.2}
+.segs{display:flex;flex-wrap:wrap;gap:4px}
+.seg{position:relative;display:inline-flex}
+.seg span{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 10px;border-radius:6px;border:1px solid var(--line);font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.seg input:checked + span{color:var(--text);border-color:var(--accent-line);background:var(--accent-soft)}
+.seg input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.arg{display:inline-block;border:1.5px solid currentColor;border-radius:2px}
+.sel{appearance:none;-webkit-appearance:none;width:100%;max-width:240px;height:34px;padding:0 32px 0 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A79E90' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center/15px;font-size:13.5px;cursor:pointer}
+.switch{display:inline-flex;align-items:center;gap:10px;font-size:13px;cursor:pointer}
+.switch input{appearance:none;-webkit-appearance:none;position:relative;width:38px;height:22px;margin:0;border-radius:999px;background:var(--line-2);cursor:pointer;transition:background .18s;flex:none}
+.switch input::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--text);transition:transform .18s var(--ease)}
+.switch input:checked{background:var(--accent)}
+.switch input:checked::after{transform:translateX(16px);background:var(--accent-ink)}
+
+/* presets */
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pre{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--raised);min-width:0}
+.pre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pre::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(19,17,16,.92) 100%);pointer-events:none}
+.pre-t{position:absolute;z-index:1;left:10px;right:10px;bottom:50px;font:700 16px/1.05 var(--fc)}
+.pre-use{position:absolute;z-index:2;left:8px;right:8px;bottom:8px;height:34px;border-radius:5px;background:rgba(27,25,23,.86);border:1px solid rgba(239,233,222,.2);font-weight:600;font-size:13px;text-align:center;transition:background .15s,color .15s}
+.pre-use:active{transform:scale(.97)}
+.pre.own{background:transparent;border:1px dashed var(--line-2);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:14px}
+.pre.own::after{display:none}
+.pre.own .ic{width:24px;height:24px;color:var(--accent)}
+.pre.own .pre-t{position:static;margin-top:12px}
+.pre.own p{color:var(--muted);font-size:12.5px;margin-top:6px;line-height:1.35}
+.pre.own .pre-use{background:var(--raised)}
+
+/* characters (series) */
+.chars{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.char{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;text-align:left;min-width:0}
+.char svg.av{width:38px;height:38px;border-radius:50%;flex:none}
+.char span{display:flex;flex-direction:column;min-width:0}
+.char b{font:600 14px/1.15 var(--fc)}
+.char small{font-size:12px;color:var(--muted)}
+.char[aria-pressed=true]{border-color:var(--accent-line);background:var(--accent-soft)}
+.char[aria-pressed=true] small{color:var(--text)}
+.char.add{border-style:dashed;color:var(--muted)}
+.char.add .ic{width:22px;height:22px}
+.row-tools{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.picks{display:grid;gap:12px}
+.pick-l{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-bottom:6px}
+.pick-l .ic{width:16px;height:16px}
+
+/* footer */
+.qrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.qopt{position:relative;display:block;cursor:pointer}
+.qopt span{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;height:48px;padding:0 12px;border:1px solid var(--line);border-radius:7px}
+.qopt b{font:700 15px/1 var(--fc)}
+.qopt small .bolt{color:var(--accent)}
+.qopt small{font-size:12px;color:var(--muted)}
+.qopt input:checked + span{border-color:var(--accent-line);background:var(--accent-soft)}
+.qopt input:checked + span small{color:var(--text)}
+.qopt input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.foot-row{display:flex;gap:8px}
+.pbtn{display:none}
+.create{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font:800 19px/1 var(--fc);letter-spacing:.01em;transition:transform .12s var(--ease),filter .15s}
+.create:active{transform:scale(.985)}
+.create[aria-disabled=true]{filter:saturate(.4) brightness(.8);cursor:progress}
+.create .ic{width:19px;height:19px}
+.create .cst{display:inline-flex;align-items:center;gap:3px}
+.foot-meta{display:flex;justify-content:space-between;gap:12px;margin-top:9px;font-size:12.5px;color:var(--muted)}
+.foot-meta .bolt{color:var(--accent)}
+.refund{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.35}
+
+/* canvas */
+.canvas{min-width:0;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth}
+.stage-wrap{display:grid;grid-template-columns:minmax(0,1fr) 288px;border-bottom:1px solid var(--line)}
+.stage{min-width:0;padding:16px 20px 16px}
+.vf{position:relative;height:clamp(340px,54vh,620px);background:var(--screen);border-radius:4px;overflow:hidden}
+.frame{position:absolute;left:50%;top:50%;width:320px;height:400px;transform:translate(-50%,-50%);background:#0E0D0B;transition:width .55s var(--ease),height .55s var(--ease)}
+.fm{position:absolute;inset:0;overflow:hidden}
+.fm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .9s var(--ease),opacity .6s var(--ease)}
+.fm img.sc{opacity:0}
+.fm img.sc.on{opacity:1}
+.sketch{filter:grayscale(1) contrast(1.25) brightness(.62)}
+.c{position:absolute;width:18px;height:18px;border:2px solid var(--accent);pointer-events:none;z-index:3}
+.c-tl{left:-7px;top:-7px;border-right:0;border-bottom:0}
+.c-tr{right:-7px;top:-7px;border-left:0;border-bottom:0}
+.c-bl{left:-7px;bottom:-7px;border-right:0;border-top:0}
+.c-br{right:-7px;bottom:-7px;border-left:0;border-top:0}
+.thirds{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:
+  linear-gradient(90deg,transparent calc(33.333% - .5px),rgba(239,233,222,.14) calc(33.333% - .5px),rgba(239,233,222,.14) calc(33.333% + .5px),transparent calc(33.333% + .5px),transparent calc(66.666% - .5px),rgba(239,233,222,.14) calc(66.666% - .5px),rgba(239,233,222,.14) calc(66.666% + .5px),transparent calc(66.666% + .5px)),
+  linear-gradient(180deg,transparent calc(33.333% - .5px),rgba(239,233,222,.14) calc(33.333% - .5px),rgba(239,233,222,.14) calc(33.333% + .5px),transparent calc(33.333% + .5px),transparent calc(66.666% - .5px),rgba(239,233,222,.14) calc(66.666% - .5px),rgba(239,233,222,.14) calc(66.666% + .5px),transparent calc(66.666% + .5px))}
+.frame.guides .thirds{opacity:1}
+.fstate{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px;text-align:center;pointer-events:none}
+.fstate b{font:700 20px/1.1 var(--fc)}
+.fstate span{color:var(--muted);font-size:13px;max-width:30ch}
+.fstate .act-in{pointer-events:auto;margin-top:8px}
+.fstate.q::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--accent);opacity:.7;animation:scan 2.6s linear infinite}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(var(--fh,400px))}}
+.fstate.run{justify-content:flex-end;align-items:flex-start;text-align:left;background:linear-gradient(transparent 55%,rgba(14,13,11,.7))}
+.fstate.run b{font-size:22px}
+.fbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(239,233,222,.12);z-index:3}
+.fbar i{display:block;height:100%;background:var(--accent);width:0}
+.devmask{position:absolute;inset:0;z-index:2;background:#0E0D0B;transform-origin:bottom;animation:dev 1.15s var(--ease) forwards;pointer-events:none}
+.devmask::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--accent);box-shadow:0 0 18px 2px rgba(247,181,0,.55)}
+@keyframes dev{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+.ai{position:absolute;z-index:3;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;background:rgba(19,17,16,.82);border:1px solid rgba(239,233,222,.22);font-size:12px;font-weight:600;color:var(--text)}
+.ai::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.subt{position:absolute;z-index:3;left:8%;right:8%;bottom:9%;text-align:center;font:600 clamp(14px,2.1vw,19px)/1.3 var(--f);text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.6)}
+.guide{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px dashed var(--accent-line);pointer-events:none;z-index:4;opacity:0;transition:width .55s var(--ease),height .55s var(--ease),opacity .3s}
+.guide.on{opacity:1}
+.guide span{position:absolute;left:-1px;top:-21px;font-size:12px;color:var(--accent);white-space:nowrap}
+.vf-r{position:absolute;z-index:5;font-size:12px;color:var(--muted);display:flex;gap:12px;pointer-events:none;white-space:nowrap}
+.r-tl{left:12px;top:9px}.r-tr{right:12px;top:9px}.r-bl{left:12px;bottom:9px}.r-br{right:12px;bottom:9px}
+.vf-r b{color:var(--text);font-weight:600}
+.comp{position:absolute;inset:0}
+.comp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.comp .fig{position:absolute;left:50%;bottom:0;height:74%;width:auto;aspect-ratio:1/1;transform:translateX(-50%);filter:drop-shadow(0 10px 26px rgba(0,0,0,.5))}
+.v1{transform:scale(1.38) translate(7%,6%);filter:saturate(1.18) sepia(.12)}
+.v2{transform:scaleX(-1) scale(1.12);filter:hue-rotate(-12deg) saturate(.92) brightness(1.04)}
+.v3{transform:scale(1.62) translate(-9%,-5%);filter:contrast(1.12) saturate(.72)}
+
+/* player bar */
+.pbar{display:flex;align-items:center;gap:12px;margin-top:10px}
+.pb-play{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--text);color:var(--accent-ink);flex:none}
+.pb-play .ic{width:18px;height:18px}
+.pb-t{font-size:13px;color:var(--muted);min-width:84px}
+.scrub{position:relative;flex:1;height:28px;cursor:pointer;touch-action:none}
+.scrub-segs{position:absolute;left:0;right:0;top:12px;height:4px;display:flex;gap:3px}
+.scrub-segs i{flex:1;background:var(--line-2);border-radius:2px}
+.scrub-fill{position:absolute;left:0;top:12px;height:4px;background:var(--accent);border-radius:2px;pointer-events:none}
+.scrub-head{position:absolute;top:6px;width:2px;height:16px;margin-left:-1px;background:var(--text);pointer-events:none}
+.pb-s{font-size:13px;color:var(--muted);white-space:nowrap}
+
+/* actions */
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.act{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:6px;border:1px solid var(--line);font-weight:600;font-size:13px;transition:background .15s,border-color .15s}
+.act .ic{width:17px;height:17px;color:var(--muted)}
+.act.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.act.pri .ic{color:var(--accent-ink)}
+.act[aria-disabled=true]{opacity:.42;cursor:not-allowed}
+.act:active{transform:scale(.97)}
+
+/* inspector */
+.insp{border-left:1px solid var(--line);padding:18px 18px 20px;min-width:0}
+.insp h2{font:700 16px/1.2 var(--fc);display:flex;align-items:center;gap:8px}
+.insp h2 .ic{width:17px;height:17px;color:var(--accent)}
+.insp .when{color:var(--muted);font-size:12.5px;margin-top:3px}
+.insp .ip{margin-top:12px;font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}
+.insp dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.insp dt{color:var(--muted)}
+.insp dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.insp .ib{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+.insp .empty{color:var(--muted);font-size:13px;margin-top:10px}
+.cast{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.cast span{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 3px;border-radius:999px;background:var(--raised);font-size:12.5px}
+.cast svg{width:22px;height:22px;border-radius:50%}
+
+/* storyboard */
+.sb-desk{padding:16px 20px 18px;border-bottom:1px solid var(--line)}
+.sb-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.sb-h h2{font:800 22px/1 var(--fc)}
+.sb-h .aux{color:var(--muted);font-size:13px}
+.sb-h .sb-tools{margin-left:auto;display:flex;gap:6px}
+.sb-body{display:grid;grid-template-columns:78px minmax(0,1fr);border:1px solid var(--line);border-radius:6px;background:var(--bg);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+.sb-labels{position:sticky;left:0;z-index:4;background:var(--panel);border-right:1px solid var(--line);display:grid;grid-template-rows:24px 1fr 38px 30px;font-size:12px;color:var(--muted)}
+.sb-labels span{display:flex;align-items:center;gap:6px;padding:0 10px;border-top:1px solid var(--line)}
+.sb-labels span:first-child{border-top:0}
+.sb-labels .ic{width:14px;height:14px}
+.lanes{position:relative;display:grid;grid-template-rows:24px 1fr 38px 30px;min-width:calc(var(--n,4) * 168px)}
+.ruler{position:relative;border-bottom:1px solid var(--line);background-image:repeating-linear-gradient(90deg,var(--line-2) 0 1px,transparent 1px 100%);background-size:calc(100% / var(--secs,24)) 6px;background-repeat:repeat-x;background-position:0 100%}
+.ruler span{position:absolute;top:4px;font-size:11.5px;color:var(--muted);padding-left:5px;border-left:1px solid var(--line-2);line-height:1}
+.clips{display:flex;gap:0}
+.clip{position:relative;flex:1 1 0;min-width:0;padding:8px 6px 8px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;scroll-snap-align:start}
+.clip:last-child{border-right:0}
+.clip-th{position:relative;aspect-ratio:16/9;border-radius:3px;overflow:hidden;background:var(--raised)}
+.clip-th img{width:100%;height:100%;object-fit:cover;transition:filter .6s var(--ease)}
+.clip.sketchy .clip-th img{filter:grayscale(1) contrast(1.25) brightness(.6)}
+.clip-n{position:absolute;left:5px;top:5px;min-width:20px;height:20px;padding:0 5px;display:grid;place-items:center;border-radius:3px;background:rgba(19,17,16,.85);font:700 13px/1 var(--fc)}
+.clip-q{position:absolute;right:5px;top:5px;height:20px;padding:0 6px;display:flex;align-items:center;border-radius:3px;background:rgba(19,17,16,.85);font-size:11.5px;color:var(--muted)}
+.clip.final .clip-q{color:var(--accent)}
+.clip-p{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(239,233,222,.15)}
+.clip-p i{display:block;height:100%;width:0;background:var(--accent)}
+.clip-txt{font-size:12.5px;line-height:1.35;overflow-wrap:anywhere;min-height:3.9em}
+.clip-ed{width:100%;min-height:72px;resize:vertical;padding:6px 8px;border-radius:5px;border:1px solid var(--accent-line);background:var(--panel);font-size:13px;line-height:1.35}
+.clip-tools{display:flex;gap:4px;flex-wrap:wrap;margin-top:auto}
+.mini{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--text);text-align:left;line-height:1.15}
+.mini .ic{width:14px;height:14px;color:var(--muted);flex:none}
+.mini.icon{padding:0;width:28px;justify-content:center}
+.mini.hot{border-color:var(--accent-line);color:var(--accent)}
+.mini.hot .ic{color:var(--accent)}
+.mini[disabled]{opacity:.4;cursor:not-allowed}
+.clip.now{background:var(--accent-soft)}
+.clip.now .clip-th{outline:2px solid var(--accent);outline-offset:-2px}
+.lane{position:relative;display:flex;border-top:1px solid var(--line);overflow:hidden}
+.lane .lseg{flex:1;display:flex;align-items:center;padding:0 6px;border-right:1px dashed var(--line)}
+.lane .lseg:last-child{border-right:0}
+.lane svg{width:100%;height:24px}
+.lane-v svg rect{fill:var(--muted)}
+.lane-m svg path{fill:var(--line-2)}
+.lane-tag{position:absolute;left:8px;top:50%;transform:translateY(-50%);height:20px;padding:0 7px;display:flex;align-items:center;border-radius:3px;background:var(--raised-2);font-size:11.5px;color:var(--text);white-space:nowrap}
+.lane.off .lane-tag{color:var(--muted);background:transparent}
+.ph{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--accent);z-index:3;pointer-events:none;left:0}
+.ph::before{content:"";position:absolute;top:0;left:-5px;border:6px solid transparent;border-top-color:var(--accent)}
+
+/* feed */
+.feed{padding:20px 20px 22px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.sec-h h2{font:800 24px/1 var(--fc)}
+.sec-h .aux{color:var(--muted);font-size:13px}
+.sec-h .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:14px;align-items:start;margin-bottom:14px;padding:12px 14px;border:1px solid var(--line);border-radius:6px}
+.howto ol{display:contents;list-style:none;margin:0;padding:0}
+.howto li{display:flex;gap:10px;font-size:13px;line-height:1.35}
+.howto li i{font:800 22px/1 var(--fc);font-style:normal;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.card{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--raised);min-width:0}
+.card.sel{outline:2px solid var(--accent);outline-offset:2px}
+.card-hit{position:absolute;inset:0;z-index:4;border-radius:4px}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .comp .fig{height:70%}
+.badge{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 7px;border-radius:3px;background:rgba(19,17,16,.84);font-size:11.5px;font-weight:600;pointer-events:none}
+.badge .ic{width:13px;height:13px}
+.b-tl{left:6px;top:6px}.b-br{right:6px;bottom:6px}.b-bl{left:6px;bottom:6px}.b-tr{right:6px;top:6px}
+.badge.ai2::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.badge.dr{color:var(--muted)}
+.card.q{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:10px;background:var(--panel);border:1px dashed var(--line-2)}
+.card.q .qic{position:absolute;left:10px;top:10px;color:var(--muted)}
+.card.q .qic .ic{width:18px;height:18px}
+.card.q img{filter:blur(14px) saturate(0) brightness(.5);transform:scale(1.15)}
+.q-t{position:relative;z-index:2;font:700 15px/1.15 var(--fc)}
+.q-p{position:relative;z-index:2;font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.q-bar{position:relative;z-index:2;height:3px;border-radius:2px;background:var(--line-2);overflow:hidden}
+.q-bar i{display:block;height:100%;width:0;background:var(--accent)}
+.notify{position:relative;z-index:5;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 9px;border-radius:5px;border:1px solid var(--line-2);background:rgba(27,25,23,.85);font-size:12px;font-weight:600;text-align:left;line-height:1.15}
+.notify .ic{width:14px;height:14px;color:var(--muted);flex:none}
+.notify[aria-pressed=true]{border-color:var(--accent-line);color:var(--accent)}
+.notify[aria-pressed=true] .ic{color:var(--accent)}
+.card.failed{display:flex;flex-direction:column;justify-content:flex-end;padding:10px;background:var(--panel);border:1px solid var(--line)}
+.card.failed b{font:700 15px/1.15 var(--fc)}
+.card.failed span{font-size:12px;color:var(--muted);line-height:1.3;margin-top:4px}
+
+/* library */
+.lib{padding:22px 20px 48px;border-top:1px solid var(--line)}
+.lib .sel{max-width:200px;height:34px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.filters .seg span{height:34px}
+.lib-list{list-style:none;margin:0;padding:0}
+.lr{display:grid;grid-template-columns:56px minmax(0,1fr) 128px 196px 112px auto;align-items:center;gap:14px;padding:9px 0;border-top:1px solid var(--line)}
+.lr-th{position:relative;width:56px;height:56px;border-radius:4px;overflow:hidden;background:var(--raised)}
+.lr-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lr-th .comp .fig{height:72%}
+.lr-main{min-width:0}
+.lr-p{font-size:13.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.lr-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.lr-mode{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
+.lr-mode .ic{width:16px;height:16px}
+.lr-st{font-size:13px;display:flex;align-items:flex-start;gap:6px;line-height:1.3}
+.lr-st .ic{width:15px;height:15px;margin-top:1px}
+.lr-st.done .ic{color:var(--accent)}
+.lr-st.failed{color:var(--muted)}
+.lr-when{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lr-acts{display:flex;gap:4px}
+.ibtn{width:34px;height:34px;display:grid;place-items:center;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.ibtn .ic{width:17px;height:17px}
+.ibtn[aria-pressed=true]{color:var(--accent);border-color:var(--accent-line)}
+.ibtn[aria-pressed=true] .ic{fill:currentColor}
+.lib-empty{padding:28px 0;color:var(--muted);border-top:1px solid var(--line)}
+.lib-empty b{display:block;color:var(--text);font:700 18px/1.2 var(--fc);margin-bottom:4px}
+
+/* overlays */
+.toast{position:fixed;z-index:80;left:0;right:0;margin-inline:auto;width:max-content;bottom:28px;display:flex;align-items:center;gap:12px;max-width:min(560px,calc(100vw - 24px));padding:11px 14px 11px 16px;border-radius:8px;background:var(--text);color:var(--accent-ink);font-size:14px;font-weight:500;box-shadow:0 18px 50px rgba(0,0,0,.5);transform:translateY(16px);opacity:0;pointer-events:none;transition:transform .28s var(--ease),opacity .2s}
+.toast.on{transform:none;opacity:1;pointer-events:auto}
+.toast button{flex:none;height:32px;padding:0 12px;border-radius:6px;background:var(--accent-ink);color:var(--text);font-weight:600;font-size:13px}
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(10,9,8,.6);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:61;left:0;right:0;bottom:0;max-height:86dvh;display:flex;flex-direction:column;background:var(--panel);border-radius:14px 14px 0 0;border-top:1px solid var(--line-2);transform:translateY(105%);transition:transform .34s var(--ease);padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden}
+.sheet.open{transform:none;visibility:visible}
+.sheet.dragging{transition:none}
+.sheet-grab{display:flex;justify-content:center;padding:10px 0 6px;touch-action:none;cursor:grab}
+.sheet-grab span{width:42px;height:4px;border-radius:2px;background:var(--line-2)}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 16px 10px;touch-action:none}
+.sheet-h h2{font:800 24px/1 var(--fc)}
+.sheet-done{height:44px;padding:0 18px;border-radius:8px;background:var(--raised-2);font-weight:600}
+.sheet-b{overflow-y:auto;overscroll-behavior:contain;padding:0 16px 18px}
+.sheet-b .params{margin-top:0;border-bottom:0}
+dialog{max-width:min(460px,calc(100vw - 24px));padding:22px 22px 20px;border-radius:10px;border:1px solid var(--line-2);background:var(--panel);color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(10,9,8,.62)}
+dialog h2{font:800 26px/1 var(--fc);margin-bottom:12px}
+dialog ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:14px;line-height:1.4}
+dialog li{display:flex;gap:10px}
+dialog li .ic{width:17px;height:17px;margin-top:2px;color:var(--muted)}
+dialog li.y .ic{color:var(--accent)}
+.dlg-f{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.btn{height:42px;padding:0 16px;border-radius:7px;font-weight:600;border:1px solid var(--line-2)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.packs{display:grid;gap:6px;margin-top:12px}
+.pack{display:flex;align-items:center;justify-content:space-between;height:50px;padding:0 14px;border-radius:7px;border:1px solid var(--line-2);font-size:15px}
+.pack b{font:700 18px/1 var(--fc);display:flex;align-items:center;gap:3px}
+.pack b .bolt{color:var(--accent)}
+.bonus{margin-top:12px;padding:9px 12px;border-radius:6px;background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent);font-size:13.5px}
+.dlg-note{margin-top:10px;font-size:12.5px;color:var(--muted)}
+.bnav{display:none}
+
+@media (hover:hover) and (pointer:fine){
+  .rail button:hover{color:var(--text);background:var(--raised)}
+  .concept a:hover{color:var(--text);text-decoration:underline}
+  .bal button:hover{background:var(--line-2)}
+  .slot:hover{border-color:var(--muted);background:rgba(239,233,222,.02)}
+  .chipbtn:hover,.act:not([aria-disabled=true]):not(.pri):hover,.mini:not([disabled]):hover,.ibtn:hover,.notify:hover,.btn:not(.pri):hover,.pack:hover{background:var(--raised-2);border-color:var(--line-2)}
+  .seg span:hover{color:var(--text)}
+  .pre:hover .pre-use{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .create:hover,.act.pri:hover,.btn.pri:hover{filter:brightness(1.07)}
+  .char:hover,.face-b:hover{border-color:var(--line-2)}
+  .lnk:hover{color:var(--text)}
+  .card:hover .card-hit{box-shadow:inset 0 0 0 1px rgba(239,233,222,.35)}
+  .mpop button:hover{background:var(--line)}
+}
+
+@media (max-width:1279px){
+  .stage-wrap{grid-template-columns:minmax(0,1fr)}
+  .insp{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px}
+  .insp > *{grid-column:1}
+  .insp dl{grid-column:2;grid-row:1/6;margin:0;padding:0;border:0}
+  .lr{grid-template-columns:56px minmax(0,1fr) 170px auto}
+  .lr-mode,.lr-when{display:none}
+}
+@media (max-width:1099px){
+  :root{--pw:340px;--rail:80px}
+  .howto{grid-template-columns:1fr auto}
+  .howto li{grid-column:1}
+  .howto .lnk{grid-column:2;grid-row:1}
+}
+
+/* phone */
+@media (max-width:899px){
+  body{display:block;height:auto;overflow:visible;min-height:100dvh}
+  .m-only{display:block}
+  .d-only{display:none!important}
+  .concept{padding:6px 12px;gap:2px 14px;font-size:12px}
+  .concept nav{margin-left:0;gap:14px}
+  .app{display:block}
+  .top{position:sticky;top:0;z-index:30;height:56px;padding:0 12px;background:var(--bg);gap:10px}
+  .logo{width:auto;justify-content:flex-start}
+  .top-mid{display:none}
+  .bal{height:44px;padding-left:12px}
+  .bal button{height:34px;width:34px;padding:0;display:grid;place-items:center}
+  .bal button .lbl{display:none}
+  .me{width:44px;height:44px}
+  .rail{display:none}
+  .panel,.canvas{display:none;border:0;background:var(--bg)}
+  .app[data-screen=create] .panel{display:block}
+  .app[data-screen=results] .canvas,.app[data-screen=library] .canvas{display:block}
+  .app[data-screen=results] .lib{display:none}
+  .app[data-screen=library] .stage-wrap,.app[data-screen=library] .feed,.app[data-screen=library] .sb-desk{display:none!important}
+  .canvas{overflow:visible;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .panel-scroll{overflow:visible;padding:0 16px calc(214px + env(safe-area-inset-bottom,0px))}
+  .segbar{position:sticky;top:56px;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:0 -16px 18px;padding:8px 16px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .segbar button{height:44px;border-radius:7px;background:var(--raised);font:600 14px/1.05 var(--fc);color:var(--muted);text-align:center;padding:0 2px}
+  .segbar button[aria-pressed=true]{background:var(--text);color:var(--accent-ink)}
+  .mode-head h1{font-size:40px}
+  .blk{margin-top:22px}
+  .slot{min-height:92px}
+  .pf-back,.pf-in{font-size:16px}
+  .sel{font-size:16px;height:44px;max-width:none}
+  .lnk{min-height:44px}
+  .psum{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;margin-top:14px;padding:8px 12px;border:1px solid var(--line-2);border-radius:8px;text-align:left}
+  .psum .ic{color:var(--muted)}
+  .psum span{display:flex;flex-direction:column;min-width:0;flex:1}
+  .psum b{font:700 15px/1.2 var(--fc)}
+  .psum small{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prm{grid-template-columns:1fr;gap:8px;padding:14px 0}
+  .prm-l{font-size:14px;color:var(--text);font-weight:600}
+  .seg span{height:44px;padding:0 14px;font-size:14px}
+  .switch{min-height:44px;font-size:14px}
+  .pre-use{height:44px}
+  .face-b{padding:12px 4px}
+  .char{min-height:60px}
+  .panel-foot{position:fixed;z-index:25;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));padding:10px 16px;border-top:1px solid var(--line);background:var(--bg)}
+  .qrow{margin-bottom:8px}
+  .qopt span{height:44px}
+  .pbtn{display:grid;place-items:center;width:54px;height:54px;flex:none;border-radius:8px;border:1px solid var(--line-2);background:var(--raised)}
+  .foot-meta{display:none}
+  .stage{padding:12px 16px 14px}
+  .vf{height:min(60svh,520px)}
+  .vf-r{font-size:11.5px;gap:8px}
+  .acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .act{flex-direction:column;justify-content:center;height:auto;min-height:60px;padding:8px 4px;gap:5px;font-size:12px;line-height:1.15;text-align:center}
+  .act .ic{width:19px;height:19px}
+  .pbar{gap:10px}
+  .pb-play{width:44px;height:44px}
+  .pb-s{display:none}
+  .insp{display:block;padding:14px 16px 16px}
+  .insp dl{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+  .feed{padding:18px 16px}
+  .howto{grid-template-columns:1fr;gap:10px}
+  .howto .lnk{grid-column:1;grid-row:auto;justify-self:start}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .card-hit{border-radius:4px}
+  .lib{border-top:0;padding:16px 16px 24px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 10px;padding:0 16px 4px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .filters::-webkit-scrollbar{display:none}
+  .filters .seg span{height:40px}
+  .lib .sel{max-width:none}
+  .lr{grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"th main main" "th st acts";row-gap:4px;column-gap:12px;padding:12px 0}
+  .lib .sec-h .right{margin-left:0;width:100%}
+  .lr-th{grid-area:th;width:64px;height:64px;align-self:start}
+  .lr-main{grid-area:main}
+  .lr-st{grid-area:st}
+  .lr-acts{grid-area:acts;justify-content:flex-end;align-self:end}
+  .lr-st{align-self:center}
+  .lr-acts .ibtn{width:44px;height:44px}
+  .sb{margin:22px -16px 0;padding:0 16px}
+  .sb-h h2{font-size:20px}
+  .sb-h .sb-tools{margin-left:0;width:100%}
+  .sb-body{grid-template-columns:1fr;border-radius:6px}
+  .sb-labels{display:none}
+  .lanes{min-width:calc(var(--n,4) * 212px)}
+  .clip-ed,.clip-txt{font-size:14px}
+  .clip-ed{font-size:16px}
+  .mini{min-height:44px;font-size:13px;padding:4px 10px}
+  .mini.icon{width:44px}
+  .notify{min-height:44px}
+  .slot-x{width:44px;height:44px;top:0;right:0;background:transparent}
+  .slot-x .ic{width:28px;height:28px;padding:6px;border-radius:50%;background:rgba(19,17,16,.85)}
+  .chipbtn{height:44px}
+  .scrub{height:44px}
+  .scrub-segs,.scrub-fill{top:20px}
+  .scrub-head{top:14px}
+  .bal{height:48px;padding-right:2px}
+  .bal button{height:44px;width:44px}
+  .concept a{padding:8px 0}
+  .bnav{position:fixed;z-index:26;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);height:calc(64px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:var(--panel);border-top:1px solid var(--line)}
+  .bnav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);font:600 12.5px/1 var(--fc)}
+  .bnav button[aria-current=page]{color:var(--text)}
+  .bnav button[aria-current=page] .ic{color:var(--accent)}
+  .bnav .bdg{position:absolute;top:8px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font:700 12px/18px var(--fc);text-align:center}
+  .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+  .app[data-screen=results] ~ .toast,.app[data-screen=library] ~ .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+  .sheet .prm{padding:14px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .fstate.q::after{display:none}
+}
+@media (max-width: 760px) { .credit { display: none; } }
+</style>
+</head>
+<body data-mode="photo">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+  <symbol id="i-face" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8 12 3 7 8"/><path d="M12 3v12"/></symbol>
+  <symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4.5" height="16" rx="1"/><rect x="13.5" y="4" width="4.5" height="16" rx="1"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+  <symbol id="i-max" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+  <symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 4l10 8-10 8z"/><path d="M19 5v14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chevr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.38 3.62a1 1 0 0 1 3 3L7.37 18.64a2 2 0 0 1-.86.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.86z"/></symbol>
+  <symbol id="i-square-plus" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 12h8M12 8v8"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-cols" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18M15 3v18"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+</svg>
+
+<div class="concept">
+  <span>Концепт · вариант B «Студия» · рабочее название <b>Kadro</b></span>
+  <span class="credit">Фото-заглушки: Wikimedia Commons, CC0 / общественное достояние</span>
+  <nav aria-label="Варианты концепта">
+    <a href="../index.html">← Все варианты</a>
+    <a href="../a/">Вариант A</a>
+    <a href="../b/" aria-current="page">Вариант B</a>
+    <a href="../c/">Вариант C</a>
+  </nav>
+</div>
+
+<div class="app" id="app" data-screen="create">
+  <header class="top">
+    <a class="logo" href="#" aria-label="Kadro, рабочее название">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 9V2h7M19 2h7v7M26 19v7h-7M9 26H2v-7" stroke="#F7B500" stroke-width="2.6" fill="none"/><path d="M10 7.5v13M10 15l7.5-7.5M12.8 12.4 18 20.5" stroke="#EFE9DE" stroke-width="2.5" fill="none" stroke-linecap="square"/></svg>
+      <span>Kadro</span>
+    </a>
+    <div class="top-mid"><span>Студия</span><span aria-hidden="true">/</span><b id="crumb">Фото</b></div>
+    <div class="bal">
+      <span class="bal-n num" aria-live="polite"><span class="vh">Баланс:</span><span id="balance">240</span><svg class="bolt" aria-hidden="true"><use href="#i-zap"/></svg><span class="vh">кредитов</span></span>
+      <button type="button" id="topupBtn" aria-label="Пополнить баланс"><svg class="ic m-only" style="width:18px;height:18px" aria-hidden="true"><use href="#i-plus"/></svg><span class="lbl">Пополнить</span></button>
+    </div>
+    <button class="me" type="button" id="meBtn" aria-label="Мой образ"></button>
+  </header>
+
+  <nav class="rail" aria-label="Режимы">
+    <button type="button" data-mode="photo" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg>Фото</button>
+    <button type="button" data-mode="video" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg>Видео</button>
+    <button type="button" data-mode="face" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-face"/></svg>Замена лица</button>
+    <button type="button" data-mode="series" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg>Мини-сериал</button>
+    <button type="button" class="rail-lib" id="railLib" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-library"/></svg>Библиотека</button>
+  </nav>
+
+  <section class="panel" id="panel" aria-label="Создание">
+    <div class="panel-scroll" id="panelScroll">
+      <div class="segbar" role="group" aria-label="Режим">
+        <button type="button" data-mode="photo" aria-pressed="true">Фото</button>
+        <button type="button" data-mode="video" aria-pressed="false">Видео</button>
+        <button type="button" data-mode="face" aria-pressed="false">Замена лица</button>
+        <button type="button" data-mode="series" aria-pressed="false">Мини-сериал</button>
+      </div>
+
+      <div class="mode-head">
+        <h1 id="modeTitle">Фото</h1>
+        <p id="modeSub">Из текста или по своему снимку. До четырёх вариантов за раз.</p>
+      </div>
+      <div class="promo" id="promo"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><b>Первая генерация бесплатно</b><small>в любом режиме</small></div>
+
+      <!-- photo uploads -->
+      <div class="blk" data-for="photo">
+        <div class="blk-h"><h2>Своё фото и референсы</h2><button type="button" class="lnk" data-rules>Правила загрузки</button></div>
+        <div class="slots">
+          <div class="slotw" data-slot="photo-own">
+            <label class="slot"><input type="file" class="vh" accept="image/*" data-max="10"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg><b>Своё фото</b><small>Фото · до 10 МБ</small></label>
+          </div>
+          <div class="slotw" data-slot="photo-ref">
+            <label class="slot"><input type="file" class="vh" accept="image/*" data-max="10"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg><b>Референс стиля</b><small>до 3 фото · до 10 МБ</small></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- video uploads -->
+      <div class="blk" data-for="video">
+        <div class="blk-h"><h2>Начальный кадр</h2><span class="aux">необязательно</span><button type="button" class="lnk" data-rules>Правила загрузки</button></div>
+        <div class="slots">
+          <div class="slotw" data-slot="video-start">
+            <label class="slot"><input type="file" class="vh" accept="image/*" data-max="10"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg><b>Загрузить фото</b><small>Фото · до 10 МБ</small></label>
+          </div>
+          <div class="slotw">
+            <button type="button" class="slot" id="startFromGen"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><b>Из моих генераций</b><small>возьмём выбранный кадр</small></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- face -->
+      <div class="blk" data-for="face">
+        <div class="blk-h"><h2>Чьё лицо</h2><span class="aux">только с согласием</span></div>
+        <div class="faces" role="radiogroup" aria-label="Чьё лицо" id="faces"></div>
+      </div>
+      <div class="blk" data-for="face">
+        <div class="blk-h"><h2>Куда вставить</h2><button type="button" class="lnk" data-rules>Правила загрузки</button></div>
+        <div class="slots">
+          <div class="slotw" data-slot="face-target">
+            <label class="slot"><input type="file" class="vh" accept="image/*,video/*" data-max="10" data-max-video="50"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg><b>Фото или видео</b><small>Фото · до 10 МБ<br>Видео · до 50 МБ</small></label>
+          </div>
+          <div class="slotw">
+            <button type="button" class="slot" id="targetFromGen"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><b>Из моих генераций</b><small>возьмём выбранный кадр</small></button>
+          </div>
+        </div>
+        <div class="rules" role="note" aria-label="Правила замены лица">
+          <p><svg class="ic ok" aria-hidden="true"><use href="#i-shield"/></svg><span>Можно: своё лицо из «Мой образ» и персонажей, которые дали согласие.</span></p>
+          <p><svg class="ic no" aria-hidden="true"><use href="#i-ban"/></svg><span>Нельзя: чужие лица без согласия, публичных людей, детей, интимные сцены.</span></p>
+          <p><svg class="ic no" aria-hidden="true"><use href="#i-info"/></svg><em>На каждом результате будет метка «Создано ИИ».</em></p>
+        </div>
+      </div>
+
+      <!-- series -->
+      <div class="blk" data-for="series">
+        <div class="blk-h"><h2>Персонажи</h2><span class="aux">нажмите, чтобы позвать в серию</span></div>
+        <div class="chars" id="chars"></div>
+      </div>
+      <div class="blk" data-for="series">
+        <div class="blk-h"><label for="idea">Идея серии одной фразой</label></div>
+        <div class="idea pf" id="ideaBox">
+          <div class="pf-wrap">
+            <div class="pf-back" aria-hidden="true"></div>
+            <input class="pf-in" id="idea" type="text" autocomplete="off" enterkeyhint="done" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="Например: @лёша спасает кота с крыши">
+          </div>
+        </div>
+        <div class="row-tools">
+          <button type="button" class="chipbtn" id="splitBtn"><svg class="ic" aria-hidden="true"><use href="#i-cols"/></svg>Разложить на сцены</button>
+          <span class="aux" style="color:var(--muted);font-size:12.5px">3–6 сцен, каждую можно поправить</span>
+        </div>
+      </div>
+      <div id="sbMobSlot" data-for="series"></div>
+      <div class="blk" data-for="series">
+        <div class="picks">
+          <div><div class="pick-l" id="l-voice"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg>Голос рассказчика</div><div class="segs" role="radiogroup" aria-labelledby="l-voice" id="voicePick"></div></div>
+          <div><div class="pick-l" id="l-music"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg>Музыка</div><div class="segs" role="radiogroup" aria-labelledby="l-music" id="musicPick"></div></div>
+        </div>
+      </div>
+
+      <!-- prompt -->
+      <div class="blk" data-for="photo video face">
+        <div class="blk-h"><label for="prompt" id="promptLabel">Опишите кадр</label><span class="aux num" id="pCount">0 / 800</span></div>
+        <div class="pf" id="promptBox">
+          <div class="pf-wrap">
+            <div class="pf-back" aria-hidden="true"></div>
+            <textarea class="pf-in" id="prompt" maxlength="800" rows="4" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-describedby="pHint"></textarea>
+          </div>
+          <div class="pf-bar">
+            <button type="button" class="chipbtn" id="atBtn"><svg class="ic" aria-hidden="true"><use href="#i-at"/></svg>Персонаж</button>
+            <span class="pf-hint" id="pHint">@ — позвать «Мой образ» или персонажа</span>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="psum" id="psum" aria-haspopup="dialog" aria-controls="sheet"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><span><b>Параметры</b><small id="psumText">Авто, 4:5, 4 шт.</small></span><svg class="ic" aria-hidden="true"><use href="#i-chevr"/></svg></button>
+      <p class="refund m-only">Не получилось или не прошло модерацию — кредиты вернутся автоматически.</p>
+      <div id="paramsSlot"><div class="params" id="params"></div></div>
+
+      <!-- presets -->
+      <div class="blk">
+        <div class="blk-h"><h2 id="preH">Сцены</h2><span class="aux">80+ сцен</span><button type="button" class="lnk" id="allPresets">Смотреть все</button></div>
+        <div class="presets" id="presets"></div>
+      </div>
+    </div>
+
+    <div class="panel-foot">
+      <div class="qrow" data-for="video series" role="radiogroup" aria-label="Качество">
+        <label class="qopt"><input type="radio" class="vh" name="qual" value="draft"><span><b>Черновик</b><small id="qDraft">480p</small></span></label>
+        <label class="qopt"><input type="radio" class="vh" name="qual" value="final"><span><b>Финал</b><small id="qFinal">1080p</small></span></label>
+      </div>
+      <div class="foot-row">
+        <button type="button" class="pbtn" id="pbtn" aria-label="Параметры" aria-haspopup="dialog" aria-controls="sheet"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button>
+        <button type="button" class="create" id="createBtn"></button>
+      </div>
+      <div class="foot-meta"><span id="footBal">На балансе 240 <svg class="bolt" aria-hidden="true"><use href="#i-zap"/></svg></span><span>Ctrl + Enter</span></div>
+      <p class="refund d-only">Не получилось или не прошло модерацию — кредиты вернутся автоматически.</p>
+    </div>
+  </section>
+
+  <main class="canvas" id="canvas">
+    <div class="stage-wrap">
+      <section class="stage" aria-label="Просмотр результата">
+        <div class="vf" id="vf">
+          <span class="vf-r r-tl num" id="rTL"></span>
+          <span class="vf-r r-tr" id="rTR"></span>
+          <span class="vf-r r-bl num" id="rBL"></span>
+          <span class="vf-r r-br num" id="rBR"></span>
+          <div class="frame" id="frame">
+            <div class="fm" id="fm"></div>
+            <div class="thirds" aria-hidden="true"></div>
+            <div class="fstate" id="fstate"></div>
+            <span class="c c-tl" aria-hidden="true"></span><span class="c c-tr" aria-hidden="true"></span><span class="c c-bl" aria-hidden="true"></span><span class="c c-br" aria-hidden="true"></span>
+          </div>
+          <div class="guide" id="guide" aria-hidden="true"><span id="guideL"></span></div>
+        </div>
+        <div class="pbar" id="pbar" hidden>
+          <button type="button" class="pb-play" id="pPlay" aria-label="Смотреть"><svg class="ic fill" aria-hidden="true"><use href="#i-play"/></svg></button>
+          <span class="pb-t num" id="pTime">0:00 / 0:05</span>
+          <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="Перемотка" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+            <div class="scrub-segs" id="scrubSegs"></div><i class="scrub-fill" id="scrubFill"></i><i class="scrub-head" id="scrubHead"></i>
+          </div>
+          <span class="pb-s" id="pScene"></span>
+        </div>
+        <div class="acts" id="acts" role="toolbar" aria-label="Действия с результатом"></div>
+      </section>
+      <aside class="insp" id="insp" aria-label="Подробности"></aside>
+    </div>
+
+    <div class="sb-desk" id="sbDeskSlot" data-for="series">
+      <div class="sb" id="sb">
+        <div class="sb-h">
+          <h2>Раскадровка</h2><span class="aux num" id="sbMeta">4 сцены, 0:24</span>
+          <div class="sb-tools">
+            <button type="button" class="mini" id="sbAdd"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Сцена</button>
+          </div>
+        </div>
+        <div class="sb-body" id="sbBody">
+          <div class="sb-labels" aria-hidden="true">
+            <span></span>
+            <span><svg class="ic"><use href="#i-film"/></svg>Сцены</span>
+            <span><svg class="ic"><use href="#i-mic"/></svg>Голос</span>
+            <span><svg class="ic"><use href="#i-music"/></svg>Музыка</span>
+          </div>
+          <div class="lanes" id="lanes">
+            <div class="ruler" id="ruler" aria-hidden="true"></div>
+            <div class="clips" id="clips"></div>
+            <div class="lane lane-v" id="laneV"></div>
+            <div class="lane lane-m" id="laneM"></div>
+            <i class="ph" id="ph" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="feed" aria-labelledby="feedH">
+      <div class="sec-h"><h2 id="feedH">Лента</h2><span class="aux num" id="feedMeta">Сегодня, 6 работ</span></div>
+      <div class="howto" id="howto">
+        <ol>
+          <li><i>1</i><span>Выберите режим и сцену — или опишите кадр сами.</span></li>
+          <li><i>2</i><span>Добавьте своё фото или позовите персонажа через @.</span></li>
+          <li><i>3</i><span>Нажмите «Создать». Результат появится здесь, копия — в библиотеке.</span></li>
+        </ol>
+        <button type="button" class="lnk" id="howtoX">Понятно</button>
+      </div>
+      <div class="grid" id="feedGrid"></div>
+    </section>
+
+    <section class="lib" id="library" aria-labelledby="libH">
+      <div class="sec-h"><h2 id="libH" tabindex="-1">Моя библиотека</h2><span class="aux num" id="libMeta"></span>
+        <div class="right">
+          <label class="vh" for="libProject">Проект</label>
+          <select class="sel" id="libProject">
+            <option value="all">Все проекты</option>
+            <option>Без проекта</option>
+            <option>Кофейня «Зерно»</option>
+            <option>Сериал про курьера</option>
+            <option>Семейный альбом</option>
+            <option>Магазин «Полка»</option>
+          </select>
+        </div>
+      </div>
+      <div class="filters" role="radiogroup" aria-label="Фильтр по режиму" id="libFilters"></div>
+      <ul class="lib-list" id="libList"></ul>
+    </section>
+  </main>
+</div>
+
+<nav class="bnav" aria-label="Разделы">
+  <button type="button" data-screen="create" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-square-plus"/></svg>Создать</button>
+  <button type="button" data-screen="results"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>Результаты<span class="bdg num" id="qBadge" hidden>0</span></button>
+  <button type="button" data-screen="library"><svg class="ic" aria-hidden="true"><use href="#i-library"/></svg>Библиотека</button>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetH" inert>
+  <div class="sheet-grab" id="sheetGrab"><span></span></div>
+  <div class="sheet-h" id="sheetHead"><h2 id="sheetH">Параметры</h2><button type="button" class="sheet-done" id="sheetDone">Готово</button></div>
+  <div class="sheet-b" id="sheetBody"></div>
+</section>
+
+<dialog id="rulesDlg" aria-labelledby="rulesH">
+  <h2 id="rulesH">Правила загрузки</h2>
+  <ul>
+    <li class="y"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg><span>Фото: JPG, PNG или HEIC, до 10 МБ, от 512 пикселей по короткой стороне.</span></li>
+    <li class="y"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg><span>Видео: MP4 или MOV, до 50 МБ и до 30 секунд.</span></li>
+    <li class="y"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Лица — только ваше из «Мой образ» или персонажей, которые дали согласие.</span></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-ban"/></svg><span>Нельзя: чужие лица без согласия, публичные люди, дети, откровенные и интимные сцены.</span></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Результаты с заменой лица получают метку «Создано ИИ». Если работа не прошла модерацию, кредиты вернутся автоматически.</span></li>
+  </ul>
+  <div class="dlg-f"><button type="button" class="btn pri" data-close>Понятно</button></div>
+</dialog>
+
+<dialog id="topupDlg" aria-labelledby="topupH">
+  <h2 id="topupH">Пополнить баланс</h2>
+  <p style="color:var(--muted);font-size:14px">Сейчас на балансе <b class="num" id="topupBal" style="color:var(--text)">240</b> <svg class="bolt" aria-hidden="true"><use href="#i-zap"/></svg>. Фото стоит от 2 кредитов, черновик видео — 3.</p>
+  <div class="bonus" id="bonus">+20% к первому пополнению — показываем один раз.</div>
+  <div class="packs">
+    <button type="button" class="pack" data-pack><b>100 <svg class="bolt" aria-hidden="true"><use href="#i-zap"/></svg></b><span>199 ₽</span></button>
+    <button type="button" class="pack" data-pack><b>300 <svg class="bolt" aria-hidden="true"><use href="#i-zap"/></svg></b><span>499 ₽</span></button>
+    <button type="button" class="pack" data-pack><b>1000 <svg class="bolt" aria-hidden="true"><use href="#i-zap"/></svg></b><span>1 490 ₽</span></button>
+  </div>
+  <p class="dlg-note">Это концепт: оплата не подключена.</p>
+  <div class="dlg-f"><button type="button" class="btn" data-close>Закрыть</button></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT"></span></div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const MOBILE = matchMedia('(max-width: 899px)');
+const RATIO = { '1:1': [1, 1], '4:5': [4, 5], '9:16': [9, 16], '16:9': [16, 9] };
+const SIZE = { '1:1': '1080×1080', '4:5': '1080×1350', '9:16': '1080×1920', '16:9': '1920×1080' };
+const SIZE_DRAFT = { '1:1': '480×480', '9:16': '480×854', '16:9': '854×480', '4:5': '480×600' };
+const SCENE = 6;
+/* Фото-заглушки: Wikimedia Commons, CC0 / общественное достояние. Превью отдаются только стандартной ширины (330/500/960). */
+const PHOTO = {
+  cafe: '8/83/Red_shirt_woman_in_a_cafe_%28Unsplash%29.jpg', coffee: '3/30/Biscoff_Latte_-_T_%40_The_Dials_2024-02-26.jpg', catwin: '1/10/HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%AE%89%E5%92%8C%E9%87%8C_On_Wo_Lane_%E4%B9%9D%E5%A6%82%E5%9D%8A_Kau_Yu_Fong_pet_shop_cat_watching_window_February_2025_R12S_05.jpg', van: 'b/b0/Der_Vw_Bulli_%28184177531%29.jpeg',
+  santorini: 'e/e1/Oia_church%2C_Santorini_%2828369324442%29.jpg', flatlay: '0/06/Laptop_camera_phone_notebook_%28Unsplash%29.jpg', dog: '9/9b/Puppy_Dog_on_White.jpg', tram: '9/92/The_elevator-tram_in_Lisbon_%2852247088518%29.jpg',
+  tramday: 'b/b8/The_historical_tram_line_in_Lisbon._%2852329191119%29.jpg', canoe: '7/7c/Kayaks_and_canoes_on_a_lake_%28Unsplash%29.jpg', aurora: 'd/d8/Aurora_Borealis_Kiruna.jpg', aurorasnow: 'a/ae/Aurora_borealis_over_Lapland_%28Unsplash%29.jpg',
+  pier: 'e/ea/Pier_Sunset_%28219457381%29.jpeg', wheel: 'e/e8/1969_AMC_Javelin_SST_in_Castillian_Gray_metallic_with_black_stripes_and_red_interior_4of4.jpg', cityfog: 'a/aa/Toronto_Skyline_at_Sunrise_%2843411991710%29.jpg', summit: 'c/c0/1-_Lake_Minnewanka_04.jpg',
+  skyline: '0/08/Ho_Chi_Minh_City_Skyline_at_Night.jpg', nightriver: 'c/c1/Porto_Rio_Douro_%28178588215%29.jpeg', pizza: 'a/a5/Modified_Maverick_pizza_without_Italian_sausage_in_a_box_on_an_outdoor_table.jpg', rain: 'c/ce/Mathew_Street_in_the_rain_at_night_-_between_the_Cavern_Walks_and_Rubber_Soul%2C_Liverpool_%282011-08-12_21.21.56_by_SomeDriftwood%29.jpg',
+  catroof: '6/65/Brindle_cat_on_roof_%28.jpg', fireescape: '7/79/Urban_fire_escape.jpg', windows: '5/56/Window_Front_at_Night_374889.jpg', catdoor: '3/36/Cat_playing_guard.jpg',
+  rooftops: '7/7a/Rooftops_of_Lover%27s_Walk%2C_Preston_Park%2C_Brighton_%28December_2013%29.JPG', pie2: 'a/a4/2020_366_130_A_Saskatoon_Berry_Pie_%2849915105891%29.jpg', catjump: 'b/bc/Kartause_Gr%C3%BCnau%2C_Hasloch%2C_cats_%282024%3B_cropped_2024%29.jpg', openwin: '2/2e/Window_in_fishing_hut_in_Rix%C3%B6_boat_club.jpg',
+  citylights: '9/92/Aerial_View_of_Villa_Nueva_City_at_night.jpg', dusk: '9/95/Toronto_Skyline_at_night_2024-08-23.jpg', catbox: 'b/b5/Cat_in_a_box_3.jpg', catshelf: '7/77/Long-haired_calico_cat_on_top_of_wooden_fence_2025-09-21.jpg',
+  vacuum: 'f/f7/XiaomiMiRobotVacuumCleanerRobot.jpg', catnight: '5/57/Cat_in_a_street_in_Athens_at_night.jpg', catvac: 'f/f6/Miisa_%2816068735218%29.jpg', catbox2: 'f/fb/Cat_in_soda_water_box_2025-07-25.jpg',
+  vlog: '3/37/Ring_Light_25280737679.jpg', pie: 'f/fc/Saskatoon_Berry_Pie_%2849280371851%29.jpg', cattable: '1/12/Cat_on_a_picnic_table_at_Adams_Lake_State_Park.jpg', phone2: '0/0b/Woman_holding_cell_phone_3236059.jpg',
+  recipe: '5/59/Pen-writing-notes-studying.jpg', phone: '3/3c/SZ_Shenzhen_man_in_white_shirt_long_sleeve_May_2024_R12S_human_hand_holding_smartphone.jpg', vanroof: 'f/f0/Volkswagen_Type_2_%281966%29_%28owner_David_Hyde%29.JPG', hillroad: 'c/c7/Val_D_Orcia_In_Autumn_%28179351679%29.jpeg',
+  hood: '2/27/Panhard_Dyna_Z12_open_hood%2C_pic2.JPG', seaview: '2/2d/View_of_Cargese_on_headland_from_east.jpg', auroralake: '0/04/Aurora_Borealis_%C3%BCber_Berlin_202410_DSC03025.jpg', newyear: '5/53/City_At_Christmas_Night_Portugal_%28182975731%29.jpeg',
+  bridge: 'c/c5/Forever_Moving_City_%28204701083%29.jpeg', catyard: 'a/a0/Cats_in_Athens_at_night.jpg', boat: '4/4f/RiverBoatsInLaosAtNight.jpg', door: 'd/d4/Detail_lion_head_wooden_door_Vienna.jpg',
+  fireworks: 'b/b4/Prague_Firework_2013_4751.jpg', shoes: '3/3a/Black_white_sneakers_logo_%28Unsplash%29.jpg', ginger: 'd/d0/Ginger_cat_on_the_street06.jpg', vanrear: '6/6f/1972-1979_Volkswagen_T2_rear.jpg',
+};
+const pic = (seed, ratio, long = 720) => { const p = PHOTO[seed] || PHOTO.seaview; const w = long >= 1000 ? 960 : long >= 400 ? 500 : 330; return `https://upload.wikimedia.org/wikipedia/commons/thumb/${p}/${w}px-${p.slice(p.lastIndexOf('/') + 1)}`; };
+const ic = (id, cls = '') => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const BOLT = '<svg class="bolt" aria-hidden="true"><use href="#i-zap"/></svg>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const MENTION_RE = /@[\p{L}\d_-]+/gu;
+const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c); };
+const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+const tc = t => { const s = Math.floor(t), f = Math.floor((t - s) * 24); return `00:00:${String(s).padStart(2, '0')}:${String(f).padStart(2, '0')}`; };
+const etaTxt = s => s < 60 ? `~${s} с` : `~${Math.floor(s / 60)} мин${s % 60 ? ' ' + (s % 60) + ' с' : ''}`;
+const hhmm = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const rnd = () => 10000 + Math.floor(Math.random() * 89999);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+/* ---------- people & avatars ---------- */
+const PEOPLE = {
+  'я': { name: 'Мой образ', short: 'Я', note: 'селфи подтверждено', kind: 'me', consent: true },
+  'лёша': { name: 'Курьер Лёша', short: 'Лёша', note: 'персонаж, согласие есть', kind: 'lesha', consent: true },
+  'борис': { name: 'Кот Борис', short: 'Борис', note: 'персонаж', kind: 'boris', consent: false },
+  'вера': { name: 'Бабушка Вера', short: 'Вера', note: 'персонаж, согласие есть', kind: 'vera', consent: true },
+};
+function avatar(kind, { bg = true, cls = 'av' } = {}) {
+  const P = {
+    me: { bg: '#3A3029', skin: '#C99A73', cloth: '#6B5A4A' },
+    lesha: { bg: '#2E3236', skin: '#D2A27A', cloth: '#4E5D52' },
+    vera: { bg: '#382D31', skin: '#D8AE8A', cloth: '#7A5560' },
+    boris: { bg: '#33302A', skin: '#C4834A', cloth: '#C4834A' },
+  }[kind];
+  let s = `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">`;
+  if (bg) s += `<rect width="100" height="100" fill="${P.bg}"/>`;
+  if (kind === 'boris') {
+    s += `<path d="M18 100c3-22 16-34 32-34s29 12 32 34z" fill="${P.cloth}"/><path d="M33 36l1-20 13 11zM67 36l-1-20-13 11z" fill="${P.skin}"/><ellipse cx="50" cy="44" rx="20" ry="18" fill="${P.skin}"/><path d="M36 40h7M57 40h7M46 30l-2 8M54 30l2 8" stroke="#8A5530" stroke-width="2.4" stroke-linecap="round"/>`;
+  } else {
+    s += `<path d="M14 100c3-20 18-30 36-30s33 10 36 30z" fill="${P.cloth}"/><rect x="43" y="56" width="14" height="16" rx="6" fill="${P.skin}"/><ellipse cx="50" cy="42" rx="16" ry="19" fill="${P.skin}"/>`;
+    if (kind === 'me') s += `<path d="M33 41c-1-15 7-23 17-23s19 7 18 22c-4-7-10-10-18-10s-13 4-17 11z" fill="#4A3326"/>`;
+    if (kind === 'lesha') s += `<path d="M33 36c1-12 8-18 17-18s16 6 17 18z" fill="#F7B500"/><path d="M50 34h25c0 3-3 5-6 5H50z" fill="#C99000"/>`;
+    if (kind === 'vera') s += `<circle cx="50" cy="19" r="8" fill="#BDB5AA"/><path d="M33 41c0-13 8-21 17-21s17 8 17 21c-5-6-10-9-17-9s-12 3-17 9z" fill="#BDB5AA"/><g fill="none" stroke="#2B2724" stroke-width="1.7"><circle cx="43" cy="45" r="4.6"/><circle cx="57" cy="45" r="4.6"/><path d="M47.6 45h4.8"/></g>`;
+  }
+  return s + '</svg>';
+}
+const figure = k => avatar(PEOPLE[k] ? PEOPLE[k].kind : 'me', { bg: false, cls: 'fig' });
+const nameOf = s => s.replace(MENTION_RE, m => { const p = PEOPLE[m.slice(1).toLowerCase()]; return p ? p.short : m; });
+const markMentions = s => esc(s).replace(MENTION_RE, m => PEOPLE[m.slice(1).toLowerCase()] ? `<span class="mn">${m}</span>` : m);
+
+/* ---------- modes ---------- */
+const MODES = {
+  photo: { label: 'Фото', icon: 'image', sub: 'Из текста или по своему снимку. До четырёх вариантов за раз.', promptLabel: 'Опишите кадр', ph: 'Кто в кадре, где, какой свет. Например: портрет @я в кафе у окна, утренний свет', eta: 40, real: 4200, preH: 'Сцены', own: ['Свой промпт', 'Опишите кадр своими словами', 'Написать'] },
+  video: { label: 'Видео', icon: 'video', sub: 'Из текста или из картинки. 5 или 10 секунд, со звуком.', promptLabel: 'Что происходит в кадре', ph: 'Действие и движение камеры. Например: трамвай поднимается по улице, камера медленно наезжает', eta: 80, real: 6000, preH: 'Сцены для видео', own: ['Свой промпт', 'Опишите действие и движение камеры', 'Написать'] },
+  face: { label: 'Замена лица', icon: 'face', sub: 'Ваше лицо из «Мой образ» — в любой кадр или ролик.', promptLabel: 'Уточнение, если нужно', ph: 'Например: оставить улыбку, убрать очки', eta: 50, real: 4800, preH: 'Шаблоны кадров', own: ['Своё фото или видео', 'Загрузите кадр, куда вставить лицо', 'Загрузить'] },
+  series: { label: 'Мини-сериал', icon: 'film', sub: 'Персонажи, идея одной фразой — и серия из 3–6 сцен.', eta: 30, real: 1700, preH: 'Идеи серий', own: ['Своя идея', 'Одна фраза — раскадровку соберём сами', 'Написать'] },
+};
+
+const PRESETS = {
+  photo: [
+    { t: 'Портрет в кафе', s: 'cafe', r: '4:5', style: 'Плёнка', p: 'Портрет @я за столиком у окна кафе, утренний свет, зелень на подоконнике, лёгкое плёночное зерно' },
+    { t: 'Реклама кофейни', s: 'coffee', r: '1:1', p: 'Чашка капучино на деревянном столе, мягкий утренний свет, много воздуха, место для логотипа кофейни' },
+    { t: 'Кот у витрины', s: 'catwin', r: '4:5', p: 'Рыжий кот смотрит сквозь стекло витрины, мягкий дневной свет, кинематографичный кадр' },
+    { t: 'Фургон в стиле 60-х', s: 'van', r: '4:5', style: '60-е', p: 'Голубой фургон крупным планом, лето 1965 года, выцветшая цветная плёнка' },
+    { t: 'Открытка из отпуска', s: 'santorini', r: '16:9', p: 'Белые домики над морем, синие купола, полдень, надпись «Привет с моря»' },
+    { t: 'Предметка для магазина', s: 'flatlay', r: '1:1', style: 'Студия', p: 'Раскладка на графитовом фоне: ноутбук, камера, блокнот, вид сверху, мягкие тени' },
+    { t: 'Питомец на обложке', s: 'dog', r: '4:5', style: 'Студия', p: 'Портрет собаки на белом фоне, журнальная обложка, студийный свет' },
+  ],
+  video: [
+    { t: 'Трамвай в старом городе', s: 'tram', r: '9:16', cam: 'Наезд', p: 'Жёлтый трамвай поднимается по узкой улице, вечерний свет, камера медленно наезжает' },
+    { t: 'Пар над чашкой', s: 'coffee', r: '1:1', cam: 'Статично', p: 'Пар поднимается над чашкой кофе, солнечный луч на столе, камера неподвижна' },
+    { t: 'Каноэ на озере', s: 'canoe', r: '16:9', cam: 'Облёт', p: 'Каноэ у берега бирюзового озера, камера облетает лодки, тихий плеск воды' },
+    { t: 'Сияние над лесом', s: 'aurora', r: '16:9', cam: 'Панорама', p: 'Северное сияние переливается над елями, таймлапс, медленная панорама' },
+    { t: 'Закат на пирсе', s: 'pier', r: '16:9', cam: 'Наезд', p: 'Розовый закат над старым пирсом, камера идёт вперёд к воде' },
+    { t: 'Ретро-поездка', s: 'wheel', r: '9:16', cam: 'С рук', p: 'Руль ретро-автомобиля, за окном проносятся деревья, лето, съёмка с рук' },
+    { t: 'Город просыпается', s: 'cityfog', r: '16:9', cam: 'Панорама', p: 'Утренний туман над небоскрёбами, рассвет, медленная панорама слева направо' },
+  ],
+  face: [
+    { t: 'Водитель фургона, 60-е', s: 'van', r: '4:5' },
+    { t: 'Открытка с Санторини', s: 'santorini', r: '4:5' },
+    { t: 'Пассажир трамвая', s: 'tramday', r: '9:16' },
+    { t: 'Закат на пирсе', s: 'pier', r: '4:5' },
+    { t: 'Под северным сиянием', s: 'aurorasnow', r: '4:5' },
+    { t: 'На вершине у озера', s: 'summit', r: '4:5' },
+    { t: 'Ночной город', s: 'skyline', r: '9:16' },
+  ],
+  series: [
+    { t: 'Курьер-супергерой', s: 'pizza', key: 'courier' },
+    { t: 'Кот против пылесоса', s: 'catvac', key: 'cat' },
+    { t: 'Бабушка-блогер', s: 'pie', key: 'blog' },
+    { t: 'Фургон к морю', s: 'van', key: 'van' },
+    { t: 'Доставка по крышам', s: 'rooftops', key: 'roofs' },
+    { t: 'Последний заказ года', s: 'newyear', key: 'night' },
+  ],
+};
+
+const SERIES_TPL = {
+  courier: { idea: '@лёша развозит пиццу и в грозу спасает @борис с крыши', title: 'Гроза над Садовой', scenes: [
+    ['@лёша забирает пять пицц, над городом собирается гроза', 'pizza'],
+    ['Ливень. @лёша мчит на велосипеде по пустой улице', 'rain'],
+    ['На краю крыши дрожит мокрый @борис', 'catroof'],
+    ['@лёша лезет по пожарной лестнице, термосумка вместо плаща', 'fireescape'],
+    ['Пицца горячая, кот спасён, соседи хлопают из окон', 'windows'],
+    ['Утро. @борис ждёт @лёша у подъезда — с новым заказом', 'catdoor']] },
+  roofs: { idea: '@лёша и @борис открывают доставку по крышам', title: 'Доставка по крышам', scenes: [
+    ['@борис показывает @лёша тайную тропу по крышам', 'rooftops'],
+    ['Первый заказ: ягодный торт для @вера на девятый этаж', 'pie2'],
+    ['Ветер срывает коробку — @борис ловит её в прыжке', 'catjump'],
+    ['@вера открывает окно и не верит глазам', 'openwin'],
+    ['Чай на балконе втроём, город в огнях', 'citylights'],
+    ['На крыше напротив кто-то машет фонариком', 'dusk']] },
+  cat: { idea: '@борис объявляет войну новому пылесосу, а @вера пытается их помирить', title: 'Кот против пылесоса', scenes: [
+    ['В прихожей коробка. @борис подозревает неладное', 'catbox'],
+    ['Пылесос оживает — @борис взлетает на шкаф', 'catshelf'],
+    ['@вера читает пылесосу лекцию о вежливости', 'vacuum'],
+    ['Ночная засада: @борис крадётся по коридору', 'catnight'],
+    ['Перемирие: кот катается на пылесосе', 'catvac'],
+    ['Утром приходит вторая коробка — побольше', 'catbox2']] },
+  blog: { idea: '@вера заводит кулинарный блог, а @борис ворует главный пирог', title: 'Бабушка в эфире', scenes: [
+    ['@вера впервые включает камеру и машет зрителям', 'vlog'],
+    ['Ягодный пирог почти готов, чат в восторге', 'pie'],
+    ['@борис незаметно подбирается к столу', 'cattable'],
+    ['Пирога нет, а в эфире триста зрителей', 'phone2'],
+    ['@вера пишет новый рецепт: «Пирог для кота»', 'recipe'],
+    ['Миллион просмотров и новый подписчик — @лёша', 'phone']] },
+  van: { idea: '@лёша и @вера едут к морю на старом фургоне, и он ломается в самом красивом месте', title: 'Фургон к морю', scenes: [
+    ['Старый фургон, чемоданы на крыше, @вера за картой', 'vanroof'],
+    ['Дорога через холмы, по радио старый шлягер', 'hillroad'],
+    ['Из-под капота идёт пар. Остановка', 'hood'],
+    ['Вид, ради которого стоило сломаться', 'seaview'],
+    ['Чинят фургон до заката', 'vanrear'],
+    ['Ночью над водой — северное сияние', 'auroralake']] },
+  night: { idea: '@лёша везёт последний заказ года на другой берег реки', title: 'Последний заказ года', scenes: [
+    ['31 декабря, 23:20. У @лёша остался один заказ', 'newyear'],
+    ['Мост закрыт, город в огнях', 'bridge'],
+    ['@борис знает короткую дорогу через дворы', 'catyard'],
+    ['Лодка, фонарик и коробка на коленях', 'boat'],
+    ['Звонок в дверь ровно в полночь', 'door'],
+    ['Салют над рекой, @лёша наконец-то ест мандарин', 'fireworks']] },
+};
+const KEYWORDS = [[/кот|кош|борис/i, 'ginger'], [/кофе|капучино|кофейн/i, 'coffee'], [/кафе/i, 'cafe'], [/трамва/i, 'tram'], [/фургон|60-х|ретро/i, 'van'], [/озер|каноэ|лодк/i, 'canoe'], [/закат|пирс/i, 'pier'], [/гор[аыу]|вершин/i, 'summit'], [/сияни|космос|астронавт|звёзд|звезд/i, 'aurora'], [/крыш/i, 'rooftops'], [/ноч/i, 'nightriver'], [/город|небоскр/i, 'cityfog'], [/собак|пёс|пес|щен/i, 'dog'], [/курьер|доставк|посылк|пицц/i, 'pizza'], [/море|санторин|отпуск/i, 'santorini'], [/машин|руль/i, 'wheel'], [/ягод|десерт|малин|пирог|торт/i, 'pie'], [/туфл|обув|мода/i, 'shoes'], [/предмет|часы|гаджет/i, 'flatlay'], [/телефон|сторис/i, 'phone']];
+const POOL = ['rain', 'seaview', 'hillroad', 'summit', 'citylights', 'canoe'];
+let poolI = 0;
+const pickSeed = text => { for (const [re, s] of KEYWORDS) if (re.test(text)) return s; return POOL[poolI++ % POOL.length]; };
+
+/* ---------- state ---------- */
+const state = {
+  mode: 'photo', balance: 240, free: true, bonusShown: false, screen: 'create',
+  prompts: { photo: '', video: '', face: '' },
+  params: {
+    photo: { model: 'Авто', ratio: '4:5', count: 4, style: 'Без стиля' },
+    video: { model: 'Авто', ratio: '9:16', duration: 5, camera: 'Наезд', sound: true, q: 'draft' },
+    face: { quality: 'Стандарт', keepExpr: true },
+    series: { ratio: '16:9', subs: true, q: 'draft' },
+  },
+  uploads: { 'photo-own': null, 'photo-ref': null, 'video-start': null, 'face-target': null },
+  face: 'я',
+  sel: null, selBy: { photo: null, video: null, face: null, series: null },
+  lib: 'all', project: 'all',
+};
+let uid = 1;
+const mk = o => Object.assign({ id: uid++, v: 0, status: 'done', progress: 100, fav: false, project: 'Без проекта', sd: rnd(), model: 'Авто', day: 'today' }, o);
+const items = [
+  mk({ mode: 'photo', prompt: 'Портрет @я за столиком у окна кафе, утренний свет, зелень на подоконнике, лёгкое плёночное зерно', seed: 'cafe', ratio: '4:5', style: 'Плёнка', cost: 3, when: 'Сегодня, 10:42', fav: true }),
+  mk({ mode: 'video', prompt: 'Жёлтый трамвай поднимается по узкой улице, вечерний свет, камера медленно наезжает', seed: 'tram', ratio: '9:16', duration: 5, camera: 'Наезд', sound: true, q: 'final', cost: 20, when: 'Сегодня, 10:31' }),
+  mk({ mode: 'face', prompt: 'Лето 1965 года, у голубого фургона', seed: 'van', ratio: '4:5', face: 'я', quality: 'Стандарт', cost: 8, when: 'Сегодня, 10:18', project: 'Семейный альбом' }),
+  mk({ mode: 'photo', prompt: 'Чашка капучино на деревянном столе, мягкий утренний свет, место для логотипа кофейни', seed: 'coffee', ratio: '1:1', cost: 3, v: 1, when: 'Сегодня, 09:57', project: 'Кофейня «Зерно»' }),
+  mk({ mode: 'video', prompt: 'Каноэ у берега бирюзового озера, камера облетает лодки', seed: 'canoe', ratio: '16:9', duration: 10, camera: 'Облёт', sound: true, q: 'draft', cost: 6, when: 'Сегодня, 09:40' }),
+  mk({ mode: 'photo', prompt: 'Розовый закат над старым пирсом, длинная выдержка', seed: 'pier', ratio: '16:9', cost: 3, when: 'Сегодня, 09:26' }),
+  mk({ mode: 'series', day: 'older', prompt: SERIES_TPL.van.idea, title: 'Серия 1. Фургон к морю', scenes: SERIES_TPL.van.scenes.slice(0, 3).concat([SERIES_TPL.van.scenes[5]]).map(([text, seed]) => ({ text, seed, state: 'final' })), ratio: '16:9', duration: 24, voice: 'Спокойный женский', music: 'Оркестр', q: 'final', cost: 60, when: 'Вчера, 16:05', project: 'Сериал про курьера', seed: 'van' }),
+  mk({ mode: 'video', day: 'older', prompt: 'Руль ретро-автомобиля, за окном проносятся деревья, съёмка с рук', seed: 'wheel', ratio: '9:16', duration: 10, camera: 'С рук', sound: true, q: 'final', cost: 40, status: 'failed', note: 'Модель не справилась с движением камеры. 40 кредитов вернулись на баланс.', when: '7 дек, 21:14' }),
+  mk({ mode: 'face', day: 'older', prompt: 'Открытка с Санторини', seed: 'santorini', ratio: '4:5', face: 'я', quality: 'Высокое', cost: 12, when: '7 дек, 12:30', fav: true }),
+  mk({ mode: 'photo', day: 'older', prompt: 'Раскладка на графитовом фоне: ноутбук, камера, блокнот, вид сверху', seed: 'flatlay', ratio: '1:1', style: 'Студия', cost: 3, when: '6 дек, 18:02', project: 'Магазин «Полка»' }),
+  mk({ mode: 'photo', day: 'older', prompt: 'Портрет собаки на белом фоне, журнальная обложка, студийный свет', seed: 'dog', ratio: '4:5', style: 'Студия', cost: 4, model: 'Портрет+', when: '5 дек, 11:47', fav: true }),
+  mk({ mode: 'photo', day: 'older', prompt: 'Ночной город с реки, огни в воде', seed: 'nightriver', ratio: '9:16', cost: 3, when: '5 дек, 23:10' }),
+];
+state.sel = items[0].id;
+state.selBy.photo = items[0].id;
+
+const series = { episode: 1, key: 'courier', idea: SERIES_TPL.courier.idea, title: SERIES_TPL.courier.title, scenes: [], voice: 'Тёплый мужской', music: 'Синтвейв', builtId: null, building: false, jobs: [] };
+const tplScenes = () => series.key === 'custom' ? customTpl(series.idea) : SERIES_TPL[series.key].scenes;
+function makeScenes(n) { const t = tplScenes(); return t.slice(0, n - 1).concat([t[t.length - 1]]).map(([text, seed]) => ({ text, seed, state: 'sketch' })); }
+function customTpl(idea) {
+  const chars = (idea.match(MENTION_RE) || []).map(m => m.slice(1).toLowerCase()).filter(k => PEOPLE[k]);
+  const a = chars[0] ? '@' + chars[0] : 'Герой', b = chars[1] ? '@' + chars[1] : 'случайный прохожий';
+  const s0 = pickSeed(idea);
+  const short = idea.replace(/\s+/g, ' ').trim().slice(0, 70) || 'герои знакомятся со зрителем';
+  return [[`Завязка: ${short}`, s0], [`${a} натыкается на первую помеху`, POOL[0]], [`Неожиданно вмешивается ${b}`, 'ginger'], ['Самый напряжённый момент, крупные планы', 'nightriver'], ['Всё получилось, но не так, как планировали', 'windows'], ['Финал и намёк на следующую серию', 'aurora']];
+}
+series.scenes = makeScenes(4);
+
+/* ---------- elements ---------- */
+const app = $('#app'), body = document.body;
+const promptEl = $('#prompt'), ideaEl = $('#idea');
+const createBtn = $('#createBtn');
+const fm = $('#fm'), frame = $('#frame'), fstate = $('#fstate'), guide = $('#guide'), vf = $('#vf');
+
+/* ---------- toast ---------- */
+let toastTimer;
+function toast(msg, action) {
+  const t = $('#toast');
+  t.innerHTML = `<span>${msg}</span>` + (action ? `<button type="button">${action.label}</button>` : '');
+  if (action) t.querySelector('button').onclick = () => { action.fn(); t.classList.remove('on'); };
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), action ? 6000 : 3400);
+}
+
+/* ---------- params ---------- */
+const PARAM_DEF = [
+  { key: 'model', modes: ['photo'], label: 'Модель', type: 'select', opts: [['Авто', 'Авто — подберём сами'], ['Kadro Фото 2', 'Kadro Фото 2'], ['Портрет+', 'Портрет+ (лица), 4 кредита'], ['Быстрая', 'Быстрая, 2 кредита']] },
+  { key: 'model', modes: ['video'], label: 'Модель', type: 'select', opts: [['Авто', 'Авто — подберём сами'], ['Kadro Motion', 'Kadro Motion'], ['Кино+', 'Кино+ (дороже в 1,5 раза)']] },
+  { key: 'ratio', modes: ['photo'], label: 'Формат', type: 'ratio', opts: ['1:1', '4:5', '9:16', '16:9'] },
+  { key: 'ratio', modes: ['video'], label: 'Формат', type: 'ratio', opts: ['9:16', '16:9', '1:1'] },
+  { key: 'ratio', modes: ['series'], label: 'Формат', type: 'ratio', opts: ['16:9', '9:16'] },
+  { key: 'count', modes: ['photo'], label: 'Количество', type: 'seg', opts: [[1, '1'], [2, '2'], [3, '3'], [4, '4']] },
+  { key: 'style', modes: ['photo'], label: 'Стиль', type: 'seg', opts: ['Без стиля', 'Плёнка', 'Студия', 'Акварель', '60-е'] },
+  { key: 'duration', modes: ['video'], label: 'Длительность', type: 'seg', opts: [[5, '5 с'], [10, '10 с']] },
+  { key: 'camera', modes: ['video'], label: 'Движение камеры', type: 'seg', opts: ['Статично', 'Наезд', 'Облёт', 'Панорама', 'С рук'] },
+  { key: 'sound', modes: ['video'], label: 'Звук', type: 'switch', text: 'Звук и шумы' },
+  { key: 'quality', modes: ['face'], label: 'Качество', type: 'seg', opts: [['Стандарт', 'Стандарт'], ['Высокое', `Высокое, +4 ${BOLT}`]] },
+  { key: 'keepExpr', modes: ['face'], label: 'Мимика', type: 'switch', text: 'Сохранить мимику кадра' },
+  { key: 'subs', modes: ['series'], label: 'Субтитры', type: 'switch', text: 'Показывать в серии' },
+];
+const argGlyph = r => { const [a, b] = RATIO[r]; const k = 14 / Math.max(a, b); return `<i class="arg" style="width:${Math.round(a * k)}px;height:${Math.round(b * k)}px"></i>`; };
+function buildParams() {
+  $('#params').innerHTML = PARAM_DEF.map((d, i) => {
+    const m = d.modes[0], name = `${m}-${d.key}`, val = state.params[m][d.key], lid = `pl-${i}`;
+    let ctl = '';
+    if (d.type === 'select') ctl = `<select class="sel" id="${name}" data-m="${m}" data-k="${d.key}" aria-labelledby="${lid}">${d.opts.map(([v, t]) => `<option value="${v}"${v === val ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
+    else if (d.type === 'switch') ctl = `<label class="switch"><input type="checkbox" role="switch" data-m="${m}" data-k="${d.key}"${val ? ' checked' : ''} aria-labelledby="${lid}"><span>${d.text}</span></label>`;
+    else {
+      const opts = d.opts.map(o => Array.isArray(o) ? o : [o, o]);
+      ctl = `<div class="segs" role="radiogroup" aria-labelledby="${lid}">${opts.map(([v, t]) => `<label class="seg"><input type="radio" class="vh" name="${name}" value="${v}" data-m="${m}" data-k="${d.key}"${String(v) === String(val) ? ' checked' : ''}><span>${d.type === 'ratio' ? argGlyph(v) : ''}${t}</span></label>`).join('')}</div>`;
+    }
+    return `<div class="prm" data-for="${d.modes.join(' ')}"><span class="prm-l" id="${lid}">${d.label}</span>${ctl}</div>`;
+  }).join('');
+  $('#params').addEventListener('change', e => {
+    const el = e.target; if (!el.dataset.k) return;
+    const m = el.dataset.m, k = el.dataset.k;
+    let v = el.type === 'checkbox' ? el.checked : el.value;
+    if (k === 'count' || k === 'duration') v = Number(v);
+    state.params[m][k] = v;
+    onParamsChanged(k);
+  });
+}
+function setParam(m, k, v) {
+  state.params[m][k] = v;
+  const name = `${m}-${k}`;
+  $$(`#params input[name="${name}"]`).forEach(r => { r.checked = String(r.value) === String(v); });
+  const s = $(`#params select#${CSS.escape(name)}`); if (s) s.value = v;
+}
+function onParamsChanged(k) {
+  renderCost(); renderParamSummary();
+  if (k === 'ratio') { if (state.mode === 'series') { renderStage(); } else fitAll(); }
+  if (k === 'ratio' && state.mode === 'series') renderStoryboard();
+}
+function renderParamSummary() {
+  const p = state.params[state.mode]; let t = '';
+  if (state.mode === 'photo') t = `${p.model}, ${p.ratio}, ${p.count} шт., ${p.style.toLowerCase()}`;
+  if (state.mode === 'video') t = `${p.model}, ${p.duration} с, ${p.ratio}, ${p.camera.toLowerCase()}, ${p.sound ? 'со звуком' : 'без звука'}`;
+  if (state.mode === 'face') t = `${p.quality.toLowerCase()} качество, ${p.keepExpr ? 'мимика кадра' : 'своя мимика'}`;
+  if (state.mode === 'series') t = `${p.ratio}, ${p.subs ? 'с субтитрами' : 'без субтитров'}`;
+  $('#psumText').textContent = t;
+}
+
+/* ---------- cost ---------- */
+const PHOTO_PRICE = { 'Авто': 3, 'Kadro Фото 2': 3, 'Портрет+': 4, 'Быстрая': 2 };
+const videoPrice = (dur, q, model) => q === 'draft' ? (dur === 10 ? 6 : 3) : Math.round((dur === 10 ? 40 : 20) * (model === 'Кино+' ? 1.5 : 1));
+const scenePrice = q => q === 'draft' ? 3 : 15;
+const needsRender = (s, q) => q === 'final' ? s.state !== 'final' : s.state === 'sketch';
+function currentCost() {
+  const m = state.mode, p = state.params[m];
+  if (m === 'photo') return PHOTO_PRICE[p.model] * p.count;
+  if (m === 'video') return videoPrice(p.duration, p.q, p.model);
+  if (m === 'face') { const t = state.uploads['face-target']; return (t && t.kind === 'video' ? 24 : 8) + (p.quality === 'Высокое' ? 4 : 0); }
+  return series.scenes.filter(s => needsRender(s, p.q)).length * scenePrice(p.q);
+}
+function renderCost() {
+  const c = currentCost(), m = state.mode;
+  createBtn.removeAttribute('aria-disabled');
+  if (m === 'series' && series.building) {
+    createBtn.innerHTML = `<span>Собираем серию…</span>`; createBtn.setAttribute('aria-disabled', 'true'); createBtn.setAttribute('aria-label', 'Собираем серию');
+  } else if (m === 'series' && c === 0) {
+    createBtn.innerHTML = `${ic('skip')}<span>Следующая серия</span>`; createBtn.setAttribute('aria-label', 'Следующая серия');
+  } else {
+    const label = m !== 'series' ? 'Создать' : series.scenes.every(s => s.state === 'sketch') ? 'Собрать серию' : (state.params.series.q === 'final' && series.scenes.some(s => s.state === 'draft')) ? 'Собрать финал' : 'Пересобрать серию';
+    createBtn.innerHTML = `<span>${label}</span><span aria-hidden="true">·</span><span class="cst num">${c} ${BOLT}</span>`;
+    createBtn.setAttribute('aria-label', `${label} за ${c} ${plural(c, 'кредит', 'кредита', 'кредитов')}`);
+  }
+  if (m === 'video' || m === 'series') {
+    const p = state.params[m];
+    $$('input[name=qual]').forEach(r => { r.checked = r.value === p.q; });
+    if (m === 'video') { $('#qDraft').innerHTML = `480p, ${videoPrice(p.duration, 'draft')} ${BOLT}`; $('#qFinal').innerHTML = `1080p, ${videoPrice(p.duration, 'final', p.model)} ${BOLT}`; }
+    else { $('#qDraft').innerHTML = `480p, 3 ${BOLT} за сцену`; $('#qFinal').innerHTML = `1080p, 15 ${BOLT} за сцену`; }
+  }
+}
+function renderBalance() {
+  $('#balance').textContent = state.balance;
+  $('#topupBal').textContent = state.balance;
+  $('#footBal').innerHTML = state.free ? `Первая генерация бесплатно` : `На балансе ${state.balance} ${BOLT}`;
+  $('#promo').hidden = !state.free;
+}
+function spend(c) {
+  if (state.free) { state.free = false; renderBalance(); toast('Первая генерация — бесплатно. Кредиты не списаны.'); return true; }
+  if (state.balance < c) { toast(`Не хватает ${c - state.balance} ${BOLT} — пополните баланс`, { label: 'Пополнить', fn: openTopup }); return false; }
+  state.balance -= c; renderBalance(); return true;
+}
+
+/* ---------- mentions ---------- */
+function mentionField(field) {
+  const box = field.closest('.pf'), back = box.querySelector('.pf-back');
+  const pop = document.createElement('div'); pop.className = 'mpop'; pop.setAttribute('role', 'listbox'); pop.hidden = true; pop.id = field.id + '-pop';
+  box.append(pop); field.setAttribute('aria-controls', pop.id);
+  let start = -1, idx = 0, list = [];
+  const sync = () => {
+    back.innerHTML = esc(field.value).replace(MENTION_RE, m => PEOPLE[m.slice(1).toLowerCase()] ? `<mark>${m}</mark>` : m) + '\n';
+    back.scrollTop = field.scrollTop; back.scrollLeft = field.scrollLeft;
+  };
+  const close = () => { pop.hidden = true; field.setAttribute('aria-expanded', 'false'); field.removeAttribute('aria-activedescendant'); start = -1; };
+  const open = () => {
+    pop.innerHTML = list.map(([k, v], i) => `<button type="button" role="option" id="${pop.id}-${i}" aria-selected="${i === idx}" data-k="${k}" tabindex="-1">${avatar(v.kind)}<span><b>@${k}</b> ${v.name}</span><small>${v.note}</small></button>`).join('');
+    pop.hidden = false; field.setAttribute('aria-expanded', 'true'); field.setAttribute('aria-activedescendant', `${pop.id}-${idx}`);
+  };
+  const query = () => {
+    const pos = field.selectionStart, m = field.value.slice(0, pos).match(/@([\p{L}\d_-]*)$/u);
+    if (!m) return close();
+    start = pos - m[0].length; const q = m[1].toLowerCase();
+    list = Object.entries(PEOPLE).filter(([k, v]) => k.startsWith(q) || v.name.toLowerCase().includes(q));
+    if (!list.length) return close();
+    idx = 0; open();
+  };
+  const insert = k => {
+    const pos = field.selectionStart, v = field.value, s = start >= 0 ? start : pos;
+    field.value = v.slice(0, s) + '@' + k + ' ' + v.slice(pos);
+    const c = s + k.length + 2; field.focus(); field.setSelectionRange(c, c); close();
+    field.dispatchEvent(new Event('input', { bubbles: true })); close();
+  };
+  field.addEventListener('input', () => { sync(); query(); });
+  field.addEventListener('scroll', sync);
+  field.addEventListener('click', query);
+  field.addEventListener('keydown', e => {
+    if (pop.hidden) return;
+    if (e.key === 'ArrowDown') { idx = (idx + 1) % list.length; open(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { idx = (idx - 1 + list.length) % list.length; open(); e.preventDefault(); }
+    else if (e.key === 'Enter' || e.key === 'Tab') { insert(list[idx][0]); e.preventDefault(); }
+    else if (e.key === 'Escape') { close(); e.preventDefault(); e.stopPropagation(); }
+  });
+  pop.addEventListener('mousedown', e => e.preventDefault());
+  pop.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) insert(b.dataset.k); });
+  field.addEventListener('blur', () => setTimeout(close, 160));
+  return {
+    sync,
+    trigger() {
+      const pos = field.selectionStart ?? field.value.length, v = field.value;
+      const pre = pos > 0 && !/\s/.test(v[pos - 1]) ? ' @' : '@';
+      field.focus(); field.value = v.slice(0, pos) + pre + v.slice(pos);
+      const c = pos + pre.length; field.setSelectionRange(c, c);
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+    },
+  };
+}
+let promptM, ideaM;
+function autoGrow() { promptEl.style.height = 'auto'; promptEl.style.height = Math.min(240, Math.max(112, promptEl.scrollHeight)) + 'px'; }
+function setPrompt(text) { promptEl.value = text; state.prompts[state.mode] = text; autoGrow(); promptM.sync(); $('#pCount').textContent = `${text.length} / 800`; }
+
+/* ---------- mode ---------- */
+function setMode(m, { keepSel = false } = {}) {
+  if (state.mode !== 'series') state.prompts[state.mode] = promptEl.value;
+  state.mode = m; body.dataset.mode = m;
+  $$('[data-mode]').forEach(b => { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(b.dataset.mode === m)); });
+  const M = MODES[m];
+  $('#modeTitle').textContent = M.label; $('#modeSub').textContent = M.sub; $('#crumb').textContent = M.label;
+  $('#sheetH').textContent = 'Параметры';
+  if (m !== 'series') {
+    $('#promptLabel').textContent = M.promptLabel; promptEl.placeholder = M.ph;
+    setPrompt(state.prompts[m] || '');
+  }
+  renderPresets(); renderCost(); renderParamSummary();
+  if (!keepSel) {
+    const remembered = state.selBy[m] && items.find(i => i.id === state.selBy[m]);
+    const latest = remembered || items.find(i => i.mode === m && i.day === 'today');
+    state.sel = latest ? latest.id : null;
+  }
+  if (m === 'series' && !keepSel) state.sel = series.builtId || (series.jobId && items.find(i => i.id === series.jobId && i.status !== 'done') ? series.jobId : null);
+  renderStage(); markFeedSel();
+}
+
+/* ---------- presets ---------- */
+function renderPresets() {
+  const m = state.mode, M = MODES[m];
+  $('#preH').textContent = M.preH;
+  const own = `<article class="pre own">${ic(m === 'face' ? 'upload' : 'pen')}<h3 class="pre-t">${M.own[0]}</h3><p>${M.own[1]}</p><button type="button" class="pre-use" data-own>${M.own[2]}</button></article>`;
+  $('#presets').innerHTML = own + PRESETS[m].map((p, i) => `<article class="pre"><img src="${pic(p.s, '4:5', 400)}" alt="" loading="lazy" width="320" height="400"><h3 class="pre-t">${esc(p.t)}</h3><button type="button" class="pre-use" data-i="${i}" aria-label="Использовать: ${esc(p.t)}">Использовать</button></article>`).join('');
+}
+$('#presets').addEventListener('click', e => {
+  const b = e.target.closest('.pre-use'); if (!b) return;
+  const m = state.mode;
+  if (b.hasAttribute('data-own')) {
+    if (m === 'face') { $('[data-slot=face-target] input').click(); return; }
+    if (m === 'series') { ideaEl.value = ''; series.key = 'custom'; ideaM.sync(); renderChars(); goCreateField(ideaEl); return; }
+    setPrompt(''); goCreateField(promptEl); return;
+  }
+  const p = PRESETS[m][+b.dataset.i];
+  if (m === 'photo' || m === 'video') {
+    setPrompt(p.p); setParam(m, 'ratio', p.r);
+    if (p.style) setParam('photo', 'style', p.style);
+    if (p.cam) setParam('video', 'camera', p.cam);
+    onParamsChanged('ratio');
+    flash($('#promptBox')); goCreateField(null, $('#promptBox'));
+    toast(`Сцена «${p.t}» — в промпте. Поправьте под себя.`);
+  } else if (m === 'face') {
+    state.uploads['face-target'] = { seed: p.s, ratio: p.r, name: p.t, kind: 'photo' };
+    renderSlot('face-target'); renderCost(); flash($('[data-slot=face-target]'));
+    goCreateField(null, $('[data-slot=face-target]'));
+    toast(`Шаблон «${p.t}» — в слоте «Куда вставить»`);
+  } else {
+    applySeriesTpl(p.key); flash($('#ideaBox')); goCreateField(null, $('#ideaBox'));
+    toast(`Идея «${p.t}» — раскадровка обновлена`);
+  }
+});
+function flash(el) { if (!el) return; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+function goCreateField(field, scrollEl) {
+  if (MOBILE.matches) {
+    const el = scrollEl || field;
+    if (el) { const y = el.getBoundingClientRect().top + window.scrollY - 130; window.scrollTo({ top: y, behavior: RM.matches ? 'auto' : 'smooth' }); }
+  } else if (scrollEl) scrollEl.scrollIntoView({ block: 'nearest', behavior: RM.matches ? 'auto' : 'smooth' });
+  if (field) field.focus({ preventScroll: MOBILE.matches });
+}
+
+/* ---------- uploads ---------- */
+function renderSlot(key) {
+  const w = $(`[data-slot="${key}"]`); if (!w) return;
+  let f = w.querySelector('.slot-fill'); const u = state.uploads[key];
+  if (!u) { if (f) f.remove(); return; }
+  if (!f) { f = document.createElement('div'); f.className = 'slot-fill'; w.append(f); }
+  const media = u.kind === 'video' && !u.seed ? `<div class="sf-vid">${ic('video')}</div>` : `<img src="${u.src || pic(u.seed, u.ratio || '4:5', 300)}" alt="">`;
+  f.innerHTML = `${media}<span>${esc(u.name)}</span><button type="button" class="slot-x" aria-label="Убрать: ${esc(u.name)}">${ic('x')}</button>`;
+  f.querySelector('.slot-x').onclick = () => { state.uploads[key] = null; renderSlot(key); renderCost(); };
+}
+$$('[data-slot] input[type=file]').forEach(inp => inp.addEventListener('change', () => {
+  const file = inp.files && inp.files[0]; if (!file) return;
+  const key = inp.closest('[data-slot]').dataset.slot;
+  const isVideo = file.type.startsWith('video');
+  const max = Number(isVideo ? inp.dataset.maxVideo || 50 : inp.dataset.max || 10);
+  const mb = file.size / 1048576;
+  inp.value = '';
+  if (mb > max) { toast(`Файл ${mb.toFixed(0)} МБ — больше лимита ${max} МБ. Сожмите его или выберите другой.`); return; }
+  state.uploads[key] = { src: isVideo ? null : URL.createObjectURL(file), name: file.name, kind: isVideo ? 'video' : 'photo', ratio: '4:5' };
+  renderSlot(key); renderCost();
+  toast(isVideo ? 'Видео добавлено' : 'Фото добавлено');
+}));
+function fromGen(key) {
+  const it = items.find(i => i.id === state.sel && i.status === 'done' && (i.mode === 'photo' || i.mode === 'face')) || items.find(i => i.status === 'done' && i.mode === 'photo');
+  state.uploads[key] = { seed: it.seed, src: it.src, ratio: it.ratio, name: 'Из генераций: ' + it.prompt.slice(0, 40), kind: 'photo' };
+  renderSlot(key); renderCost(); flash($(`[data-slot="${key}"]`));
+}
+$('#startFromGen').onclick = () => { fromGen('video-start'); toast('Выбранный кадр стал начальным для видео'); };
+$('#targetFromGen').onclick = () => { fromGen('face-target'); toast('Кадр из генераций — в слоте «Куда вставить»'); };
+
+/* ---------- faces ---------- */
+function renderFaces() {
+  $('#faces').innerHTML = ['я', 'лёша', 'вера'].map(k => {
+    const p = PEOPLE[k];
+    return `<label class="face"><input type="radio" class="vh" name="face" value="${k}"${state.face === k ? ' checked' : ''}><span class="face-b">${avatar(p.kind)}<b>${p.name}</b><small>${ic('check')}${k === 'я' ? 'селфи' : 'согласие'}</small></span></label>`;
+  }).join('') + `<button type="button" class="face-b face-add" id="addFace">${ic('camera')}<b>Добавить образ</b><small>по селфи</small></button>`;
+  $('#faces').addEventListener('change', e => { if (e.target.name === 'face') state.face = e.target.value; });
+  $('#addFace').onclick = () => toast('Добавим образ по селфи: камера попросит повернуть голову — так мы проверим, что это вы.');
+}
+
+/* ---------- series form ---------- */
+function renderChars() {
+  const idea = ideaEl.value.toLowerCase();
+  $('#chars').innerHTML = ['лёша', 'борис', 'вера'].map(k => {
+    const p = PEOPLE[k], on = idea.includes('@' + k);
+    return `<button type="button" class="char" data-k="${k}" aria-pressed="${on}">${avatar(p.kind)}<span><b>${p.name}</b><small>@${k}${on ? ', в серии' : ''}</small></span></button>`;
+  }).join('') + `<button type="button" class="char add" id="addChar">${ic('plus')}<span><b>Новый персонаж</b><small>3–5 фото и согласие</small></span></button>`;
+}
+$('#chars').addEventListener('click', e => {
+  const b = e.target.closest('.char'); if (!b) return;
+  if (b.id === 'addChar') { toast('Новый персонаж: загрузите 3–5 фото. Если это реальный человек, понадобится его согласие.'); return; }
+  const k = b.dataset.k, tag = '@' + k;
+  if (!ideaEl.value.toLowerCase().includes(tag)) { ideaEl.value = (ideaEl.value.trim() + ' ' + tag).trim(); }
+  series.key = 'custom'; series.idea = ideaEl.value; ideaM.sync(); renderChars(); flash($('#ideaBox'));
+});
+function pickRadios(el, name, opts, cur, onPick) {
+  el.innerHTML = opts.map(o => `<label class="seg"><input type="radio" class="vh" name="${name}" value="${o}"${o === cur ? ' checked' : ''}><span>${o}</span></label>`).join('');
+  el.addEventListener('change', e => onPick(e.target.value));
+}
+function applySeriesTpl(key) {
+  series.key = key; series.idea = SERIES_TPL[key].idea; series.title = SERIES_TPL[key].title;
+  ideaEl.value = series.idea; ideaM.sync(); renderChars();
+  series.scenes = makeScenes(series.scenes.length);
+  renderStoryboard(); renderCost(); if (state.mode === 'series' && !isSeriesItem(curItem())) renderStage();
+}
+$('#splitBtn').onclick = () => {
+  series.idea = ideaEl.value.trim();
+  if (!series.idea) { toast('Сначала опишите идею серии одной фразой'); ideaEl.focus(); return; }
+  const tplMatch = Object.entries(SERIES_TPL).find(([, t]) => t.idea === series.idea);
+  series.key = tplMatch ? tplMatch[0] : 'custom';
+  if (series.key === 'custom') series.title = series.idea.replace(MENTION_RE, m => nameOf(m)).slice(0, 40);
+  series.scenes = makeScenes(series.scenes.length);
+  renderStoryboard(); renderCost(); if (!isSeriesItem(curItem())) renderStage();
+  toast(`Раскадровка: ${series.scenes.length} ${plural(series.scenes.length, 'сцена', 'сцены', 'сцен')}. Каждую можно поправить.`);
+};
+
+/* ---------- storyboard ---------- */
+function bars(seed, n, w = 100) { let x = seed * 9301 + 49297, out = ''; const step = w / n; for (let i = 0; i < n; i++) { x = (x * 9301 + 49297) % 233280; const h = 4 + (x / 233280) * 16; out += `<rect x="${(i * step).toFixed(1)}" y="${(12 - h / 2).toFixed(1)}" width="${(step * .55).toFixed(1)}" height="${h.toFixed(1)}" rx=".6"/>`; } return out; }
+function renderStoryboard() {
+  const S = series.scenes, n = S.length, total = n * SCENE, q = state.params.series.q;
+  const lanes = $('#lanes'); lanes.style.setProperty('--n', n); lanes.style.setProperty('--secs', total);
+  $('#sbMeta').textContent = `Серия ${series.episode}: ${n} ${plural(n, 'сцена', 'сцены', 'сцен')}, ${fmt(total)}`;
+  $('#sbAdd').disabled = n >= 6 || series.building;
+  $('#ruler').innerHTML = S.map((s, i) => `<span style="left:${(i / n * 100).toFixed(3)}%">${fmt(i * SCENE)}</span>`).join('');
+  const built = !!series.builtId;
+  $('#clips').innerHTML = S.map((s, i) => {
+    const qlabel = s.state === 'final' ? 'Финал' : s.state === 'draft' ? '480p' : 'Эскиз';
+    const busy = s.busy;
+    const reshoot = s.state !== 'sketch' || built;
+    const price = scenePrice(q);
+    return `<div class="clip ${s.state === 'sketch' ? 'sketchy' : ''} ${s.state}" data-i="${i}">
+      <div class="clip-th"><img src="${pic(s.seed, '16:9', 360)}" alt="" loading="lazy"><span class="clip-n">${i + 1}</span><span class="clip-q">${busy ? 'Снимаем' : qlabel}</span><span class="clip-p"><i style="width:${busy ? (s.p || 0) : 0}%"></i></span></div>
+      ${s.editing ? `<textarea class="clip-ed" aria-label="Текст сцены ${i + 1}">${esc(s.text)}</textarea>` : `<p class="clip-txt">${markMentions(s.text)}</p>`}
+      <div class="clip-tools">
+        ${s.editing ? `<button type="button" class="mini hot" data-a="save">${ic('check')}Готово</button>` : `<button type="button" class="mini" data-a="edit"${series.building || busy ? ' disabled' : ''}>${ic('pen')}Править</button>`}
+        ${reshoot && !s.editing ? `<button type="button" class="mini${s.state === 'sketch' ? ' hot' : ''}" data-a="reshoot"${series.building || busy ? ' disabled' : ''} aria-label="Переснять только эту сцену, ${price} кредитов">${ic('refresh')}Переснять только эту сцену · ${price} ${BOLT}</button>` : ''}
+        ${!s.editing ? `<button type="button" class="mini icon" data-a="del" aria-label="Убрать сцену ${i + 1}"${n <= 3 || series.building || busy ? ' disabled' : ''}>${ic('trash')}</button>` : ''}
+      </div></div>`;
+  }).join('');
+  const v = series.voice, mu = series.music;
+  $('#laneV').className = 'lane lane-v' + (v === 'Без голоса' ? ' off' : '');
+  $('#laneV').innerHTML = (v === 'Без голоса' ? '' : S.map((s, i) => `<div class="lseg"><svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">${bars(i + 3, 18, 72)}</svg></div>`).join('')) + `<span class="lane-tag">${v === 'Без голоса' ? 'Без голоса' : 'Голос: ' + v.toLowerCase()}</span>`;
+  $('#laneM').className = 'lane lane-m' + (mu === 'Без музыки' ? ' off' : '');
+  $('#laneM').innerHTML = (mu === 'Без музыки' ? '' : `<svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 ${Array.from({ length: 80 }, (_, i) => `L${i * 5} ${12 - 4 - 3 * Math.abs(Math.sin(i * .7))}`).join(' ')} L400 12 ${Array.from({ length: 80 }, (_, i) => `L${400 - i * 5} ${12 + 4 + 3 * Math.abs(Math.sin(i * .7))}`).join(' ')}Z"/></svg>`) + `<span class="lane-tag">${mu === 'Без музыки' ? 'Без музыки' : 'Музыка: ' + mu.toLowerCase()}</span>`;
+  const ed = $('#clips .clip-ed'); if (ed) { ed.focus(); ed.setSelectionRange(ed.value.length, ed.value.length); }
+  movePlayhead();
+}
+$('#clips').addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); const clip = e.target.closest('.clip');
+  if (!clip) return; const i = +clip.dataset.i, s = series.scenes[i];
+  if (!b) { if (isSeriesItem(curItem()) && curItem().id === series.builtId) seek(i * SCENE + .01); return; }
+  const a = b.dataset.a;
+  if (a === 'edit') { series.scenes.forEach(x => x.editing = false); s.editing = true; renderStoryboard(); }
+  if (a === 'save') saveClip(i);
+  if (a === 'del') { series.scenes.splice(i, 1); renderStoryboard(); renderCost(); toast(`Сцена ${i + 1} убрана`); }
+  if (a === 'reshoot') reshootScene(i);
+});
+$('#clips').addEventListener('keydown', e => { if (e.target.classList.contains('clip-ed') && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { saveClip(+e.target.closest('.clip').dataset.i); } });
+function saveClip(i) {
+  const s = series.scenes[i], ed = $(`#clips .clip[data-i="${i}"] .clip-ed`);
+  const nt = ed ? ed.value.trim() : s.text; s.editing = false;
+  if (nt && nt !== s.text) { s.text = nt; s.state = 'sketch'; s.seed = pickSeed(nt) === POOL[(poolI - 1 + POOL.length) % POOL.length] ? s.seed : pickSeed(nt); toast(`Сцена ${i + 1} изменена. Переснимите только её — остальные останутся.`); }
+  renderStoryboard(); renderCost();
+}
+$('#sbAdd').onclick = () => {
+  const S = series.scenes; if (S.length >= 6) return;
+  const t = tplScenes(); const used = new Set(S.map(s => s.text));
+  const next = t.find(x => !used.has(x[0])) || ['Новая сцена: опишите, что происходит', POOL[S.length % POOL.length]];
+  S.splice(S.length - 1, 0, { text: next[0], seed: next[1], state: 'sketch' });
+  renderStoryboard(); renderCost(); toast(`Добавлена сцена ${S.length - 1}`);
+};
+function reshootScene(i) {
+  const q = state.params.series.q, s = series.scenes[i], c = scenePrice(q);
+  if (!spend(c)) return;
+  s.busy = true; s.p = 0;
+  series.jobs.push({ i, q, t: 0, dur: MODES.series.real * 1.3 });
+  renderStoryboard(); startTicker();
+  toast(`Переснимаем только сцену ${i + 1} — остальные не трогаем`);
+}
+function movePlayhead() {
+  const ph = $('#ph'), it = curItem();
+  if (it && it.id === series.builtId && player.it === it) { ph.style.left = (player.t / player.total * 100) + '%'; ph.hidden = false; }
+  else ph.hidden = !(series.builtId);
+  $$('#clips .clip').forEach(c => c.classList.toggle('now', !!(player.it && player.it.id === series.builtId && player.playing && Math.min(series.scenes.length - 1, Math.floor(player.t / SCENE)) === +c.dataset.i)));
+}
+
+/* ---------- create ---------- */
+function create() {
+  const m = state.mode;
+  if (m === 'series') return buildOrNext();
+  const text = promptEl.value.trim(); state.prompts[m] = promptEl.value;
+  const p = state.params[m];
+  if (m === 'face') {
+    const t = state.uploads['face-target'];
+    if (!t) { toast('Добавьте фото или видео, куда вставить лицо'); flash($('[data-slot=face-target]')); goCreateField(null, $('[data-slot=face-target]')); return; }
+    const c = currentCost(); if (!spend(c)) return;
+    const it = mk({ mode: 'face', prompt: text || t.name, seed: t.seed || 'tram', src: t.src, ratio: t.ratio || '4:5', face: state.face, quality: p.quality, keepExpr: p.keepExpr, kind: t.kind, duration: t.kind === 'video' ? 5 : undefined, cost: c, status: 'queued', progress: 0, wait: 1300, dur: MODES.face.real, eta: MODES.face.eta, when: 'Сегодня, ' + hhmm() });
+    return launch([it]);
+  }
+  const start = m === 'video' && state.uploads['video-start'];
+  if (!text && !start && !(m === 'photo' && state.uploads['photo-own'])) { toast('Опишите кадр или выберите сцену ниже'); flash($('#promptBox')); goCreateField(promptEl, $('#promptBox')); return; }
+  const c = currentCost(); if (!spend(c)) return;
+  const seed = start && start.seed ? start.seed : pickSeed(text);
+  const own = m === 'photo' ? state.uploads['photo-own'] : start;
+  const n = m === 'photo' ? p.count : 1, bid = uid;
+  const batch = Array.from({ length: n }, (_, i) => mk({
+    mode: m, prompt: text || 'По своему фото', seed, src: own && own.src ? own.src : undefined, ratio: p.ratio, model: p.model, style: p.style, duration: p.duration, camera: p.camera, sound: p.sound, q: p.q,
+    v: i % 4, cost: Math.round(c / n), status: 'queued', progress: 0, wait: 1300 + i * 450, dur: MODES[m].real * (m === 'video' && p.q === 'draft' ? .6 : 1) + i * 650, eta: m === 'video' && p.q === 'draft' ? 30 : MODES[m].eta, when: 'Сегодня, ' + hhmm(), batch: n > 1 ? bid : undefined,
+  }));
+  launch(batch);
+}
+function launch(batch, { quiet = false } = {}) {
+  items.unshift(...batch);
+  select(batch[0].id, { fromCreate: true });
+  renderFeed(); renderLibrary(); startTicker();
+  if (!quiet) toast(`В очереди: ${batch.length > 1 ? batch.length + ' ' + plural(batch.length, 'кадр', 'кадра', 'кадров') : MODES[batch[0].mode].label.toLowerCase()}. Можно уйти — всё сохранится в библиотеке.`);
+  if (MOBILE.matches) setScreen('results');
+}
+function buildOrNext() {
+  const q = state.params.series.q, c = currentCost();
+  if (c === 0) return nextEpisode();
+  if (series.building) return;
+  if (!ideaEl.value.trim()) { toast('Опишите идею серии одной фразой'); ideaEl.focus(); return; }
+  if (!spend(c)) return;
+  series.building = true;
+  const todo = series.scenes.map((s, i) => needsRender(s, q) ? i : -1).filter(i => i >= 0);
+  const it = mk({ mode: 'series', title: `Серия ${series.episode}. ${series.title}`, prompt: ideaEl.value.trim(), scenes: series.scenes.map(s => ({ ...s })), ratio: state.params.series.ratio, duration: series.scenes.length * SCENE, voice: series.voice, music: series.music, subs: state.params.series.subs, q, cost: c, status: 'queued', progress: 0, wait: 900, dur: todo.length * MODES.series.real + 1100, eta: todo.length * 30, todo, when: 'Сегодня, ' + hhmm(), project: 'Сериал про курьера', seed: series.scenes[0].seed });
+  series.jobId = it.id;
+  launch([it], { quiet: true });
+  toast(`Собираем серию ${series.episode}: ${todo.length} ${plural(todo.length, 'сцена', 'сцены', 'сцен')} в работе`);
+  renderStoryboard(); renderCost();
+}
+function nextEpisode() {
+  series.episode++;
+  const key = series.key === 'courier' ? 'roofs' : series.key === 'roofs' ? 'night' : series.key;
+  if (SERIES_TPL[key] && key !== series.key) { series.key = key; series.idea = SERIES_TPL[key].idea; series.title = SERIES_TPL[key].title; }
+  else series.idea = (ideaEl.value.match(MENTION_RE) || ['@лёша']).slice(0, 2).join(' и ') + ' — что дальше?';
+  ideaEl.value = series.idea; ideaM.sync(); renderChars();
+  series.scenes = makeScenes(series.scenes.length); series.builtId = null;
+  state.sel = null; state.selBy.series = null;
+  renderStoryboard(); renderCost(); renderStage(); markFeedSel();
+  if (MOBILE.matches) setScreen('create');
+  toast(`Серия ${series.episode}: персонажи те же. Поправьте идею или соберите как есть.`);
+}
+
+/* ---------- ticker ---------- */
+let tick = null, lastT = 0;
+function startTicker() { if (tick) return; lastT = performance.now(); tick = setInterval(step, 90); }
+function step() {
+  const now = performance.now(), dt = Math.min(400, now - lastT); lastT = now;
+  let active = false;
+  for (const it of items) {
+    if (it.status === 'queued') {
+      active = true; it.wait -= dt;
+      if (it.wait <= 0) { it.status = 'running'; it.progress = 0; refreshItem(it); } else refreshProgress(it);
+    } else if (it.status === 'running') {
+      active = true; it.progress = Math.min(100, it.progress + dt / it.dur * 100);
+      if (it.mode === 'series') seriesProgress(it);
+      if (it.progress >= 100) finish(it); else refreshProgress(it);
+    }
+  }
+  for (const j of series.jobs) {
+    active = true; j.t += dt; const s = series.scenes[j.i]; if (!s) { j.done = true; continue; }
+    s.p = Math.min(100, j.t / j.dur * 100);
+    const bar = $(`#clips .clip[data-i="${j.i}"] .clip-p i`); if (bar) bar.style.width = s.p + '%';
+    if (s.p >= 100) {
+      s.busy = false; s.state = j.q === 'final' ? 'final' : 'draft'; j.done = true;
+      const built = items.find(i => i.id === series.builtId);
+      if (built) { built.scenes = series.scenes.map(x => ({ ...x, busy: false })); built.cost += scenePrice(j.q); if (curItem() === built) renderStage(); }
+      renderStoryboard(); renderCost();
+      toast(`Сцена ${j.i + 1} переснята, серия обновлена`);
+    }
+  }
+  series.jobs = series.jobs.filter(j => !j.done);
+  updateBadge();
+  if (!active) { clearInterval(tick); tick = null; }
+}
+function seriesProgress(it) {
+  const todo = it.todo, k = todo.length, scenesPart = 90;
+  todo.forEach((idx, n) => {
+    const local = clamp((it.progress / scenesPart * k - n) * 100, 0, 100);
+    const s = series.scenes[idx]; if (!s) return;
+    if (local > 0 && local < 100) { s.busy = true; s.p = local; }
+    if (local >= 100 && s.busy) { s.busy = false; s.state = it.q === 'final' ? 'final' : 'draft'; renderStoryboard(); return; }
+    const clip = $(`#clips .clip[data-i="${idx}"]`);
+    if (clip) { clip.querySelector('.clip-p i').style.width = local + '%'; clip.querySelector('.clip-q').textContent = local > 0 && local < 100 ? 'Снимаем' : clip.querySelector('.clip-q').textContent; }
+  });
+}
+function finish(it) {
+  it.status = 'done'; it.progress = 100; it.justDone = true;
+  if (it.mode === 'series') {
+    series.scenes.forEach(s => { s.busy = false; if (it.todo.includes(series.scenes.indexOf(s))) s.state = it.q === 'final' ? 'final' : 'draft'; });
+    it.scenes = series.scenes.map(s => ({ ...s }));
+    series.building = false; series.builtId = it.id; state.selBy.series = it.id;
+    renderStoryboard(); renderCost();
+    toast(`${it.title} готова${it.q === 'draft' ? ' в черновике. Нравится — переключите на «Финал»' : ''}`, { label: 'Смотреть', fn: () => { select(it.id); if (MOBILE.matches) setScreen('results'); play(); } });
+  } else {
+    const batch = items.filter(x => x.batch && x.batch === it.batch);
+    const allDone = !it.batch || batch.every(x => x.status === 'done');
+    if (allDone) {
+      const n = it.batch ? batch.length : 1;
+      const msg = `Готово: ${n > 1 ? n + ' ' + plural(n, 'кадр', 'кадра', 'кадров') : MODES[it.mode].label.toLowerCase()}`;
+      const notified = (it.batch ? batch : [it]).some(x => x.notify);
+      toast(notified ? `${msg}. Вы просили сообщить — сообщаем.` : msg, { label: 'Открыть', fn: () => { select(it.batch ? batch[batch.length - 1].id : it.id); if (MOBILE.matches) setScreen('results'); } });
+    }
+  }
+  refreshItem(it);
+  setTimeout(() => { it.justDone = false; }, 1400);
+}
+function updateBadge() {
+  const n = items.filter(i => i.status === 'queued' || i.status === 'running').length + series.jobs.length;
+  const b = $('#qBadge'); b.hidden = n === 0; b.textContent = n;
+}
+function statusText(it) {
+  if (it.status === 'queued') return `В очереди · ${etaTxt(it.eta)}`;
+  if (it.status === 'running') return `Создаём · ${Math.floor(it.progress)}%`;
+  if (it.status === 'failed') return 'Не вышло · кредиты вернулись';
+  return 'Готово';
+}
+const remaining = it => Math.max(1, Math.ceil(it.eta * (1 - it.progress / 100)));
+
+/* ---------- selection & stage ---------- */
+const curItem = () => items.find(i => i.id === state.sel) || null;
+const isSeriesItem = it => it && it.mode === 'series';
+function select(id, { fromCreate = false } = {}) {
+  const it = items.find(i => i.id === id); if (!it) return;
+  state.sel = id; state.selBy[it.mode] = id;
+  if (it.mode !== state.mode) setMode(it.mode, { keepSel: true });
+  renderStage(); markFeedSel();
+  if (!fromCreate && !MOBILE.matches) $('#canvas').scrollTo({ top: 0, behavior: RM.matches ? 'auto' : 'smooth' });
+}
+function markFeedSel() {
+  $$('#feedGrid .card').forEach(c => { const on = +c.dataset.card === state.sel; c.classList.toggle('sel', on); const h = c.querySelector('.card-hit'); if (h) h.setAttribute('aria-pressed', String(on)); });
+}
+function mediaHTML(it, long = 600, extraImg = '') {
+  const src = it.src || pic(it.seed, it.ratio, long);
+  const alt = extraImg ? esc(nameOf(it.prompt)) : '';
+  const lz = long < 1000 ? ' loading="lazy"' : '';
+  if (it.mode === 'face') return `<div class="comp"><img src="${src}" alt="${alt}" class="v${it.v || 0}"${lz} ${extraImg}>${figure(it.face)}</div>`;
+  if (it.mode === 'series') return `<img src="${pic(it.scenes[0].seed, it.ratio, long)}" alt="${alt}"${lz} ${extraImg}>`;
+  return `<img src="${src}" alt="${alt}" class="v${it.v || 0}"${lz} ${extraImg}>`;
+}
+let frameRatio = '4:5';
+function renderStage() {
+  pause(true);
+  const it = curItem(), m = state.mode;
+  frame.classList.remove('guides');
+  let html = '', over = '', cls = '', tl = '', tr = '', bl = '', br = '';
+  $('#pbar').hidden = true;
+  if (m === 'series' && !isSeriesItem(it)) {
+    frameRatio = state.params.series.ratio;
+    html = series.scenes.map((s, i) => `<img class="sc sketch${i === 0 ? ' on' : ''}" src="${pic(s.seed, frameRatio, 1200)}" alt="">`).join('');
+    over = `<b>Черновик серии ${series.episode}</b><span>${MOBILE.matches ? 'Проверьте сцены в «Создать»' : 'Проверьте сцены в раскадровке ниже'} и нажмите «${series.scenes.some(s => s.state !== 'sketch') ? 'Пересобрать серию' : 'Собрать серию'}»</span>`;
+    tl = `<span>${frameRatio}</span><span>${state.params.series.q === 'draft' ? '854×480, черновик' : SIZE[frameRatio]}</span>`; tr = `<span>Серия ${series.episode}</span>`; bl = tc(0); br = `${series.scenes.length} ${plural(series.scenes.length, 'сцена', 'сцены', 'сцен')}`;
+    frame.classList.add('guides');
+  } else if (!it) {
+    frameRatio = state.params[m] && state.params[m].ratio ? state.params[m].ratio : '4:5';
+    over = `<b>Новый кадр</b><span>${m === 'face' ? 'Выберите лицо и кадр, куда его вставить' : (MOBILE.matches ? 'Опишите его в «Создать» или выберите сцену' : 'Опишите его слева или выберите сцену')}</span>`;
+    tl = `<span>${frameRatio}</span><span>${SIZE[frameRatio]}</span>`; tr = `<span>${MODES[m].label}</span>`;
+    frame.classList.add('guides');
+  } else {
+    frameRatio = it.ratio;
+    const draft = it.q === 'draft';
+    tl = `<span>${it.ratio}</span><span>${draft ? SIZE_DRAFT[it.ratio] + ', черновик' : SIZE[it.ratio]}</span>`;
+    tr = it.mode === 'series' ? `<span>${esc(it.title.split('.')[0])}</span><span>${esc(it.music)}</span>` : `<span>${MODES[it.mode].label}</span><span>${it.mode === 'face' ? 'Лицо: ' + PEOPLE[it.face].name : (it.model || 'Авто')}</span>`;
+    br = it.mode === 'series' ? `${it.scenes.length} ${plural(it.scenes.length, 'сцена', 'сцены', 'сцен')}` : `Сид ${it.sd}`;
+    bl = it.duration ? tc(0) : (it.style && it.style !== 'Без стиля' ? `Стиль: ${it.style.toLowerCase()}` : '');
+    if (it.status === 'queued') {
+      cls = 'q'; frame.classList.add('guides');
+      over = `${ic('clock')}<b>В очереди · ${etaTxt(it.eta)}</b><span>Можно уйти со страницы — результат сохранится в библиотеке.</span>${notifyBtn(it, 'act-in')}`;
+    } else if (it.status === 'running') {
+      cls = 'run';
+      if (it.mode === 'series') html = it.scenes.map((s, i) => `<img class="sc sketch${i === 0 ? ' on' : ''}" src="${pic(s.seed, it.ratio, 1200)}" alt="">`).join('');
+      else html = mediaHTML(it, 1200, `style="${devFilter(it.progress)}"`);
+      over = `<b class="num" id="runT">${runLabel(it)}</b><span class="num" id="runE">${etaTxt(remaining(it))}</span>`;
+    } else if (it.status === 'failed') {
+      html = mediaHTML(it, 1200, 'style="filter:grayscale(1) brightness(.35)"');
+      over = `${ic('alert')}<b>Не вышло</b><span>${esc(it.note || 'Не получилось или не прошло модерацию — кредиты вернутся автоматически.')}</span>`;
+    } else if (it.mode === 'series') {
+      html = it.scenes.map((s, i) => `<img class="sc${s.state === 'sketch' ? ' sketch' : ''}${i === 0 ? ' on' : ''}" src="${pic(s.seed, it.ratio, 1200)}" alt="${esc(nameOf(s.text))}">`).join('') + (it.subs !== false ? `<p class="subt" id="subt">${esc(nameOf(it.scenes[0].text))}</p>` : '');
+      setupPlayer(it);
+    } else {
+      html = mediaHTML(it, 1200, it.justDone ? `style="${devFilter(99)}"` : 'data-x="1"');
+      if (it.mode === 'face') html += `<span class="ai">Создано ИИ</span>`;
+      if (it.duration) setupPlayer(it);
+    }
+  }
+  fm.innerHTML = html;
+  if (it && it.justDone && it.mode !== 'series') {
+    fm.insertAdjacentHTML('beforeend', '<div class="devmask"></div>');
+    setTimeout(() => { const im = fm.querySelector('img'); if (im) { im.style.filter = ''; im.style.transform = ''; } }, 40);
+    setTimeout(() => { const d = fm.querySelector('.devmask'); if (d) d.remove(); }, 1300);
+  }
+  fstate.className = 'fstate ' + cls; fstate.innerHTML = over;
+  if (it && it.status === 'running') fstate.insertAdjacentHTML('beforeend', `<div class="fbar"><i id="runBar" style="width:${it.progress}%"></i></div>`);
+  $('#rTL').innerHTML = tl; $('#rTR').innerHTML = tr; $('#rBL').innerHTML = bl; $('#rBR').innerHTML = br;
+  fitAll(); renderActs(); renderInspector(); movePlayhead();
+}
+const devFilter = p => { const k = p / 100; return `filter:blur(${(22 * (1 - k)).toFixed(1)}px) saturate(${k.toFixed(2)}) brightness(${(.45 + .55 * k).toFixed(2)});transform:scale(${(1.08 - .08 * k).toFixed(3)})`; };
+const runLabel = it => it.mode === 'series' ? `Собираем серию · ${Math.floor(it.progress)}%` : `Создаём · ${Math.floor(it.progress)}%`;
+function notifyBtn(it, cls = '') {
+  return `<button type="button" class="notify ${cls}" data-notify="${it.id}" aria-pressed="${!!it.notify}">${ic('bell')}${it.notify ? 'Сообщим, когда готово' : 'Сообщить, когда готово'}</button>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-notify]'); if (!b) return;
+  const it = items.find(i => i.id === +b.dataset.notify); if (!it) return;
+  const group = it.batch ? items.filter(x => x.batch === it.batch) : [it];
+  const on = !it.notify; group.forEach(x => x.notify = on);
+  $$(`[data-notify]`).forEach(n => { const x = items.find(i => i.id === +n.dataset.notify); if (x && group.includes(x)) { n.setAttribute('aria-pressed', String(on)); n.innerHTML = `${ic('bell')}${on ? 'Сообщим, когда готово' : 'Сообщить, когда готово'}`; } });
+  toast(on ? 'Пришлём уведомление, когда будет готово. Страницу можно закрыть.' : 'Уведомление отменено');
+});
+function fitBox(ratio) {
+  const mob = MOBILE.matches, px = mob ? 14 : 44, py = mob ? 30 : 34;
+  const W = vf.clientWidth - px * 2, H = vf.clientHeight - py * 2;
+  if (W <= 0 || H <= 0) return null;
+  const [a, b] = RATIO[ratio] || [4, 5]; let w = W, h = W * b / a; if (h > H) { h = H; w = H * a / b; }
+  return [Math.round(w), Math.round(h)];
+}
+function fitAll() {
+  const f = fitBox(frameRatio); if (!f) return;
+  frame.style.width = f[0] + 'px'; frame.style.height = f[1] + 'px'; frame.style.setProperty('--fh', f[1] + 'px');
+  const m = state.mode, it = curItem();
+  const next = (m === 'photo' || m === 'video') && state.params[m].ratio;
+  if (it && next && next !== it.ratio) {
+    const g = fitBox(next); guide.style.width = g[0] + 'px'; guide.style.height = g[1] + 'px';
+    $('#guideL').textContent = `Следующий кадр ${next}`; guide.classList.add('on');
+  } else guide.classList.remove('on');
+}
+new ResizeObserver(() => fitAll()).observe(vf);
+
+/* ---------- player ---------- */
+const player = { it: null, t: 0, total: 0, playing: false, timer: null, last: 0 };
+function setupPlayer(it) {
+  player.it = it; player.t = 0; player.total = it.mode === 'series' ? it.scenes.length * SCENE : it.duration;
+  $('#pbar').hidden = false;
+  $('#scrubSegs').innerHTML = it.mode === 'series' ? it.scenes.map(() => '<i></i>').join('') : '<i></i>';
+  $('#scrub').setAttribute('aria-valuemax', player.total);
+  updatePlayer();
+}
+function play() {
+  if (!player.it) return;
+  if (player.t >= player.total - .05) player.t = 0;
+  player.playing = true; player.last = performance.now();
+  clearInterval(player.timer);
+  player.timer = setInterval(() => { const n = performance.now(); player.t += (n - player.last) / 1000; player.last = n; if (player.t >= player.total) { player.t = player.total; pause(); } updatePlayer(); }, 50);
+  updatePlayer();
+}
+function pause(silent) { clearInterval(player.timer); player.playing = false; if (silent) { player.it = null; return; } updatePlayer(); }
+function seek(t) { if (!player.it) return; player.t = clamp(t, 0, player.total); updatePlayer(); }
+function updatePlayer() {
+  const it = player.it; if (!it) return;
+  const t = player.t, T = player.total, p = T ? t / T : 0;
+  $('#pTime').textContent = `${fmt(t)} / ${fmt(T)}`;
+  $('#scrubFill').style.width = (p * 100) + '%'; $('#scrubHead').style.left = (p * 100) + '%';
+  const sc = $('#scrub'); sc.setAttribute('aria-valuenow', Math.round(t)); sc.setAttribute('aria-valuetext', `${fmt(t)} из ${fmt(T)}`);
+  $('#pPlay').innerHTML = ic(player.playing ? 'pause' : 'play', 'fill'); $('#pPlay').setAttribute('aria-label', player.playing ? 'Пауза' : 'Смотреть');
+  $('#rBL').textContent = tc(t);
+  if (it.mode === 'series') {
+    const i = Math.min(it.scenes.length - 1, Math.floor(t / SCENE)), local = (t - i * SCENE) / SCENE;
+    $$('#fm img.sc').forEach((im, k) => { im.classList.toggle('on', k === i); if (!RM.matches) im.style.transform = k === i ? `scale(${1 + .06 * local}) translate(${-1.5 * local}%, ${-1 * local}%)` : ''; });
+    const st = $('#subt'); if (st) st.textContent = nameOf(it.scenes[i].text);
+    $('#pScene').textContent = `Сцена ${i + 1} из ${it.scenes.length}`;
+  } else {
+    $('#pScene').textContent = it.camera ? `Камера: ${it.camera.toLowerCase()}` : '';
+    const im = $('#fm img'); if (im && !RM.matches && !it.justDone) im.style.transform = `scale(${1.02 + .1 * p}) translate(${-2 * p}%, ${-1.4 * p}%)`;
+  }
+  movePlayhead();
+}
+$('#pPlay').onclick = () => player.playing ? pause() : play();
+(() => {
+  const sc = $('#scrub'); let drag = false;
+  const at = e => { const r = sc.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * player.total); };
+  sc.addEventListener('pointerdown', e => { drag = true; sc.setPointerCapture(e.pointerId); at(e); });
+  sc.addEventListener('pointermove', e => { if (drag) at(e); });
+  sc.addEventListener('pointerup', () => { drag = false; });
+  sc.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { seek(player.t + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { seek(player.t - 1); e.preventDefault(); }
+    if (e.key === 'Home') { seek(0); e.preventDefault(); }
+    if (e.key === 'End') { seek(player.total); e.preventDefault(); }
+    if (e.key === ' ') { player.playing ? pause() : play(); e.preventDefault(); }
+  });
+})();
+
+/* ---------- actions ---------- */
+function renderActs() {
+  const it = curItem(), m = state.mode;
+  const ready = it && it.status === 'done';
+  let list;
+  if (m === 'series') {
+    const isBuilt = ready && isSeriesItem(it);
+    list = [
+      ['next', 'skip', 'Следующая серия', !isBuilt, 'Сначала соберите серию', isBuilt ? 'pri' : ''],
+      ['edit', 'pen', 'Править сцены', false],
+      ['download', 'download', 'Скачать', !isBuilt, 'Серия ещё не собрана'],
+      ['share', 'share', 'Поделиться', !isBuilt, 'Серия ещё не собрана'],
+    ];
+  } else {
+    const nr = !ready ? (it ? 'Дождитесь результата' : 'Сначала создайте кадр') : '';
+    const isVid = it && (it.mode === 'video' || it.kind === 'video');
+    list = [];
+    if (ready && it.mode === 'video' && it.q === 'draft') list.push(['final', 'max', `Сделать финал · ${videoPrice(it.duration, 'final', it.model)} ${BOLT}`, false, '', 'pri']);
+    list.push(
+      ['more', 'refresh', 'Ещё варианты', !ready, nr],
+      ['upscale', 'max', 'Улучшить', !ready || (it.mode === 'video' && it.q === 'draft'), nr || 'Сначала сделайте финал'],
+      ['animate', 'video', 'Оживить → видео', !ready || isVid, nr || 'Это уже видео'],
+      ['extend', 'skip', 'Продлить', !ready || !isVid, nr || 'Продлить можно только видео'],
+      ['faceswap', 'face', 'Заменить лицо', !ready || it.mode === 'face', nr || 'Лицо уже заменено'],
+      ['download', 'download', 'Скачать', !ready, nr],
+      ['share', 'share', 'Поделиться', !ready, nr],
+    );
+  }
+  $('#acts').innerHTML = list.map(([k, i, l, dis, why, cls]) => `<button type="button" class="act ${cls || ''}" data-act="${k}" aria-disabled="${!!dis}"${dis && why ? ` title="${why}" data-why="${why}"` : ''}>${ic(i)}<span>${l}</span></button>`).join('');
+}
+$('#acts').addEventListener('click', e => {
+  const b = e.target.closest('.act'); if (!b) return;
+  if (b.getAttribute('aria-disabled') === 'true') { toast(b.dataset.why || 'Пока недоступно'); return; }
+  const it = curItem(), k = b.dataset.act;
+  const clone = (o) => mk(Object.assign({}, it, { id: undefined, status: 'queued', progress: 0, wait: 1100, dur: MODES[it.mode].real, eta: MODES[it.mode].eta, when: 'Сегодня, ' + hhmm(), fav: false, day: 'today', sd: rnd(), notify: false, batch: undefined, justDone: false }, o));
+  if (k === 'more') {
+    const n = 2, c = (it.cost || 3) * n; if (!spend(c)) return;
+    const b0 = uid + 1; launch([clone({ v: (it.v + 1) % 4, cost: it.cost, batch: b0 }), clone({ v: (it.v + 2) % 4, cost: it.cost, wait: 1600, batch: b0 })], { quiet: true });
+    toast('Ещё 2 варианта — в очереди');
+  }
+  if (k === 'upscale') { if (!spend(2)) return; launch([clone({ cost: 2, up: true, prompt: it.prompt, dur: 3200, eta: 25 })], { quiet: true }); toast('Улучшаем качество: ×2 к размеру и резкость'); }
+  if (k === 'final') { const c = videoPrice(it.duration, 'final', it.model); if (!spend(c)) return; launch([clone({ q: 'final', cost: c, dur: MODES.video.real, eta: 80 })], { quiet: true }); toast('Делаем финал в 1080p — черновик останется в библиотеке'); }
+  if (k === 'extend') { const c = videoPrice(5, it.q || 'final', it.model); if (!spend(c)) return; launch([clone({ duration: (it.duration || 5) + 5, cost: c, mode: 'video', prompt: it.prompt + ' — продолжение' })], { quiet: true }); toast(`Продлеваем на 5 секунд`); }
+  if (k === 'animate') {
+    state.uploads['video-start'] = { seed: it.seed, src: it.src, ratio: it.ratio, name: 'Из генераций: ' + nameOf(it.prompt).slice(0, 36), kind: 'photo' };
+    setMode('video');
+    setParam('video', 'ratio', it.ratio === '16:9' ? '16:9' : it.ratio === '1:1' ? '1:1' : '9:16'); onParamsChanged('ratio');
+    renderSlot('video-start');
+    if (!promptEl.value.trim()) setPrompt('Лёгкое движение в кадре, камера медленно наезжает');
+    if (MOBILE.matches) setScreen('create');
+    flash($('[data-slot=video-start]'));
+    toast('Кадр стал начальным для видео. Опишите движение и нажмите «Создать».');
+  }
+  if (k === 'faceswap') {
+    state.uploads['face-target'] = { seed: it.seed, src: it.src, ratio: it.ratio, name: 'Из генераций: ' + nameOf(it.prompt).slice(0, 36), kind: it.mode === 'video' ? 'video' : 'photo' };
+    setMode('face'); renderSlot('face-target'); renderCost();
+    if (MOBILE.matches) setScreen('create');
+    flash($('[data-slot=face-target]'));
+    toast('Кадр — в слоте «Куда вставить». Выберите лицо.');
+  }
+  if (k === 'download') toast(it ? `Скачиваем ${it.mode === 'series' ? 'серию, MP4' : (it.duration ? 'MP4' : 'JPG')} — в концепте файл не создаётся` : '');
+  if (k === 'share') toast('Ссылка скопирована. В концепте это просто сообщение.');
+  if (k === 'next') nextEpisode();
+  if (k === 'edit') { if (MOBILE.matches) { setScreen('create'); setTimeout(() => goCreateField(null, $('#sb')), 60); } else $('#sb').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); }
+});
+
+/* ---------- inspector ---------- */
+function renderInspector() {
+  const it = curItem(), m = state.mode, el = $('#insp');
+  if (m === 'series' && !isSeriesItem(it)) {
+    const chars = [...new Set((ideaEl.value.match(MENTION_RE) || []).map(x => x.slice(1).toLowerCase()).filter(k => PEOPLE[k]))];
+    el.innerHTML = `<h2>${ic('film')}Серия ${series.episode}, черновик</h2><p class="when">Ещё не собрана</p><p class="ip">${markMentions(ideaEl.value || 'Идея пока не написана')}</p>
+      <div class="cast">${chars.map(k => `<span>${avatar(PEOPLE[k].kind)}${PEOPLE[k].short}</span>`).join('')}</div>
+      <dl><dt>Сцен</dt><dd>${series.scenes.length}</dd><dt>Длительность</dt><dd>${fmt(series.scenes.length * SCENE)}</dd><dt>Голос</dt><dd>${series.voice}</dd><dt>Музыка</dt><dd>${series.music}</dd><dt>Формат</dt><dd>${state.params.series.ratio}</dd><dt>Качество</dt><dd>${state.params.series.q === 'draft' ? 'черновик, 480p' : 'финал, 1080p'}</dd></dl>`;
+    return;
+  }
+  if (!it) { el.innerHTML = `<h2>${ic(MODES[m].icon)}Новый кадр</h2><p class="empty">Здесь появятся промпт и параметры выбранного результата.</p>`; return; }
+  const rows = [['Режим', MODES[it.mode].label]];
+  if (it.mode === 'series') rows.push(['Сцен', it.scenes.length], ['Длительность', fmt(it.duration)], ['Голос', it.voice], ['Музыка', it.music]);
+  if (it.model && it.mode !== 'face' && it.mode !== 'series') rows.push(['Модель', it.model]);
+  rows.push(['Формат', it.ratio]);
+  if (it.q) rows.push(['Качество', it.q === 'draft' ? 'черновик, 480p' : 'финал, 1080p']);
+  else rows.push(['Размер', it.up ? SIZE[it.ratio].replace(/\d+/g, d => d * 2) : SIZE[it.ratio]]);
+  if (it.duration && it.mode !== 'series') rows.push(['Длительность', it.duration + ' с']);
+  if (it.camera) rows.push(['Камера', it.camera]);
+  if (it.mode === 'face') rows.push(['Лицо', PEOPLE[it.face].name], ['Метка', 'Создано ИИ']);
+  if (it.style && it.style !== 'Без стиля') rows.push(['Стиль', it.style]);
+  if (it.mode !== 'series') rows.push(['Сид', it.sd]);
+  rows.push(['Стоимость', it.status === 'failed' ? `0, вернули ${it.cost} ${BOLT}` : `${it.cost} ${BOLT}`, true]);
+  el.innerHTML = `<h2>${ic(MODES[it.mode].icon)}${esc(it.title || MODES[it.mode].label)}${it.up ? ', улучшено' : ''}</h2><p class="when">${it.when}${it.project && it.project !== 'Без проекта' ? ', ' + esc(it.project) : ''}</p>
+    <p class="ip">${markMentions(it.prompt)}</p>
+    <dl>${rows.map(([a, b, raw]) => `<dt>${a}</dt><dd>${raw ? b : esc(b)}</dd>`).join('')}</dl>
+    <div class="ib"><button type="button" class="act" data-repeat="${it.id}">${ic('repeat')}<span>Повторить</span></button><button type="button" class="act" data-fav="${it.id}" aria-pressed="${it.fav}">${ic('star')}<span>${it.fav ? 'В избранном' : 'В избранное'}</span></button></div>`;
+}
+document.addEventListener('click', e => {
+  const r = e.target.closest('[data-repeat]'); if (r) { repeat(items.find(i => i.id === +r.dataset.repeat)); return; }
+  const f = e.target.closest('[data-fav]'); if (f) { const it = items.find(i => i.id === +f.dataset.fav); it.fav = !it.fav; renderInspector(); renderLibrary(); toast(it.fav ? 'Добавлено в избранное' : 'Убрано из избранного'); }
+});
+function repeat(it) {
+  if (!it) return;
+  if (it.mode === 'series') {
+    setMode('series');
+    ideaEl.value = it.prompt; series.idea = it.prompt; ideaM.sync(); renderChars();
+    toast('Идея серии подставлена. Персонажи те же.');
+  } else {
+    setMode(it.mode, { keepSel: true });
+    if (it.mode === 'face') { state.face = it.face; renderFaces(); state.uploads['face-target'] = { seed: it.seed, src: it.src, ratio: it.ratio, name: nameOf(it.prompt).slice(0, 40), kind: it.kind || 'photo' }; renderSlot('face-target'); }
+    else {
+      setPrompt(it.prompt);
+      ['ratio', 'model', 'style', 'duration', 'camera', 'sound', 'q'].forEach(k => { if (it[k] !== undefined && state.params[it.mode][k] !== undefined) setParam(it.mode, k, it[k]); });
+    }
+    renderCost(); renderParamSummary(); fitAll();
+    toast('Промпт и параметры подставлены — можно менять');
+  }
+  if (MOBILE.matches) setScreen('create');
+  flash(it.mode === 'series' ? $('#ideaBox') : $('#promptBox'));
+}
+
+/* ---------- feed ---------- */
+function cardHTML(it) {
+  const sel = it.id === state.sel, M = MODES[it.mode];
+  const lab = `${M.label}: ${nameOf(it.prompt).slice(0, 60)}`;
+  if (it.status === 'queued' || it.status === 'running') {
+    const img = it.status === 'running' ? mediaHTML(it, 400, `style="${devFilter(it.progress * .6)}"`) : '';
+    return `<div class="card q${sel ? ' sel' : ''}" data-card="${it.id}">${img}<button type="button" class="card-hit" aria-pressed="${sel}" aria-label="${esc(lab)}, ${statusText(it)}"></button><span class="qic">${ic(M.icon)}</span>
+      <span class="q-t num">${statusText(it)}</span><span class="q-bar"><i style="width:${it.status === 'running' ? it.progress : 0}%"></i></span>${it.status === 'queued' ? notifyBtn(it) : `<span class="q-p">${esc(nameOf(it.prompt))}</span>`}</div>`;
+  }
+  if (it.status === 'failed') return `<div class="card failed${sel ? ' sel' : ''}" data-card="${it.id}"><button type="button" class="card-hit" aria-pressed="${sel}" aria-label="${esc(lab)}, не вышло"></button><b>Не вышло</b><span>Не получилось или не прошло модерацию — кредиты вернутся автоматически.</span></div>`;
+  const badges = `<span class="badge b-tl">${ic(M.icon)}${it.mode === 'series' ? 'Серия' : ''}</span>`
+    + (it.duration ? `<span class="badge b-br num">${fmt(it.duration)}</span>` : '')
+    + (it.mode === 'face' ? `<span class="badge b-bl ai2">Создано ИИ</span>` : '')
+    + (it.q === 'draft' ? `<span class="badge b-tr dr">Черновик</span>` : it.up ? `<span class="badge b-tr">×2</span>` : '');
+  return `<div class="card${sel ? ' sel' : ''}" data-card="${it.id}">${mediaHTML(it, 480)}${badges}<button type="button" class="card-hit" aria-pressed="${sel}" aria-label="${esc(lab)}"></button></div>`;
+}
+function renderFeed() {
+  const list = items.filter(i => i.day === 'today');
+  $('#feedGrid').innerHTML = list.map(cardHTML).join('');
+  $('#feedMeta').textContent = `Сегодня, ${list.length} ${plural(list.length, 'работа', 'работы', 'работ')}`;
+}
+$('#feedGrid').addEventListener('click', e => {
+  const h = e.target.closest('.card-hit'); if (!h) return;
+  select(+h.closest('.card').dataset.card);
+  if (isSeriesItem(curItem()) && curItem().status === 'done') play();
+});
+function refreshProgress(it) {
+  const card = $(`#feedGrid [data-card="${it.id}"]`);
+  if (card) {
+    const t = card.querySelector('.q-t'); if (t) t.textContent = statusText(it);
+    const bar = card.querySelector('.q-bar i'); if (bar) bar.style.width = (it.status === 'running' ? it.progress : 0) + '%';
+    const im = card.querySelector('img'); if (im) im.setAttribute('style', devFilter(it.progress * .6));
+  }
+  const row = $(`#libList [data-row="${it.id}"] .lr-st span`); if (row) row.textContent = statusText(it);
+  if (it.id === state.sel && it.status === 'running') {
+    const rt = $('#runT'), re = $('#runE'), rb = $('#runBar');
+    if (rt) rt.textContent = runLabel(it); if (re) re.textContent = etaTxt(remaining(it)); if (rb) rb.style.width = it.progress + '%';
+    if (it.mode !== 'series') { const im = $('#fm img'); if (im) im.setAttribute('style', devFilter(it.progress)); }
+    else { const i = Math.min(it.scenes.length - 1, Math.floor(it.progress / 90 * it.scenes.length)); $$('#fm img.sc').forEach((im, k) => im.classList.toggle('on', k === i)); }
+  }
+}
+function refreshItem(it) {
+  const card = $(`#feedGrid [data-card="${it.id}"]`);
+  if (card) card.outerHTML = cardHTML(it);
+  renderLibrary();
+  if (it.id === state.sel) renderStage();
+}
+
+/* ---------- library ---------- */
+const FILTERS = [['all', 'Все'], ['photo', 'Фото'], ['video', 'Видео'], ['face', 'Замена лица'], ['series', 'Мини-сериалы'], ['fav', 'Избранное']];
+function renderLibFilters() {
+  $('#libFilters').innerHTML = FILTERS.map(([v, t]) => `<label class="seg"><input type="radio" class="vh" name="lib" value="${v}"${state.lib === v ? ' checked' : ''}><span>${t}</span></label>`).join('');
+}
+$('#libFilters').addEventListener('change', e => { state.lib = e.target.value; renderLibrary(); });
+$('#libProject').addEventListener('change', e => { state.project = e.target.value; renderLibrary(); });
+function libMeta(it) {
+  if (it.mode === 'photo') return `${it.ratio}, ${it.model || 'Авто'}${it.up ? ', улучшено' : ''}`;
+  if (it.mode === 'video') return `${it.duration} с, ${it.ratio}, ${it.q === 'draft' ? 'черновик' : 'финал'}`;
+  if (it.mode === 'face') return `лицо: ${PEOPLE[it.face].name}, метка «Создано ИИ»`;
+  return `${it.scenes.length} ${plural(it.scenes.length, 'сцена', 'сцены', 'сцен')}, ${fmt(it.duration)}, ${it.q === 'draft' ? 'черновик' : 'финал'}`;
+}
+function renderLibrary() {
+  let list = items.slice();
+  if (state.lib === 'fav') list = list.filter(i => i.fav); else if (state.lib !== 'all') list = list.filter(i => i.mode === state.lib);
+  if (state.project !== 'all') list = list.filter(i => i.project === state.project);
+  $('#libMeta').textContent = `${items.length} ${plural(items.length, 'работа', 'работы', 'работ')}`;
+  if (!list.length) {
+    const target = ['photo', 'video', 'face', 'series'].includes(state.lib) ? state.lib : 'photo';
+    $('#libList').innerHTML = `<li class="lib-empty"><b>Здесь пока пусто</b>Создайте первую работу — она появится тут со статусом.<div style="margin-top:12px"><button type="button" class="act" id="libGo">${ic(MODES[target].icon)}<span>Перейти: ${MODES[target].label}</span></button></div></li>`;
+    $('#libGo').onclick = () => { setMode(target); if (MOBILE.matches) setScreen('create'); };
+    return;
+  }
+  $('#libList').innerHTML = list.map(it => {
+    const st = it.status, M = MODES[it.mode];
+    const stIc = st === 'done' ? 'check' : st === 'failed' ? 'alert' : 'clock';
+    return `<li class="lr" data-row="${it.id}">
+      <button type="button" class="lr-th" data-open="${it.id}" aria-label="Открыть: ${esc(nameOf(it.prompt).slice(0, 50))}">${st === 'queued' ? '' : mediaHTML(it, 160)}</button>
+      <div class="lr-main"><p class="lr-p">${it.title ? `<b>${esc(it.title)}.</b> ` : ''}${markMentions(it.prompt)}</p><p class="lr-meta">${libMeta(it)}</p></div>
+      <span class="lr-mode">${ic(M.icon)}${M.label}</span>
+      <span class="lr-st ${st}">${ic(stIc)}<span class="num">${st === 'failed' ? 'Не получилось или не прошло модерацию — кредиты вернутся автоматически' : statusText(it)}</span></span>
+      <span class="lr-when">${it.when}</span>
+      <span class="lr-acts"><button type="button" class="ibtn" data-repeat="${it.id}" aria-label="Повторить: подставить промпт и параметры" title="Повторить">${ic('repeat')}</button><button type="button" class="ibtn" data-fav="${it.id}" aria-pressed="${it.fav}" aria-label="Избранное" title="Избранное">${ic('star')}</button></span>
+    </li>`;
+  }).join('');
+}
+$('#libList').addEventListener('click', e => {
+  const o = e.target.closest('[data-open]'); if (!o) return;
+  select(+o.dataset.open);
+  if (MOBILE.matches) setScreen('results');
+});
+
+/* ---------- screens (phone) ---------- */
+function setScreen(s) {
+  state.screen = s; app.dataset.screen = s;
+  $$('.bnav button').forEach(b => { if (b.dataset.screen === s) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  window.scrollTo(0, 0);
+  requestAnimationFrame(fitAll); setTimeout(fitAll, 60);
+}
+$$('.bnav button').forEach(b => b.onclick = () => setScreen(b.dataset.screen));
+
+/* ---------- sheet ---------- */
+const sheet = $('#sheet'), scrim = $('#scrim'); let sheetReturn = null;
+function openSheet() {
+  if (!MOBILE.matches) { $('#params').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
+  sheetReturn = document.activeElement;
+  sheet.removeAttribute('inert'); sheet.classList.add('open'); scrim.classList.add('on');
+  $('#psum').setAttribute('aria-expanded', 'true'); $('#pbtn').setAttribute('aria-expanded', 'true');
+  setTimeout(() => $('#sheetDone').focus(), 50);
+}
+function closeSheet() {
+  sheet.classList.remove('open'); scrim.classList.remove('on'); sheet.style.transform = '';
+  sheet.setAttribute('inert', '');
+  $('#psum').setAttribute('aria-expanded', 'false'); $('#pbtn').setAttribute('aria-expanded', 'false');
+  if (sheetReturn && sheetReturn.focus) sheetReturn.focus({ preventScroll: true });
+}
+$('#psum').onclick = openSheet; $('#pbtn').onclick = openSheet;
+$('#sheetDone').onclick = closeSheet; scrim.onclick = closeSheet;
+(() => {
+  let y0 = null, dy = 0;
+  const start = e => { if (e.target.closest('button')) return; y0 = e.clientY; dy = 0; sheet.classList.add('dragging'); e.currentTarget.setPointerCapture(e.pointerId); };
+  const move = e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); sheet.style.transform = `translateY(${dy}px)`; };
+  const end = () => { if (y0 === null) return; sheet.classList.remove('dragging'); y0 = null; if (dy > 90) closeSheet(); else sheet.style.transform = ''; };
+  [$('#sheetGrab'), $('#sheetHead')].forEach(h => { h.addEventListener('pointerdown', start); h.addEventListener('pointermove', move); h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end); });
+})();
+sheet.addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const f = $$('button, input, select, textarea', sheet).filter(x => !x.disabled && x.offsetParent !== null);
+  if (!f.length) return; const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault(); }
+  else if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault(); }
+});
+
+/* ---------- placement desktop/phone ---------- */
+function place() {
+  const params = $('#params'), sb = $('#sb');
+  if (MOBILE.matches) { $('#sheetBody').append(params); $('#sbMobSlot').append(sb); }
+  else { if (sheet.classList.contains('open')) closeSheet(); $('#paramsSlot').append(params); $('#sbDeskSlot').append(sb); }
+  renderStage();
+}
+MOBILE.addEventListener('change', place);
+
+/* ---------- dialogs ---------- */
+$$('[data-rules]').forEach(b => b.onclick = () => $('#rulesDlg').showModal());
+$$('dialog [data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+$$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+function openTopup() { $('#bonus').hidden = state.bonusShown; state.bonusShown = true; $('#topupDlg').showModal(); }
+$('#topupBtn').onclick = openTopup;
+$$('[data-pack]').forEach(b => b.onclick = () => { $('#topupDlg').close(); toast('Это концепт: оплата не подключена'); });
+$('#meBtn').innerHTML = avatar('me');
+$('#meBtn').onclick = () => toast('Мой образ подтверждён селфи 12 ноября. Зовите его в промпте через @я.');
+$('#allPresets').onclick = () => toast('Каталог из 80+ сцен с поиском — в полной версии');
+$('#howtoX').onclick = () => { $('#howto').hidden = true; };
+$('#railLib').onclick = () => { const c = $('#canvas'), l = $('#library'); c.scrollTo({ top: l.offsetTop - 4, behavior: RM.matches ? 'auto' : 'smooth' }); $('#libH').focus({ preventScroll: true }); };
+
+/* ---------- wiring ---------- */
+$$('.rail [data-mode], .segbar [data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+createBtn.onclick = create;
+$$('input[name=qual]').forEach(r => r.addEventListener('change', () => {
+  state.params[state.mode].q = r.value; renderCost(); renderInspector();
+  if (state.mode === 'series') { renderStoryboard(); if (!isSeriesItem(curItem())) renderStage(); }
+}));
+promptEl.addEventListener('input', () => { autoGrow(); state.prompts[state.mode] = promptEl.value; $('#pCount').textContent = `${promptEl.value.length} / 800`; });
+ideaEl.addEventListener('input', () => { series.idea = ideaEl.value; renderChars(); if (state.mode === 'series' && !isSeriesItem(curItem())) renderInspector(); });
+$('#atBtn').onclick = () => promptM.trigger();
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && $('#panel').contains(document.activeElement) && !document.activeElement.classList.contains('clip-ed')) { e.preventDefault(); create(); }
+  if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet();
+});
+
+/* ---------- init ---------- */
+buildParams();
+promptM = mentionField(promptEl);
+ideaM = mentionField(ideaEl);
+ideaEl.value = series.idea; ideaM.sync();
+renderFaces(); renderChars();
+pickRadios($('#voicePick'), 'voice', ['Тёплый мужской', 'Спокойный женский', 'Озорной', 'Без голоса'], series.voice, v => { series.voice = v; renderStoryboard(); renderInspector(); });
+pickRadios($('#musicPick'), 'music', ['Синтвейв', 'Оркестр', 'Лоу-фай', 'Без музыки'], series.music, v => { series.music = v; renderStoryboard(); renderInspector(); });
+renderLibFilters();
+renderBalance();
+renderFeed(); renderLibrary(); renderStoryboard();
+setMode('photo', { keepSel: true });
+place();
+})();
+</script>
+</body>
+</html>

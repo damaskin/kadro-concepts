@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1C1A17">
+<title>Kadro — концепт A «Диалог»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Piazzolla:ital,opsz,wght@0,8..30,400..700;1,8..30,400..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEEAE1;
+  --paper-deep:#E4DFD3;
+  --sheet:#FAF8F3;
+  --ink:#1C1A17;
+  --ink-2:#555048;
+  --ink-3:#6A645A;
+  --rule:#D5CEC0;
+  --rule-strong:#B9B09F;
+  --pencil:#2340B8;
+  --pencil-deep:#1A3196;
+  --pencil-wash:#DFE3F2;
+  --serif:"Piazzolla", Georgia, "Times New Roman", serif;
+  --sans:"Golos Text", "Segoe UI", system-ui, sans-serif;
+  --ease:cubic-bezier(.2,.75,.25,1);
+  --sb:288px;
+  --col:840px;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .09 0 0 0 0 .08 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{margin:0;height:100%;height:100dvh;display:flex;flex-direction:column;overflow:hidden;font:400 15px/1.5 var(--sans);color:var(--ink);background:var(--paper) var(--grain);font-kerning:normal}
+h1,h2,h3,h4,p,figure{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;text-align:inherit}
+button:disabled{cursor:not-allowed}
+a{color:var(--pencil);touch-action:manipulation}
+img{display:block;max-width:100%}
+textarea,input,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:2px solid var(--pencil);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.i-sm{width:15px;height:15px}
+.i-fill{fill:currentColor;stroke:none}
+.serif{font-family:var(--serif)}
+.muted{color:var(--ink-2)}
+
+/* ---------- concept bar ---------- */
+.cbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;padding:6px 16px;background:var(--ink);color:#E6E1D6;font-size:12.5px;line-height:1.35}
+.cbar nav{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.cbar a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:3px}
+.cbar .cur{color:#B9B3A6}
+
+/* ---------- shell ---------- */
+.app{flex:1;min-height:0;display:grid;grid-template-columns:var(--sb) minmax(0,1fr)}
+.sb{min-height:0;display:flex;flex-direction:column;gap:6px;background:var(--paper-deep) var(--grain);border-right:1px solid var(--rule);padding:14px 12px 12px}
+.main{min-width:0;min-height:0;display:flex;flex-direction:column;position:relative}
+.scrim{display:none}
+
+/* sidebar */
+.sb-top{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 8px}
+.brand{display:flex;align-items:center;gap:9px;font:600 25px/1 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.brand .mark{width:26px;height:26px}
+.sb-top .sb-close{display:none}
+.new-btn{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:12px;font-weight:600;background:transparent;transition:background .15s}
+.new-btn:active{background:var(--sheet)}
+.sb-nav{display:flex;flex-direction:column;padding:6px 0 4px;border-bottom:1px solid var(--rule)}
+.nav-item{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:10px;font-weight:500;color:var(--ink)}
+.nav-item[aria-current="page"]{background:var(--sheet)}
+.nav-item .stack{margin-left:auto;display:flex}
+.nav-item .stack .ava{margin-left:-7px;box-shadow:0 0 0 2px var(--paper-deep);border-radius:50%}
+.nav-item .ok-badge{margin-left:auto;color:var(--pencil)}
+.sb-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 0 10px;margin:0 -4px;padding-inline:4px}
+.sb-h{display:flex;align-items:center;justify-content:space-between;font:600 13px/1.2 var(--sans);color:var(--ink-2);padding:12px 10px 6px}
+.sb-sub{font-size:12.5px;color:var(--ink-2);padding:10px 10px 3px}
+.hist-item{display:flex;align-items:center;gap:9px;width:100%;min-height:38px;padding:6px 10px;border-radius:10px;color:var(--ink);font-size:14px}
+.hist-item .i{color:var(--ink-2);width:16px;height:16px}
+.hist-item span.t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist-item[aria-current="page"]{background:var(--sheet);font-weight:500}
+.hist-item .run{width:8px;height:8px;border-radius:50%;background:var(--pencil);flex:none;animation:blink 1.2s ease-in-out infinite}
+.hist-item .cnt{font-size:12.5px;color:var(--ink-2)}
+@keyframes blink{50%{opacity:.25}}
+.balance{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:12px 12px 12px 14px}
+.bonus{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.35;padding:0 0 10px;margin-bottom:10px;border-bottom:1px dashed var(--rule-strong);color:var(--ink)}
+.bonus .i{color:var(--pencil);margin-top:1px}
+.bonus p{flex:1}
+.bonus button{width:28px;height:28px;margin:-5px -6px 0 0;display:grid;place-items:center;border-radius:8px;color:var(--ink-2)}
+.bal-row{display:flex;align-items:center;gap:6px}
+.bal-num{font:600 28px/1 var(--serif);font-variant-numeric:tabular-nums}
+.bal-row .i{color:var(--pencil)}
+.bal-row .lbl{font-size:13px;color:var(--ink-2)}
+.topup{margin-left:auto;min-height:36px;padding:0 12px;border-radius:10px;border:1.5px solid var(--pencil);color:var(--pencil);font-weight:600;font-size:14px}
+.plan{font-size:12.5px;color:var(--ink-2);margin-top:6px;line-height:1.35}
+
+/* top bar */
+.top{flex:none;display:flex;align-items:center;gap:6px;height:56px;padding:0 20px}
+.top-title{min-width:0;display:flex;align-items:baseline;gap:12px}
+.top-title h1{font:500 18px/1.2 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-title .proj{font-size:13px;color:var(--ink-2);white-space:nowrap}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:4px}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--ink)}
+.icon-btn:active{background:var(--paper-deep)}
+.menu-btn,.newchat-btn,.bal-pill{display:none}
+.bal-pill{align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;background:var(--sheet);border:1px solid var(--rule);font-weight:600;font-variant-numeric:tabular-nums}
+.bal-pill .i{color:var(--pencil);width:15px;height:15px}
+
+/* views */
+.view{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.col{width:min(var(--col),calc(100% - 48px));margin-inline:auto}
+
+/* ---------- thread ---------- */
+.thread{display:flex;flex-direction:column;gap:30px;padding:8px 0 28px}
+.turn.user{display:flex;justify-content:flex-end}
+.slip{max-width:min(78%,560px);background:var(--sheet);border:1px solid var(--rule);border-radius:16px 16px 4px 16px;padding:12px 16px 12px}
+.slip-text{font:400 18px/1.5 var(--serif);color:var(--ink);overflow-wrap:anywhere}
+.tok{color:var(--pencil);font-weight:500}
+.slip-att{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2);margin-bottom:10px}
+.slip-att img,.slip-att .mini{width:40px;height:50px;object-fit:cover;border-radius:3px;flex:none;background:var(--paper-deep)}
+.slip-att .mini svg{width:100%;height:100%;display:block;border-radius:3px}
+.slip-att .arrow{color:var(--ink-3)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pchips li{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;line-height:1;padding:6px 8px;border-radius:7px;background:var(--paper);color:var(--ink-2)}
+.pchips li:first-child{background:var(--ink);color:var(--paper)}
+.pchips .i{width:14px;height:14px}
+
+.ai-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:13.5px}
+.ai-head .mark{width:20px;height:20px}
+.ai-name{font-weight:600}
+.ai-meta{color:var(--ink-2)}
+
+/* contact sheet */
+.csheet{display:flex;flex-wrap:wrap;gap:14px 14px}
+.frame{width:var(--fw,176px);position:relative}
+.r-169 .frame{--fw:340px}
+.r-916 .frame{--fw:190px}
+.r-45 .frame,.r-11 .frame{--fw:176px}
+.print-wrap{position:relative}
+.print{display:block;width:100%;aspect-ratio:var(--ar);border-radius:3px;overflow:hidden;background:var(--paper-deep);box-shadow:0 1px 0 rgba(28,26,23,.06),0 10px 22px -16px rgba(28,26,23,.55)}
+.print img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.frame figcaption{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.frame.is-sel figcaption{color:var(--pencil);font-weight:600}
+.pencil{position:absolute;inset:-9px;width:calc(100% + 18px);height:calc(100% + 18px);pointer-events:none;overflow:visible}
+.pencil path{fill:none;stroke:var(--pencil);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pencil .p2{stroke-width:1.3;opacity:.5}
+.pencil.draw path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .6s var(--ease) forwards}
+.pencil.draw .p2{animation-delay:.14s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.develop .print img,.develop .vid-screen img,.develop .illu-wrap,.develop .ep-screen img{animation:develop 1.5s ease-out both;animation-delay:calc(var(--i,0) * 140ms)}
+@keyframes develop{from{opacity:.15;filter:sepia(.5) contrast(.35) brightness(1.55) blur(3px)}to{opacity:1;filter:none}}
+
+/* actions */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:16px}
+.act-for{font-size:13px;color:var(--ink-2);margin-right:4px}
+.act{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--rule-strong);background:var(--sheet);font-size:14px;font-weight:500;white-space:nowrap;transition:border-color .15s,background .15s}
+.act:active{background:var(--paper-deep)}
+.act .i{width:16px;height:16px;color:var(--ink-2)}
+
+/* video */
+.vid{width:var(--vw,300px);max-width:100%}
+.vid-screen{position:relative;aspect-ratio:var(--ar);border-radius:4px;overflow:hidden;background:var(--ink);box-shadow:0 10px 26px -16px rgba(28,26,23,.6)}
+.vid-screen img{width:100%;height:100%;object-fit:cover}
+.vid.playing .vid-screen img{animation:kb var(--dur,5s) linear forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09) translate(-1.5%,-1%)}}
+.vid-play{position:absolute;inset:0;display:grid;place-items:center;width:100%}
+.vid-play span{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:rgba(250,248,243,.94);color:var(--ink);box-shadow:0 6px 20px -8px rgba(0,0,0,.5);transition:transform .15s var(--ease),opacity .2s}
+.vid-play:active span{transform:scale(.95)}
+.vid-play .i{width:24px;height:24px}
+.vid.playing .vid-play span{opacity:0}
+.vid-meta{position:absolute;left:10px;right:10px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:#fff;pointer-events:none}
+.vid-meta span{display:inline-flex;align-items:center;gap:5px;background:rgba(28,26,23,.66);padding:4px 8px;border-radius:6px}
+.vid-meta .i{width:14px;height:14px}
+.vid-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25)}
+.vid-prog i{display:block;height:100%;width:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+.vid.playing .vid-prog i{animation:prog var(--dur,5s) linear forwards}
+@keyframes prog{to{transform:scaleX(1)}}
+.draft-tag{position:absolute;top:10px;left:10px;font-size:12px;font-weight:600;background:rgba(250,248,243,.94);color:var(--ink);padding:4px 8px;border-radius:6px}
+
+/* face result */
+.face-res{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.illu-wrap{position:relative;width:240px;max-width:100%;filter:drop-shadow(0 10px 16px rgba(28,26,23,.22))}
+.illu{display:block;width:100%;height:auto}
+.ai-mark{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;background:rgba(28,26,23,.82);color:#F4F1EA;padding:4px 8px;border-radius:6px}
+.ai-mark .i{width:13px;height:13px}
+.face-note{flex:1;min-width:220px;max-width:340px;font-size:14px;color:var(--ink-2);display:flex;flex-direction:column;gap:8px}
+.face-note p{display:flex;gap:8px}
+.face-note .i{color:var(--ink);margin-top:2px}
+
+/* queue */
+.queue{border:1px solid var(--rule);border-radius:16px;background:var(--sheet);padding:14px 16px 16px;max-width:560px}
+.q-top{display:flex;align-items:center;gap:10px;font-weight:600}
+.q-spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--rule-strong);border-top-color:var(--pencil);animation:spin .9s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.q-label{font-variant-numeric:tabular-nums}
+.q-bar{height:6px;border-radius:3px;background:var(--paper-deep);margin:12px 0 10px;overflow:hidden}
+.q-bar i{display:block;height:100%;width:100%;background:var(--pencil);border-radius:3px;transform-origin:left;transform:scaleX(0);transition:transform .15s linear}
+.q-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.q-note{font-size:13.5px;color:var(--ink-2)}
+.notify{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--rule-strong);font-size:13.5px;font-weight:500;background:var(--paper)}
+.notify[aria-pressed="true"]{border-color:var(--pencil);color:var(--pencil);background:var(--pencil-wash)}
+.notify .i{width:16px;height:16px}
+.q-frames{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.q-frames span{width:72px;aspect-ratio:var(--ar);border:1.5px dashed var(--rule-strong);border-radius:3px;background:var(--paper);animation:breathe 1.8s ease-in-out infinite;animation-delay:calc(var(--i)*.2s)}
+@keyframes breathe{50%{background:var(--paper-deep)}}
+
+/* storyboard */
+.board{display:flex;flex-direction:column;gap:16px}
+.board-head h3{font:500 24px/1.2 var(--serif)}
+.board-head p{color:var(--ink-2);margin-top:4px;font-size:14px;max-width:62ch}
+.scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:sc}
+.scene{display:flex;gap:12px;background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:10px}
+.scene-thumb{width:76px;flex:none;aspect-ratio:9/16;border-radius:3px;overflow:hidden;background:var(--paper-deep);position:relative}
+.scene-thumb img{width:100%;height:100%;object-fit:cover}
+.scene-thumb.busy::after{content:"";position:absolute;inset:0;background:var(--paper);animation:breathe 1s ease-in-out infinite}
+.scene-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.scene-top{display:flex;align-items:center;gap:8px;font-size:13px}
+.scene-no{font-weight:600}
+.scene-dur{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.scene-del{margin-left:auto;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;color:var(--ink-2)}
+.scene-text{width:100%;flex:1;min-height:66px;resize:none;border:1px solid transparent;border-radius:8px;padding:6px 8px;margin:0 -8px;background:transparent;font:400 15px/1.45 var(--serif);color:var(--ink);width:calc(100% + 16px)}
+.scene-text:hover{border-color:var(--rule)}
+.scene-text:focus{outline:none;border-color:var(--pencil);background:#fff}
+.scene-redo{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 8px;margin-left:-8px;border-radius:8px;font-size:13px;font-weight:500;color:var(--pencil)}
+.scene-redo .i{width:15px;height:15px}
+.scene-add{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1.5px dashed var(--rule-strong);border-radius:14px;color:var(--ink-2);font-weight:500}
+.picks{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center}
+.pick-label{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:14px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--rule-strong);background:var(--sheet);font-size:14px}
+.pill[aria-checked="true"],.pill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.board-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--rule)}
+.board-foot .note{font-size:13px;color:var(--ink-2);flex-basis:100%}
+
+/* segmented (draft/final) */
+.seg{display:inline-flex;padding:3px;border-radius:11px;background:var(--paper-deep);gap:2px}
+.seg button{min-height:32px;padding:0 11px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+.seg button[aria-checked="true"]{background:var(--sheet);color:var(--ink);box-shadow:0 1px 2px rgba(28,26,23,.18)}
+.seg small{font-size:12px;color:var(--ink-3);margin-left:4px;font-weight:400}
+
+/* primary */
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;white-space:nowrap;flex:none;border-radius:12px;background:var(--pencil);color:#fff;font-weight:600;transition:background .15s,transform .1s}
+.btn-primary:active{transform:scale(.98);background:var(--pencil-deep)}
+.btn-primary .i{width:16px;height:16px}
+.btn-primary:disabled{background:var(--rule-strong)}
+.btn-line{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--ink);font-weight:600;font-size:14px}
+.btn-line:active{background:var(--paper-deep)}
+.cost{display:inline-flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
+.cost .i{width:15px;height:15px}
+
+/* episode player */
+.ep{display:flex;flex-direction:column;gap:14px}
+.ep-stage{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}
+.ep-screen{position:relative;aspect-ratio:var(--ar,9/16);border-radius:6px;overflow:hidden;background:var(--ink);box-shadow:0 14px 30px -18px rgba(28,26,23,.7)}
+.ep-screen img{width:100%;height:100%;object-fit:cover}
+.ep-screen img.kb{animation:kb var(--sd,6s) linear forwards;animation-play-state:paused}
+.ep.is-playing .ep-screen img.kb{animation-play-state:running}
+.ep-sub{position:absolute;left:10px;right:10px;bottom:44px;text-align:center;font:500 14px/1.35 var(--serif);color:#fff}
+.ep-sub span{background:rgba(28,26,23,.74);padding:3px 7px;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ep-big{position:absolute;inset:0;display:grid;place-items:center;width:100%}
+.ep-big span{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(250,248,243,.94);color:var(--ink);transition:opacity .2s}
+.ep.is-playing .ep-big span{opacity:0}
+.ep-side h3{font:500 24px/1.2 var(--serif)}
+.ep-side .meta{color:var(--ink-2);font-size:14px;margin:4px 0 12px}
+.ep-list{display:flex;flex-direction:column;gap:2px}
+.ep-list button{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;width:100%;padding:8px 10px;border-radius:10px;font-size:14px;line-height:1.4}
+.ep-list .n{font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.ep-list .tm{font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.ep-list button[aria-current="true"]{background:var(--sheet);box-shadow:inset 3px 0 0 var(--pencil)}
+.ep-list button[aria-current="true"] .n{color:var(--pencil)}
+.ep-ctrl{display:flex;align-items:center;gap:12px}
+.ep-toggle{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);flex:none}
+.ep-toggle .i{width:18px;height:18px}
+.ep-time{font-variant-numeric:tabular-nums;font-size:14px;color:var(--ink-2);min-width:96px}
+.tl{position:relative;flex:1;display:flex;gap:3px;height:44px}
+.tl-seg{position:relative;min-width:0;border-radius:4px;overflow:hidden;background:var(--paper-deep);opacity:.7;transition:opacity .2s}
+.tl-seg img{width:100%;height:100%;object-fit:cover}
+.tl-seg span{position:absolute;left:5px;top:4px;font-size:11.5px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.tl-seg[aria-current="true"]{opacity:1;box-shadow:inset 0 -3px 0 var(--pencil)}
+.tl-head{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--pencil);border-radius:1px;left:0;pointer-events:none}
+.tl-head::before{content:"";position:absolute;top:-3px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--pencil)}
+
+/* ---------- new / empty state ---------- */
+.new{padding:28px 0 36px;display:flex;flex-direction:column;gap:34px}
+.hello .mark{width:40px;height:40px;margin-bottom:18px}
+.display{font:500 54px/1.04 var(--serif);letter-spacing:-.018em;font-variation-settings:"opsz" 30}
+.lede{font-size:17px;color:var(--ink-2);margin-top:12px;max-width:52ch;line-height:1.5}
+.promo{display:flex;align-items:center;gap:12px;padding:12px 10px 12px 16px;border:1.5px dashed var(--pencil);border-radius:14px;background:var(--sheet)}
+.promo .i{color:var(--pencil);width:22px;height:22px}
+.promo p{flex:1;font-size:14.5px;line-height:1.4}
+.promo b{font-weight:600}
+.promo .x{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;color:var(--ink-2)}
+.entries{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.entry{display:flex;flex-direction:column;background:var(--sheet);border:1px solid var(--rule);border-radius:16px;padding:8px 8px 14px;transition:border-color .15s,transform .15s var(--ease)}
+.entry:active{transform:scale(.985)}
+.entry-pic{position:relative;height:116px;border-radius:10px;background:var(--paper-deep);overflow:hidden;margin-bottom:12px}
+.entry-name{font:500 22px/1.15 var(--serif);padding:0 6px;display:flex;align-items:center;gap:8px}
+.entry-desc{font-size:13.5px;color:var(--ink-2);line-height:1.4;padding:4px 6px 0}
+.ep-photo img{position:absolute;width:70px;height:88px;object-fit:cover;border:4px solid #fff;box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
+.ep-photo img:nth-child(1){left:22%;top:18px;transform:rotate(-6deg)}
+.ep-photo img:nth-child(2){left:44%;top:12px;transform:rotate(5deg)}
+.ep-video img{width:100%;height:100%;object-fit:cover}
+.ep-video .pl{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(250,248,243,.94);display:grid;place-items:center}
+.ep-video .pl .i{width:16px;height:16px}
+.ep-face{display:flex;align-items:center;justify-content:center;gap:10px}
+.ep-face .arrow{color:var(--ink-2)}
+.ep-face .tgt{width:64px;height:80px;border:3px solid #fff;box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
+.ep-face .tgt svg{width:100%;height:100%;display:block}
+.ep-series{display:flex;align-items:center;justify-content:center;gap:6px}
+.ep-series img{width:44px;height:78px;object-fit:cover;border-radius:3px}
+.ep-series span{font:600 11px/1 var(--sans);color:var(--ink-2);position:absolute;bottom:6px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.sec-h h2{font:500 26px/1.2 var(--serif)}
+.sec-h .count{color:var(--ink-2);font-size:14px}
+.sec-h .link{margin-left:auto;color:var(--pencil);font-weight:600;font-size:14px;min-height:40px;padding:0 4px}
+.preset-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:2px 2px 12px;margin:0 -2px;scrollbar-width:thin;scrollbar-color:var(--rule-strong) transparent}
+.preset{flex:none;width:172px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
+.preset-pic{aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--paper-deep);position:relative}
+.preset-pic img,.preset-pic svg{width:100%;height:100%;object-fit:cover;display:block}
+.preset h3{font:500 16.5px/1.25 var(--serif)}
+.preset .mode-tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--ink-2)}
+.preset .mode-tag .i{width:14px;height:14px}
+.preset .use{margin-top:auto;min-height:40px;border-radius:10px;border:1.5px solid var(--ink);font-weight:600;font-size:14px;text-align:center}
+.preset .use:active{background:var(--sheet)}
+.preset.own .preset-pic{background:var(--sheet);border:1.5px dashed var(--rule-strong);display:grid;place-items:center;text-align:center;padding:14px;color:var(--ink-2);font-size:13.5px;line-height:1.4}
+.preset.own .preset-pic .i{width:28px;height:28px;color:var(--pencil);margin:0 auto 10px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.step{display:flex;flex-direction:column;gap:6px}
+.step-n{font:500 40px/1 var(--serif);color:var(--ink);font-variant-numeric:lining-nums}
+.step h3{font:600 16px/1.3 var(--sans)}
+.step p{font-size:14px;color:var(--ink-2);line-height:1.5}
+
+/* ---------- library ---------- */
+.lib{padding:20px 0 40px}
+.lib h2.lib-title{font:500 34px/1.1 var(--serif);margin-bottom:16px}
+.lib-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:18px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.proj-sel{min-height:40px;border-radius:10px;border:1px solid var(--rule-strong);background:var(--sheet);padding:0 10px;margin-left:auto}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:18px 14px}
+.lib-card{display:flex;flex-direction:column;gap:8px}
+.lib-thumb{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--paper-deep)}
+.lib-thumb img,.lib-thumb svg{width:100%;height:100%;object-fit:cover;display:block}
+.lib-thumb .badge{position:absolute;left:8px;top:8px;font-size:12px;font-weight:600;padding:4px 8px;border-radius:6px;background:rgba(250,248,243,.95);color:var(--ink)}
+.lib-thumb .badge.st-queued{background:var(--pencil);color:#fff}
+.lib-thumb .badge.st-failed{background:var(--ink);color:var(--paper)}
+.lib-thumb .pl{position:absolute;right:8px;bottom:8px;width:32px;height:32px;border-radius:50%;background:rgba(250,248,243,.94);display:grid;place-items:center}
+.lib-thumb .pl .i{width:14px;height:14px}
+.lib-thumb .fav{position:absolute;right:4px;top:4px;width:40px;height:40px;display:grid;place-items:center;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.lib-thumb .fav[aria-pressed="true"] .i{fill:#fff}
+.lib-thumb .empty{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;font-size:13px;color:var(--ink-2);border:1.5px dashed var(--rule-strong);border-radius:4px}
+.lib-prompt{font:400 15px/1.4 var(--serif);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lib-meta{font-size:12.5px;color:var(--ink-2);display:flex;align-items:center;gap:5px}
+.lib-meta .i{width:14px;height:14px}
+.lib-fail{font-size:12.5px;color:var(--ink);background:var(--paper-deep);border-radius:8px;padding:6px 8px;line-height:1.35}
+.lib-card .btn-line{min-height:40px}
+.lib-empty{padding:40px 0;color:var(--ink-2)}
+
+/* ---------- composer ---------- */
+.dock{flex:none;padding:6px 24px 12px}
+.composer{width:min(var(--col),100%);margin-inline:auto;background:var(--sheet);border:1px solid var(--rule-strong);border-radius:20px;padding:8px 10px 10px;box-shadow:0 1px 0 rgba(28,26,23,.04),0 20px 44px -28px rgba(28,26,23,.5);position:relative;transition:box-shadow .3s}
+.composer.pulse{box-shadow:0 0 0 3px var(--pencil-wash),0 20px 44px -28px rgba(28,26,23,.5)}
+.modes{display:flex;gap:2px;padding:3px;border-radius:13px;background:var(--paper);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.modes::-webkit-scrollbar{display:none}
+.mode{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;border-radius:10px;font-weight:500;font-size:14.5px;color:var(--ink-2);white-space:nowrap;flex:none;transition:background .15s,color .15s}
+.mode .i{width:17px;height:17px}
+.mode[aria-checked="true"]{background:var(--ink);color:var(--paper)}
+.extra:empty{display:none}
+.extra{padding:10px 2px 2px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slots.one{grid-template-columns:auto auto;justify-content:start}
+.slot-cap{display:block;font-size:12.5px;color:var(--ink-2);margin:0 0 4px 2px}
+.slot{display:flex;align-items:center;gap:10px;width:100%;min-height:60px;padding:8px 10px;border-radius:12px;border:1.5px dashed var(--rule-strong);background:var(--paper);text-align:left}
+.slot.filled{border-style:solid;border-color:var(--rule);background:#fff}
+.slot .slot-ico{width:40px;height:40px;border-radius:9px;background:var(--sheet);display:grid;place-items:center;color:var(--ink-2);flex:none}
+.slot img,.slot .thumbsvg{width:40px;height:48px;object-fit:cover;border-radius:3px;flex:none;overflow:hidden}
+.slot .thumbsvg svg{width:100%;height:100%;display:block}
+.slot b{display:block;font-weight:600;font-size:14px;line-height:1.25}
+.slot small{display:flex;align-items:center;gap:4px;font-size:12.5px;color:var(--ink-2);line-height:1.3}
+.slot small .i{width:13px;height:13px;color:var(--pencil)}
+.slot .grow{flex:1;min-width:0}
+.slot .end{color:var(--ink-2)}
+.slot-x{width:32px;height:32px;display:grid;place-items:center;border-radius:8px;color:var(--ink-2);flex:none}
+.slot.need{border-color:var(--pencil);animation:nudge .4s}
+@keyframes nudge{30%{transform:translateX(-3px)}60%{transform:translateX(3px)}}
+.rules{display:flex;gap:10px;align-items:flex-start;margin-top:8px;padding:9px 10px;border-radius:10px;background:var(--paper);font-size:13px;line-height:1.4;color:var(--ink)}
+.rules .i{width:16px;height:16px;margin-top:1px;color:var(--ink-2)}
+.rules p{flex:1}
+.link-btn{color:var(--pencil);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;white-space:nowrap;min-height:24px}
+.refs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.refs .lbl{font-size:13px;color:var(--ink-2)}
+.ref{position:relative;width:44px;height:54px;border-radius:4px;overflow:hidden;background:var(--paper-deep)}
+.ref img{width:100%;height:100%;object-fit:cover}
+.ref button{position:absolute;right:1px;top:1px;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:rgba(28,26,23,.75);color:#fff}
+.ref button .i{width:12px;height:12px}
+.field{position:relative}
+.prompt{display:block;width:100%;min-height:52px;max-height:200px;resize:none;border:0;background:transparent;padding:12px 6px 8px;font:400 17px/1.45 var(--serif);color:var(--ink)}
+.prompt::placeholder{color:var(--ink-3)}
+.prompt:focus{outline:none}
+.cast{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 4px 6px;font-size:13px;color:var(--ink-2)}
+.cast:empty{display:none}
+.cast-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 3px;border-radius:999px;background:var(--pencil-wash);color:var(--ink);font-weight:500}
+.cast-chip button{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;color:var(--ink-2)}
+.cast-chip button .i{width:13px;height:13px}
+.bar{display:flex;align-items:flex-end;gap:8px}
+.tools{display:flex;gap:2px;flex:none}
+.tool{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;color:var(--ink-2)}
+.tool:active{background:var(--paper)}
+.params{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pchip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 9px 0 10px;border-radius:10px;border:1px solid var(--rule);background:var(--paper);font-size:14px;font-weight:500;white-space:nowrap}
+.pchip .i{width:15px;height:15px;color:var(--ink-2)}
+.pchip .chev{width:14px;height:14px;color:var(--ink-3)}
+.pchip[aria-expanded="true"]{border-color:var(--ink)}
+.pchip.locked{color:var(--ink-2);cursor:default}
+.params-btn{display:none;align-items:center;gap:7px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--rule);background:var(--paper);font-size:14px;font-weight:500;min-width:0}
+.params-btn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.send{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:13px;background:var(--pencil);color:#fff;font-weight:600;font-size:15px;transition:background .15s,transform .1s}
+.send:active{transform:scale(.97);background:var(--pencil-deep)}
+.send .sep{width:1px;height:18px;background:rgba(255,255,255,.4)}
+.fine{width:min(var(--col),100%);margin:8px auto 0;font-size:12.5px;color:var(--ink-2);text-align:center;line-height:1.4}
+
+/* mention popover */
+.mention{position:absolute;left:0;bottom:calc(100% + 6px);z-index:20;width:300px;max-width:100%;background:var(--sheet);border:1px solid var(--rule-strong);border-radius:14px;box-shadow:0 18px 40px -18px rgba(28,26,23,.5);padding:6px;animation:pop .14s var(--ease)}
+.mention h4,.pop h4{font:600 12.5px/1.3 var(--sans);color:var(--ink-2);padding:6px 10px 4px}
+.m-item,.pop-item{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 10px;border-radius:9px;text-align:left}
+.m-item[aria-selected="true"],.pop-item:focus-visible{background:var(--paper)}
+.m-item b,.pop-item b{display:block;font-weight:600;font-size:14px;line-height:1.25}
+.m-item small,.pop-item small{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.3}
+.pop-item .chk{margin-left:auto;color:var(--pencil);opacity:0}
+.pop-item[aria-checked="true"] .chk{opacity:1}
+.pop-item:disabled{opacity:.55}
+.pop{position:fixed;z-index:70;min-width:220px;max-width:320px;background:var(--sheet);border:1px solid var(--rule-strong);border-radius:14px;box-shadow:0 18px 40px -18px rgba(28,26,23,.5);padding:6px;animation:pop .14s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(4px) scale(.98)}}
+.ava{flex:none;display:block;border-radius:50%}
+
+/* ---------- bottom sheet ---------- */
+.sheet-back{position:fixed;inset:0;z-index:60;background:rgba(28,26,23,.42);opacity:0;pointer-events:none;transition:opacity .25s}
+.psheet{position:fixed;left:0;right:0;bottom:0;z-index:61;display:flex;flex-direction:column;max-height:84dvh;background:var(--sheet);border-radius:22px 22px 0 0;box-shadow:0 -16px 40px -22px rgba(28,26,23,.6);transform:translateY(104%);visibility:hidden;transition:transform .32s var(--ease),visibility 0s linear .32s;padding-bottom:env(safe-area-inset-bottom,0px)}
+body.sheet-open .sheet-back{opacity:1;pointer-events:auto}
+body.sheet-open .psheet{transform:none;visibility:visible;transition:transform .32s var(--ease)}
+.psheet-head{display:flex;align-items:center;padding:4px 8px 4px 18px;touch-action:none}
+.psheet-grip{position:absolute;left:50%;top:7px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--rule-strong)}
+.psheet-head h2{font:500 21px/1.2 var(--serif);padding-top:18px;flex:1}
+.psheet-head .icon-btn{margin-top:10px}
+.psheet-body{overflow-y:auto;overscroll-behavior:contain;padding:6px 18px 10px;display:flex;flex-direction:column;gap:18px}
+.sg legend{font-weight:600;font-size:14px;margin-bottom:8px;padding:0}
+.sg{border:0;margin:0;padding:0}
+.sg .pills .pill{min-height:44px;padding:0 16px}
+.psheet-foot{display:flex;flex-direction:column;gap:8px;padding:12px 18px 14px;border-top:1px solid var(--rule)}
+.psheet-foot .row{display:flex;gap:8px}
+.psheet-foot .row>*{flex:1}
+.psheet-foot .fine-s{font-size:12.5px;color:var(--ink-2);line-height:1.35}
+
+/* dialog */
+dialog.dlg{border:0;padding:0;background:var(--sheet);color:var(--ink);border-radius:20px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 48px);box-shadow:0 30px 60px -30px rgba(28,26,23,.6)}
+dialog.dlg::backdrop{background:rgba(28,26,23,.45)}
+.dlg-in{padding:20px 22px 22px;display:flex;flex-direction:column;gap:16px}
+.dlg-head{display:flex;align-items:center;gap:10px}
+.dlg-head h2{font:500 26px/1.2 var(--serif);flex:1}
+.dlg-head .icon-btn{margin:-8px -10px 0 0}
+.me-card{display:flex;gap:16px;align-items:center}
+.ok-line{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--pencil);font-size:14px}
+.ok-line .i{width:16px;height:16px}
+.dlg p.body{font-size:14.5px;color:var(--ink-2);line-height:1.5}
+.dlg-actions{display:flex;gap:8px;flex-wrap:wrap}
+.char-list{display:flex;flex-direction:column;gap:2px}
+.char-row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.char-row:last-child{border-bottom:0}
+.char-row .grow{flex:1;min-width:0}
+.char-row b{display:block;font-weight:600}
+.char-row small{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--ink-2)}
+.char-row small .i{width:13px;height:13px;color:var(--pencil)}
+.rule-list{display:flex;flex-direction:column;gap:10px;font-size:14.5px;line-height:1.45}
+.rule-list li{display:flex;gap:10px}
+.rule-list .i{margin-top:2px;color:var(--ink-2)}
+.rule-list .no .i{color:var(--ink)}
+.packs{display:flex;flex-direction:column;gap:8px}
+.pack{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--rule);border-radius:12px;background:#fff}
+.pack b{font:600 22px/1 var(--serif);min-width:64px}
+.pack span{flex:1;color:var(--ink-2);font-size:14px}
+.pack .price{font-weight:600;color:var(--ink)}
+
+/* toast */
+.toast{position:fixed;left:50%;top:72px;z-index:90;transform:translate(-50%,-12px);max-width:min(440px,calc(100vw - 24px));padding:11px 16px;border-radius:12px;background:var(--ink);color:#F4F1EA;font-size:14px;line-height:1.4;box-shadow:0 14px 30px -16px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- hover (mouse only) ---------- */
+@media (hover:hover) and (pointer:fine){
+  .new-btn:hover{background:var(--sheet)}
+  .nav-item:hover,.hist-item:hover{background:rgba(250,248,243,.6)}
+  .topup:hover{background:var(--pencil);color:#fff}
+  .act:hover{border-color:var(--ink)}
+  .print:hover img{transform:scale(1.025)}
+  .entry:hover{border-color:var(--ink-2)}
+  .preset .use:hover{background:var(--ink);color:var(--paper)}
+  .btn-line:hover{background:var(--ink);color:var(--paper)}
+  .btn-primary:hover,.send:hover{background:var(--pencil-deep)}
+  .mode:not([aria-checked="true"]):hover{color:var(--ink);background:var(--paper-deep)}
+  .pchip:not(.locked):hover,.tool:hover{border-color:var(--ink-2);color:var(--ink)}
+  .tool:hover{background:var(--paper)}
+  .pill:not([aria-checked="true"]):not([aria-pressed="true"]):hover{border-color:var(--ink)}
+  .m-item:hover,.pop-item:not(:disabled):hover{background:var(--paper)}
+  .ep-list button:hover{background:rgba(250,248,243,.7)}
+  .tl-seg:hover{opacity:1}
+  .scene-redo:hover{background:var(--pencil-wash)}
+  .link-btn:hover{color:var(--pencil-deep)}
+  .notify:hover{border-color:var(--ink)}
+}
+
+/* ---------- tablet ---------- */
+@media (max-width:1100px){
+  :root{--sb:256px}
+  .entries{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ---------- phone ---------- */
+@media (max-width:760px){
+  body{font-size:15px}
+  .cbar{padding:5px 12px;font-size:12px;gap:2px 12px}
+  .app{grid-template-columns:minmax(0,1fr)}
+  .sb{position:fixed;z-index:50;top:0;bottom:0;left:0;width:min(86vw,320px);transform:translateX(-104%);transition:transform .3s var(--ease);box-shadow:20px 0 40px -24px rgba(28,26,23,.6);padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  body.sb-open .sb{transform:none}
+  .scrim{display:block;position:fixed;inset:0;z-index:45;background:rgba(28,26,23,.4);opacity:0;pointer-events:none;transition:opacity .25s}
+  body.sb-open .scrim{opacity:1;pointer-events:auto}
+  .sb-top .sb-close{display:grid}
+  .nav-item,.hist-item{min-height:44px}
+  .top{height:52px;padding:0 4px 0 4px;border-bottom:1px solid var(--rule)}
+  .menu-btn,.newchat-btn{display:grid}
+  .bal-pill{display:inline-flex;margin-right:6px}
+  .top-title{flex:1;justify-content:center;min-width:0}
+  .top-title h1{font-size:17px}
+  .top-title .proj{display:none}
+  .col{width:calc(100% - 28px)}
+  .thread{gap:24px;padding-top:16px}
+  .slip{max-width:88%}
+  .slip-text{font-size:17px}
+  .csheet{gap:12px}
+  .csheet .frame{--fw:calc(50% - 6px)}
+  .r-169 .frame{--fw:100%}
+  .actions{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding:0 14px 2px;overscroll-behavior-x:contain}
+  .actions::-webkit-scrollbar{display:none}
+  .act{min-height:44px}
+  .vid{--vw:min(260px,100%) !important}
+  .face-res{flex-direction:column}
+  .illu-wrap{width:220px}
+  .queue{padding:12px 14px 14px}
+  .notify{min-height:44px}
+  .scenes{grid-template-columns:minmax(0,1fr)}
+  .scene-redo,.scene-del{min-height:44px}
+  .scene-del{width:44px;height:44px}
+  .picks{grid-template-columns:1fr;gap:6px}
+  .pill{min-height:44px}
+  .board-foot .btn-primary{flex:1}
+  .seg button{min-height:38px}
+  .ep-stage{grid-template-columns:minmax(0,1fr)}
+  .ep-screen{width:min(240px,70%);margin-inline:auto}
+  .ep-list{display:none}
+  .ep-side{text-align:center}
+  .ep-side h3{font-size:21px}
+  .ep-ctrl{flex-wrap:wrap;gap:10px}
+  .tl{flex-basis:100%;order:3}
+  .new{padding-top:22px;gap:28px}
+  .hello .mark{width:32px;height:32px;margin-bottom:12px}
+  .display{font-size:38px}
+  .lede{font-size:16px}
+  .entries{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .entry-pic{height:96px}
+  .entry-name{font-size:19px}
+  .entry-desc{font-size:13px}
+  .ep-photo img{width:56px;height:70px}
+  .ep-face .tgt{width:52px;height:64px}
+  .ep-face .ava{width:44px;height:44px}
+  .preset-row{margin-inline:-14px;padding-inline:14px;scroll-padding-inline:14px}
+  .preset{width:156px}
+  .preset .use{min-height:44px}
+  .steps{grid-template-columns:minmax(0,1fr);gap:16px}
+  .step{display:grid;grid-template-columns:44px 1fr;column-gap:12px}
+  .step-n{grid-row:span 2;font-size:34px}
+  .lib{padding-top:16px}
+  .lib h2.lib-title{font-size:28px}
+  .lib-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
+  .proj-sel{margin-left:0;min-height:44px}
+  .filters .pill{min-height:40px}
+  .dock{padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--rule);background:var(--paper)}
+  .composer{border-radius:18px;padding:6px 6px 8px;box-shadow:none}
+  .modes{width:100%}
+  .mode{min-height:40px;padding:0 12px}
+  .slots{grid-template-columns:minmax(0,1fr)}
+  .slots.one{grid-template-columns:minmax(0,1fr)}
+  .slot{min-height:52px;padding:6px 10px}
+  .slot .slot-ico{width:36px;height:36px}
+  .slot-cap{margin-bottom:2px}
+  .extra{padding-top:8px}
+  .rules{margin-top:6px;padding:8px 10px}
+  .prompt{padding:10px 6px 6px;min-height:46px;max-height:140px}
+  .params{display:none}
+  .params-btn{display:inline-flex}
+  .tool{width:44px;height:44px}
+  .send{padding:0 13px;gap:6px}
+  .send .sep{display:none}
+  .params-btn{padding:0 10px;gap:6px;flex:1;justify-content:flex-start}
+  .fine{display:none}
+  .toast{top:96px}
+  .mention{width:100%}
+}
+@media (max-width:360px){
+  .send .lbl{display:none}
+  .send .sep{display:none}
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;animation-delay:0s !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .vid.playing .vid-screen img,.ep-screen img.kb{animation:none !important}
+}
+@media (max-width: 760px) { .credit { display: none; } }
+</style>
+</head>
+<body>
+
+<header class="cbar">
+  <p>Концепт · вариант A · рабочее название Kadro<span class="credit"> · Фото-заглушки: Wikimedia Commons, CC0 / общественное достояние</span></p>
+  <nav aria-label="Варианты концепта">
+    <a href="../index.html">← Все варианты</a>
+    <span class="cur" aria-current="page">A «Диалог»</span>
+    <a href="../b/">Вариант B</a>
+    <a href="../c/">Вариант C</a>
+  </nav>
+</header>
+
+<div class="app">
+  <aside class="sb" id="sb" aria-label="Навигация и история">
+    <div class="sb-top">
+      <a class="brand" href="#" data-act="new" aria-label="Kadro, новая генерация"><span data-mark></span>Kadro</a>
+      <button class="icon-btn sb-close" data-act="sb-close" aria-label="Закрыть меню"><i data-i="x"></i></button>
+    </div>
+    <button class="new-btn" data-act="new"><i data-i="plus"></i>Новая генерация</button>
+    <nav class="sb-nav" aria-label="Разделы">
+      <button class="nav-item" data-act="library" id="navLib"><i data-i="grid"></i>Библиотека</button>
+      <button class="nav-item" data-act="me"><i data-i="user"></i>Мой образ<span class="ok-badge" title="Подтверждено селфи"><i data-i="shield"></i></span></button>
+      <button class="nav-item" data-act="chars"><i data-i="users"></i>Персонажи<span class="stack" id="charStack"></span></button>
+    </nav>
+    <div class="sb-scroll" id="sbScroll"></div>
+    <div class="balance">
+      <div class="bonus" id="bonus">
+        <i data-i="gift"></i>
+        <p><b>+30% кредитов</b> к первому пополнению. Покажем один раз.</p>
+        <button data-act="bonus-x" aria-label="Скрыть предложение"><i data-i="x"></i></button>
+      </div>
+      <div class="bal-row">
+        <span class="bal-num" id="balNum">238</span><i data-i="zap" data-fill></i><span class="lbl">кредитов</span>
+        <button class="topup" data-act="topup">Пополнить</button>
+      </div>
+      <p class="plan">План «Старт»: 300 кредитов в месяц, следующее начисление 1 января</p>
+    </div>
+  </aside>
+  <div class="scrim" data-act="sb-close"></div>
+
+  <main class="main" id="main">
+    <header class="top">
+      <button class="icon-btn menu-btn" data-act="sb-open" aria-label="Открыть меню" aria-controls="sb"><i data-i="menu"></i></button>
+      <div class="top-title"><h1 id="topTitle">Kadro</h1><span class="proj" id="topProj"></span></div>
+      <div class="top-right">
+        <button class="icon-btn newchat-btn" data-act="new" aria-label="Новая генерация"><i data-i="newchat"></i></button>
+        <button class="bal-pill" data-act="topup" aria-label="Баланс, пополнить"><span id="balPill">238</span><i data-i="zap" data-fill></i></button>
+      </div>
+    </header>
+
+    <div class="view" id="view" tabindex="-1"></div>
+
+    <div class="dock" id="dock">
+      <form class="composer" id="composer" novalidate>
+        <div class="modes" id="modes" role="radiogroup" aria-label="Режим генерации"></div>
+        <div class="extra" id="extra"></div>
+        <div class="field">
+          <label class="sr-only" for="prompt">Описание</label>
+          <textarea class="prompt" id="prompt" rows="1" enterkeyhint="send" autocomplete="off" aria-autocomplete="list" aria-controls="mention"></textarea>
+          <div class="mention" id="mention" role="listbox" aria-label="Кого добавить в кадр" hidden></div>
+        </div>
+        <div class="cast" id="cast"></div>
+        <div class="bar">
+          <div class="tools">
+            <button type="button" class="tool" data-act="attach" aria-label="Прикрепить фото" title="Прикрепить фото"><i data-i="clip"></i></button>
+            <button type="button" class="tool" data-act="at" aria-label="Добавить себя или персонажа" title="Добавить себя или персонажа (@)"><i data-i="at"></i></button>
+          </div>
+          <div class="params" id="params"></div>
+          <button type="button" class="params-btn" data-act="sheet-open" aria-haspopup="dialog" aria-controls="psheet"><i data-i="sliders"></i><span id="paramsSum"></span></button>
+          <button type="submit" class="send" id="send"><span class="lbl">Создать</span><span class="sep" aria-hidden="true"></span><span class="cost"><b id="cost">12</b><i data-i="zap" data-fill></i><span class="sr-only">кредитов</span></span></button>
+        </div>
+      </form>
+      <p class="fine" id="fine">Не получилось или не прошло модерацию — кредиты вернутся автоматически.</p>
+    </div>
+  </main>
+</div>
+
+<div class="sheet-back" data-act="sheet-close"></div>
+<section class="psheet" id="psheet" role="dialog" aria-modal="true" aria-labelledby="psheetTitle" inert>
+  <div class="psheet-head" id="psheetHead">
+    <span class="psheet-grip" aria-hidden="true"></span>
+    <h2 id="psheetTitle">Параметры</h2>
+    <button class="icon-btn" data-act="sheet-close" aria-label="Закрыть параметры"><i data-i="x"></i></button>
+  </div>
+  <div class="psheet-body" id="psheetBody"></div>
+  <div class="psheet-foot">
+    <p class="fine-s">Не получилось или не прошло модерацию — кредиты вернутся автоматически.</p>
+    <div class="row">
+      <button class="btn-line" data-act="sheet-close">Готово</button>
+      <button class="btn-primary" data-act="sheet-send">Создать<span class="cost"><b id="cost2">12</b><i data-i="zap" data-fill></i></span></button>
+    </div>
+  </div>
+</section>
+
+<dialog class="dlg" id="dlg" aria-labelledby="dlgTitle"><div class="dlg-in" id="dlgIn"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ================= utilities ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+const phoneMQ = matchMedia('(max-width: 760px)');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plural = (n, [one, few, many]) => { const a = Math.abs(n) % 100, b = a % 10; if (a > 10 && a < 20) return many; if (b === 1) return one; if (b > 1 && b < 5) return few; return many; };
+/* placeholder photos: Wikimedia Commons, CC0 / public domain, hotlinked as standard-width thumbnails */
+const PHOTO = {
+  'zerno-latte':'1/1a/Latte_art_on_cappuccino_%28Unsplash%29.jpg',
+  'zerno-counter':'d/d8/Caffe_Latte_at_Pulse_Cafe.jpg',
+  'zerno-window':'8/8a/Latte_art_4.jpg',
+  'zerno-beans':'8/89/Latte_Art_Chiang_Mai_%28Unsplash%29.jpg',
+  'zerno-story-a':'a/a8/Coffee_Cup_on_Modern_Table.jpg',
+  'zerno-story-b':'9/92/Latte_Art_Coffee.jpg',
+  'coffee-ad':'7/74/Foamy_latte_art_%28Unsplash%29.jpg',
+  'entry-coffee':'3/32/Two_Hands_Cafe_latte_art_%28Unsplash%29.jpg',
+  'courier-ride':'4/4f/Speeding_Scooters_%28Unsplash%29.jpg',
+  'courier-roof':'3/3e/Brindle_cat_on_roof_%282020%3B_cropped_2025%29.jpg',
+  'courier-ladder':'4/4b/Fire_escape_in_Russia_%2801%29.JPG',
+  'courier-door':'a/a5/Modified_Maverick_pizza_without_Italian_sausage_in_a_box_on_an_outdoor_table.jpg',
+  'courier-sunset':'d/d8/Skateboarding_road_on_sunset_%28Unsplash%29.jpg',
+  'courier-titles':'7/72/Night_city_traffic_%28Unsplash%29.jpg',
+  'astro-cat-1':'e/e2/Ginger_cat_on_the_street07.jpg',
+  'astro-cat-2':'6/69/Ginger_cat_on_the_street01.jpg',
+  'astro-cat-3':'4/46/Ginger_cat_on_the_street05.jpg',
+  'astro-cat-4':'3/3f/Ginger_cat_on_the_street09.jpg',
+  'cat-astro':'a/a9/Ginger_cat_on_the_street08.jpg',
+  'feed-cat':'3/35/Orange_tabby_cat-932269.jpg',
+  'cafe-portrait-1':'8/83/Red_shirt_woman_in_a_cafe_%28Unsplash%29.jpg',
+  'cafe-portrait-2':'6/63/A_woman_looking_out_the_window_%28Unsplash%29.jpg',
+  'cafe-window':'c/cd/Smiling_woman_by_a_window_%28Unsplash_NoRsyXmHGpI%29.jpg',
+  'entry-portrait':'f/f7/Woman_with_to-go_coffee_%28Unsplash%29.jpg',
+  'ny-yard-1':'4/43/Christmas_tree_Breslauer_Platz_Berlin-Friedenau_with_snow_at_night_2023-11-29_01.JPG',
+  'ny-yard-2':'8/80/Christmas_tree_Breslauer_Platz_Berlin-Friedenau_with_snow_at_night_2023-11-29_05.JPG',
+  'winter-yard':'e/e0/Seasonal_lit_status.jpg',
+  'dacha-sunset':'9/97/Novovasilevka_sunset.JPG',
+  'feed-cupboard':'3/32/Antique_china_cabinet.jpg',
+  'feed-tram':'1/1d/IMG_9373_lodz_pomorska_street_tram_night_august_2018.jpg',
+  'feed-cactus':'c/c2/Cactus_en_pots.jpg',
+  'feed-flowers':'2/2e/Flower_market_buckets_%28Unsplash%29.jpg',
+  'feed-train':'3/31/Train_window_of_the_West_Somerset_Railway_2025-07-27.jpg',
+  'snowman':'b/b2/Snowman_quebec2026.jpg',
+  'entry-sea':'5/53/Sunset_reflected_in_the_sea%27s_waves_%28Unsplash%29.jpg',
+  'upload-frame':'e/e6/Foaming_sea_wave_%28Unsplash%29.jpg',
+};
+/* second take for «Переснять только эту сцену» */
+const PHOTO_ALT = {
+  'courier-ride':'0/0f/Night_Lights_%28218082587%29.jpeg',
+  'courier-roof':'6/65/Brindle_cat_on_roof_%28.jpg',
+  'courier-ladder':'7/79/Urban_fire_escape.jpg',
+  'courier-door':'1/1b/A_well_garnished_pizza_%28Unsplash%29.jpg',
+  'courier-sunset':'7/77/Savannah_road_at_sunset_%28Unsplash%29.jpg',
+  'courier-titles':'9/9d/City_Lights_at_Night_%28Unsplash_-uzgaA9LfNw%29.jpg',
+};
+/* neutral frames for prompts typed during the demo and for uploads */
+const PHOTO_POOL = [
+  '5/53/Sunset_reflected_in_the_sea%27s_waves_%28Unsplash%29.jpg',
+  'f/f2/Switzerland_Train_Window.jpg',
+  'e/ec/Otisville_river_road_sunset_from_above_%28Unsplash%29.jpg',
+  '7/79/Village_sunset_21.jpg',
+  'e/e6/Foaming_sea_wave_%28Unsplash%29.jpg',
+  'a/a3/Waves_under_a_moody_sky_%28Unsplash%29.jpg',
+];
+const pic = (seed, w) => {
+  seed = String(seed); const base = seed.replace(/-r\d+$/, '');
+  const path = PHOTO[seed] || (base !== seed && (PHOTO_ALT[base] || PHOTO[base])) || PHOTO_POOL[parseInt(hash(seed), 36) % PHOTO_POOL.length];
+  const px = w > 700 ? 960 : w > 200 ? 500 : 330;
+  return `https://upload.wikimedia.org/wikipedia/commons/thumb/${path}/${px}px-${path.slice(path.lastIndexOf('/') + 1)}`;
+};
+const fmtT = s => { s = Math.max(0, Math.floor(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h).toString(36); };
+
+const ICONS = {
+  plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  menu:'<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
+  chev:'<path d="m6 9 6 6 6-6"/>',
+  image:'<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+  video:'<path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+  face:'<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/>',
+  series:'<path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
+  clip:'<path d="m21.4 11.1-9.2 9.1a6 6 0 0 1-8.5-8.5l8.6-8.5a4 4 0 0 1 5.7 5.6l-8.6 8.6a2 2 0 0 1-2.8-2.8l8.5-8.5"/>',
+  at:'<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',
+  sliders:'<path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/>',
+  zap:'<path d="M4 14a1 1 0 0 1-.8-1.6l9.9-10.2a.5.5 0 0 1 .9.5l-1.9 6A1 1 0 0 0 13 10h7a1 1 0 0 1 .8 1.6l-9.9 10.2a.5.5 0 0 1-.9-.5l1.9-6A1 1 0 0 0 11 14z"/>',
+  play:'<path d="M7 4.6v14.8a1 1 0 0 0 1.5.9l11.6-7.4a1 1 0 0 0 0-1.7L8.5 3.7A1 1 0 0 0 7 4.6z"/>',
+  pause:'<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+  share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/>',
+  refresh:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  zoom:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/>',
+  grid:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+  folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+  star:'<path d="M11.5 2.3a.6.6 0 0 1 1 0l2.6 5.3 5.8.8a.6.6 0 0 1 .3 1l-4.2 4.1 1 5.8a.6.6 0 0 1-.8.6L12 17.2l-5.2 2.7a.6.6 0 0 1-.8-.6l1-5.8-4.2-4.1a.6.6 0 0 1 .3-1l5.8-.8z"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  mic:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
+  upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
+  pencil:'<path d="M21.2 6.8a1 1 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8l-1.3 4.4a.5.5 0 0 0 .6.6l4.4-1.3a2 2 0 0 0 .8-.5z"/><path d="m15 5 4 4"/>',
+  user:'<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  skip:'<path d="M5 4.5v15l10-7.5z"/><path d="M19 5v14"/>',
+  rotate:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+  bot:'<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',
+  crop:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',
+  layers:'<path d="M12.8 2.2a2 2 0 0 0-1.6 0L2.6 6.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0l8.6-3.9a1 1 0 0 0 0-1.8z"/><path d="m22 17.6-9.2 4.2a2 2 0 0 1-1.6 0L2 17.6"/><path d="m22 12.6-9.2 4.2a2 2 0 0 1-1.6 0L2 12.6"/>',
+  palette:'<circle cx="13.5" cy="6.5" r=".6"/><circle cx="17.5" cy="10.5" r=".6"/><circle cx="8.5" cy="7.5" r=".6"/><circle cx="6.5" cy="12.5" r=".6"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1a1.6 1.6 0 0 1 1.7-1.7h2c3 0 5.5-2.5 5.5-5.5C22 6 17.5 2 12 2z"/>',
+  camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
+  volume:'<path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/>',
+  timer:'<path d="M10 2h4"/><path d="m12 14 3-3"/><circle cx="12" cy="14" r="8"/>',
+  newchat:'<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a2.1 2.1 0 1 1 3 3L12 15l-4 1 1-4Z"/>',
+  bell:'<path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M3.3 15.3A1 1 0 0 0 4 17h16a1 1 0 0 0 .7-1.7C19.4 14 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.4 6-2.7 7.3"/>',
+  ban:'<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
+  arrowR:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  gauge:'<path d="m12 14 4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/>',
+  lock:'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+};
+const ic = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[n] || ''}</svg>`;
+const zap = (cls = '') => ic('zap', 'i-fill ' + cls);
+const MARK = `<svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 9.5V5.5A2.5 2.5 0 0 1 5.5 3h4M18.5 3h4A2.5 2.5 0 0 1 25 5.5v4M25 18.5v4a2.5 2.5 0 0 1-2.5 2.5h-4M9.5 25h-4A2.5 2.5 0 0 1 3 22.5v-4" fill="none" stroke="#1C1A17" stroke-width="2.3" stroke-linecap="round"/><circle cx="14" cy="14" r="3.4" fill="#2340B8"/></svg>`;
+
+/* illustrated avatars (no real faces) */
+function avatar(kind, size = 32) {
+  const bg = { me:'#DFE3F2', max:'#E8DDC6', sonya:'#E6DACF', cat:'#EBDCC2', galya:'#DDD7CA' }[kind] || '#E4DFD3';
+  const ink = '#3B3730';
+  let acc = '';
+  if (kind === 'max') acc = `<path d="M12 13.6c.8-5.4 15.2-5.4 16 0z" fill="#2340B8"/><path d="M26 13.6h5.5" stroke="#2340B8" stroke-width="2.4" stroke-linecap="round"/>`;
+  if (kind === 'sonya') acc = `<circle cx="20" cy="8.4" r="4" fill="${ink}"/>`;
+  if (kind === 'cat') acc = `<path d="M13.4 13.5 13.6 5.6l5.2 4.4zM26.6 13.5l-.2-7.9-5.2 4.4z" fill="${ink}"/><path d="M10 19h5M10 21.5l5-1M30 19h-5M30 21.5l-5-1" stroke="${ink}" stroke-width="1" stroke-linecap="round"/>`;
+  if (kind === 'galya') acc = `<circle cx="20" cy="8.6" r="3.6" fill="${ink}"/><g fill="none" stroke="${bg}" stroke-width="1.3"><circle cx="17" cy="17.4" r="2.3"/><circle cx="23" cy="17.4" r="2.3"/><path d="M19.3 17.4h1.4"/></g>`;
+  return `<svg class="ava" width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="${bg}"/><path d="M8.9 36.6C10.5 30 15 26.6 20 26.6s9.5 3.4 11.1 10A20 20 0 0 1 8.9 36.6z" fill="${ink}"/><circle cx="20" cy="17" r="7.4" fill="${ink}"/>${acc}</svg>`;
+}
+
+/* 60s family photo illustration (silhouettes only) */
+function scene60({ swapped = false, slice = false, caption = true } = {}) {
+  const loop = swapped ? `<g fill="none" stroke="#2340B8" stroke-linecap="round"><path d="M98 118c15-2 27 9 26 28-1 17-14 26-28 25-15-1-25-12-24-28 1-15 12-24 28-24 6 0 11 2 14 5" stroke-width="2.6"/><path d="M95 116c17 0 28 11 27 30" stroke-width="1.2" opacity=".5"/></g>` : '';
+  return `<svg class="illu" viewBox="0 0 240 300" ${slice ? 'preserveAspectRatio="xMidYMid slice"' : ''} role="img" aria-label="Иллюстрация: семейное фото на даче в стиле 60-х">
+  <rect width="240" height="300" fill="#F6F1E6"/>
+  <rect x="16" y="16" width="208" height="238" fill="#D7C7A4"/>
+  <rect x="16" y="16" width="208" height="128" fill="#E1D4B5"/>
+  <circle cx="64" cy="58" r="15" fill="#ECE2C8"/>
+  <path d="M16 176c44-10 104-4 208-14v92H16z" fill="#B9A27A"/>
+  <path d="M146 160v-48l32-24 32 24v48z" fill="#A58D66"/>
+  <path d="M140 114l38-30 38 30" fill="none" stroke="#6E5B40" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="168" y="118" width="20" height="20" fill="#E7DAB9"/>
+  <path d="M72 254c-2-48 8-86 26-88 18 2 26 40 24 88z" fill="#4C3F2D"/>
+  <circle cx="97" cy="146" r="15" fill="#4C3F2D"/>
+  <ellipse cx="97" cy="127" rx="15.5" ry="13" fill="#3A2F21"/>
+  <path d="M120 254c0-52 8-84 28-86 20 2 26 34 26 86z" fill="#3F3527"/>
+  <circle cx="148" cy="142" r="15" fill="#3F3527"/>
+  <path d="M133 138c2-13 28-13 30 0z" fill="#2E261B"/>
+  ${loop}
+  ${caption ? '<text x="120" y="283" text-anchor="middle" font-family="Piazzolla, Georgia, serif" font-style="italic" font-size="15" fill="#5A554C">Дача, лето 1964</text>' : ''}
+</svg>`;
+}
+
+/* hand-drawn pencil loop around a selected frame */
+const FW = { '4:5':176, '1:1':176, '9:16':190, '16:9':340 };
+function loopPath(W, H, j) {
+  const x = v => (v * W / 100).toFixed(1), y = v => (v * H / 100).toFixed(1);
+  return `M${x(56 + j)} ${y(3 + j / 2)} C${x(84)} ${y(2.5)} ${x(98 - j / 2)} ${y(20)} ${x(97.5)} ${y(51)} C${x(97)} ${y(83 + j)} ${x(81)} ${y(97.5)} ${x(50)} ${y(97.5 - j / 2)} C${x(20)} ${y(97.5)} ${x(2.5 + j / 2)} ${y(81)} ${x(2.5)} ${y(50)} C${x(2.5)} ${y(19 - j)} ${x(21)} ${y(4)} ${x(49)} ${y(4.5)} C${x(60)} ${y(5)} ${x(70)} ${y(8)} ${x(78)} ${y(13)}`;
+}
+function pencil(ratio, anim) {
+  const [a, b] = ratio.split(':').map(Number);
+  const fw = FW[ratio] || 176, W = fw + 18, H = Math.round(fw * b / a) + 18;
+  return `<svg class="pencil${anim && !reduceMQ.matches ? ' draw' : ''}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="${loopPath(W, H, 0)}"/><path class="p2" pathLength="1" d="${loopPath(W, H, 1.6)}"/></svg>`;
+}
+const DIMS = { '1:1':[600,600], '4:5':[480,600], '9:16':[360,640], '16:9':[640,360] };
+const rcls = r => 'r-' + r.replace(':', '');
+
+/* ================= data ================= */
+const CHARS = [
+  { id:'me', handle:'Мой образ', name:'Мой образ', kind:'me', desc:'Ваше лицо', consent:'Подтверждено селфи 2 декабря' },
+  { id:'max', handle:'Макс', name:'Макс', kind:'max', desc:'Курьер, герой сериала', consent:'Персонаж создан в Kadro' },
+  { id:'sonya', handle:'Соня', name:'Соня', kind:'sonya', desc:'Соседка с третьего этажа', consent:'Персонаж создан в Kadro' },
+  { id:'boris', handle:'Борис', name:'Кот Борис', kind:'cat', desc:'Рыжий кот', consent:'Персонаж создан в Kadro' },
+  { id:'galya', handle:'Галя', name:'Бабушка Галя', kind:'galya', desc:'Реальный человек', consent:'Согласие подтверждено 28 ноября' },
+];
+const charBy = h => CHARS.find(c => c.handle === h);
+
+const MODES = {
+  photo: { label:'Фото', icon:'image', ph:'Опишите кадр: кто в нём, где, какой свет. @ добавит вас или персонажа',
+    params:[
+      { k:'model', label:'Модель', icon:'bot', opts:['Авто','Kadro Фото 2','Реализм','Иллюстрация'] },
+      { k:'ratio', label:'Формат', icon:'crop', opts:['1:1','4:5','9:16','16:9'] },
+      { k:'count', label:'Вариантов', icon:'layers', opts:['1','2','3','4'], show:v => `${v} ${plural(+v,['вариант','варианта','вариантов'])}` },
+      { k:'style', label:'Стиль', icon:'palette', opts:['Без стиля','Плёнка 35 мм','Студийный свет','Акварель','Ретро 60-х'] },
+    ],
+    def:{ model:'Авто', ratio:'4:5', count:'4', style:'Без стиля' },
+    cost:p => 3 * +p.count,
+    phs:'Опишите кадр. @ — вы или герой',
+    sum:p => `${p.ratio} ×${p.count}` },
+  video: { label:'Видео', icon:'video', ph:'Что происходит в кадре и как движется камера?',
+    params:[
+      { k:'q', label:'Качество', seg:true, opts:['Черновик','Финал'], hint:{ 'Черновик':'480p · 3', 'Финал':'1080p' } },
+      { k:'model', label:'Модель', icon:'bot', opts:['Авто','Kadro Видео 1.5','Кино'] },
+      { k:'dur', label:'Длительность', icon:'timer', opts:['5 с','10 с'] },
+      { k:'ratio', label:'Формат', icon:'crop', opts:['9:16','4:5','1:1','16:9'] },
+      { k:'cam', label:'Камера', icon:'camera', opts:['Статично','Плавный наезд','Облёт','Съёмка с рук'] },
+      { k:'sound', label:'Звук', icon:'volume', opts:['Со звуком','Без звука'] },
+    ],
+    def:{ q:'Финал', model:'Авто', dur:'5 с', ratio:'9:16', cam:'Плавный наезд', sound:'Со звуком' },
+    cost:p => p.q === 'Черновик' ? 3 : (p.dur === '5 с' ? 20 : 40) + (p.sound === 'Со звуком' ? 5 : 0),
+    phs:'Что происходит в кадре?',
+    sum:p => `${p.dur}, ${p.q === 'Черновик' ? '480p' : 'HD'}` },
+  face: { label:'Замена лица', icon:'face', ph:'Пожелания, если есть: сохранить причёску, убрать очки…',
+    params:[
+      { k:'target', label:'Что меняем', icon:'image', opts:['Фото','Видео'] },
+      { k:'quality', label:'Качество', icon:'zoom', opts:['Стандарт','Высокое'] },
+    ],
+    def:{ target:'Фото', quality:'Стандарт' },
+    cost:p => (p.target === 'Фото' ? 6 : 30) + (p.quality === 'Высокое' ? 4 : 0),
+    phs:'Пожелания, если есть',
+    sum:p => p.target },
+  series: { label:'Мини-сериал', icon:'series', ph:'Идея серии одной фразой. Например: @Макс опаздывает с пиццей, потому что спасает кота',
+    params:[
+      { k:'q', label:'Сборка', seg:true, opts:['Черновик','Финал'], hint:{ 'Черновик':'сборка 3/сцена', 'Финал':'15/сцена' } },
+      { k:'scenes', label:'Сцен', icon:'series', opts:['3','4','5','6'], show:v => `${v} ${plural(+v,['сцена','сцены','сцен'])}` },
+      { k:'ratio', label:'Формат', icon:'crop', opts:['9:16','16:9'] },
+      { k:'look', label:'Стиль', icon:'palette', opts:['Кино','Мультфильм','Комикс'] },
+    ],
+    def:{ q:'Финал', scenes:'4', ratio:'9:16', look:'Кино' },
+    cost:() => 4,
+    phs:'Идея серии одной фразой',
+    sum:p => `${p.scenes} сц., ${p.q === 'Черновик' ? '480p' : 'HD'}` },
+};
+const buildCost = (n, q) => q === 'Черновик' ? 3 * n : 15 * n;
+
+const PROJECTS = { zerno:'Кофейня «Зерно»', courier:'Сериал про курьера', family:'Семейный альбом' };
+
+const COURIER = [
+  { text:'Вечерний город. Макс мчится на самокате с коробкой пиццы, витрины отражаются в лужах', dur:6, seed:'courier-ride' },
+  { text:'На крыше пятиэтажки застрял полосатый кот. Соседи внизу машут руками и зовут на помощь', dur:6, seed:'courier-roof' },
+  { text:'Макс оставляет самокат, лезет по пожарной лестнице и бережно снимает кота', dur:7, seed:'courier-ladder' },
+  { text:'У двери квартиры Макс отдаёт пиццу и кота хозяйке. Она смеётся: пицца ещё горячая', dur:6, seed:'courier-door' },
+  { text:'Макс уезжает в закат. На куртке блестит значок с буквой «К»', dur:5, seed:'courier-sunset' },
+  { text:'Титр: «Продолжение следует»', dur:4, seed:'courier-titles' },
+];
+
+const PRESETS = [
+  { title:'Портрет в кафе у окна', mode:'photo', seed:'cafe-window', params:{ ratio:'4:5', count:'4', style:'Плёнка 35 мм' },
+    text:'Портрет девушки за столиком кафе у окна, мягкий дневной свет, плёнка 35 мм, тёплые тона' },
+  { title:'Рыжий кот в парке', mode:'photo', seed:'cat-astro', params:{ ratio:'1:1', count:'4' },
+    text:'Рыжий кот сидит на дорожке вечернего парка, за ним огни фонарей' },
+  { title:'Реклама кофейни', mode:'video', seed:'coffee-ad', params:{ dur:'5 с', ratio:'9:16', cam:'Плавный наезд', q:'Черновик' },
+    text:'Латте с рисунком на деревянной стойке, пар поднимается, камера медленно наезжает, утренний свет' },
+  { title:'Семейное фото, 60-е', mode:'face', illu:true, params:{ target:'Фото' },
+    text:'Перенести моё лицо на семейное фото с дачи, сохранить зерно и выцветшие цвета' },
+  { title:'Курьер-супергерой', mode:'series', seed:'courier-ride', params:{ scenes:'4', ratio:'9:16', look:'Кино' },
+    text:'@Макс опаздывает с пиццей, потому что снимает кота с крыши' },
+  { title:'Открытка к Новому году', mode:'photo', seed:'winter-yard', params:{ ratio:'4:5', count:'2' },
+    text:'Новогодняя открытка: заснеженный двор, гирлянды на окнах, ёлка у подъезда' },
+  { title:'Дача на закате', mode:'video', seed:'dacha-sunset', params:{ dur:'10 с', ratio:'16:9', cam:'Облёт' },
+    text:'Дачный посёлок на закате, розовое небо над крышами, камера медленно облетает дома' },
+];
+
+const FEED = [
+  { who:'Марина К.', mode:'photo', seed:'feed-cupboard', params:{ ratio:'4:5', count:'4', style:'Плёнка 35 мм' }, text:'Бабушкин сервант с фарфором, утренний свет, плёнка 35 мм' },
+  { who:'Артём', mode:'video', seed:'feed-tram', params:{ dur:'10 с', ratio:'16:9', cam:'Облёт' }, text:'Трамвай едет по ночному городу, камера облетает остановку' },
+  { who:'Оля Н.', mode:'photo', seed:'feed-cat', params:{ ratio:'1:1', count:'4', style:'Студийный свет' }, text:'Рыжий кот на чёрном фоне, студийный свет' },
+  { who:'Денис', mode:'series', seed:'feed-cactus', params:{ scenes:'5', ratio:'9:16', look:'Мультфильм' }, text:'@Соня находит в подъезде говорящий кактус' },
+  { who:'Катя', mode:'photo', seed:'feed-flowers', params:{ ratio:'9:16', count:'2', style:'Без стиля' }, text:'Реклама цветочной лавки: букеты в вёдрах у входа, мягкий дневной свет' },
+  { who:'Игорь', mode:'video', seed:'feed-train', params:{ dur:'5 с', ratio:'9:16', cam:'Статично' }, text:'Столик у окна в купе поезда, за окном мелькают деревья' },
+];
+
+/* threads */
+let seq = 0;
+const TURN = new Map();
+function mk(o, tid) { o.id = 'turn' + (++seq); o.tid = tid; TURN.set(o.id, o); return o; }
+const U = (mode, text, params, extra = {}) => ({ role:'user', mode, text, params:{ ...MODES[mode].def, ...params }, ...extra });
+const A = o => ({ role:'ai', status:'done', ...o });
+
+const THREADS = {
+  coffee: { title:'Реклама кофейни «Зерно»', project:'zerno', when:'today', turns:[
+    U('photo','Реклама кофейни «Зерно»: латте с рисунком на деревянной стойке, утренний свет из окна, пар над чашкой',{ style:'Плёнка 35 мм' }),
+    A({ kind:'photo', ratio:'4:5', seeds:['zerno-latte','zerno-counter','zerno-window','zerno-beans'], sel:1, took:34 }),
+    U('video','Оживи второй кадр: пар поднимается над чашкой, камера медленно наезжает',{ ratio:'4:5' },{ start:'zerno-counter', startLabel:'Кадр 2' }),
+    A({ kind:'video', ratio:'4:5', seed:'zerno-counter', dur:5, took:71 }),
+    U('photo','Тот же кадр для сторис: вертикально, сверху свободное место под надпись «Утро начинается здесь»',{ ratio:'9:16', count:'2', style:'Плёнка 35 мм' }),
+    A({ kind:'photo', ratio:'9:16', seeds:['zerno-story-a','zerno-story-b'], sel:0, status:'queued', eta:40, ms:11000 }),
+  ]},
+  courier: { title:'Курьер Макс. Серия 1', project:'courier', when:'today', turns:[
+    U('series','@Макс опаздывает с пиццей, потому что снимает кота с крыши',{ scenes:'4' }),
+    A({ kind:'board', ratio:'9:16', scenes:COURIER.slice(0, 4).map(s => ({ ...s })), voice:'Тёплый мужской', music:'Лёгкий фанк', q:'Финал', took:12 }),
+  ]},
+  cat: { title:'Рыжий кот в вечернем парке', project:null, when:'yesterday', turns:[
+    U('photo','Рыжий кот сидит на дорожке вечернего парка, за ним огни фонарей',{ ratio:'1:1' }),
+    A({ kind:'photo', ratio:'1:1', seeds:['astro-cat-1','astro-cat-2','astro-cat-3','astro-cat-4'], sel:2, took:29 }),
+    U('photo','Улучшить качество кадра 3',{ ratio:'1:1', count:'1' },{ chips:['×2, больше деталей'] }),
+    A({ kind:'upscale', ratio:'1:1', seed:'astro-cat-3', took:18 }),
+  ]},
+  family: { title:'Семейное фото в стиле 60-х', project:'family', when:'yesterday', turns:[
+    U('face','Моё лицо на семейное фото с дачи. Сохранить зерно и выцветшие цвета',{ target:'Фото' },{ face:'me', targetLabel:'dacha-1964.jpg' }),
+    A({ kind:'face', took:22 }),
+  ]},
+  cafe: { title:'Портрет в кафе у окна', project:null, when:'week', turns:[
+    U('photo','Портрет девушки за столиком кафе у окна, мягкий дневной свет, плёнка 35 мм',{ count:'2', style:'Плёнка 35 мм' }),
+    A({ kind:'photo', ratio:'4:5', seeds:['cafe-portrait-1','cafe-portrait-2'], sel:0, took:21 }),
+  ]},
+  ny: { title:'Открытка к Новому году', project:'family', when:'week', turns:[
+    U('photo','Новогодняя открытка: заснеженный двор, гирлянды на окнах, ёлка у подъезда',{ ratio:'16:9', count:'2' }),
+    A({ kind:'photo', ratio:'16:9', seeds:['ny-yard-1','ny-yard-2'], sel:1, took:26 }),
+  ]},
+};
+const HIST = ['coffee','courier','cat','family','cafe','ny'];
+for (const [tid, th] of Object.entries(THREADS)) th.turns = th.turns.map(t => mk(t, tid));
+
+const LIB_EXTRA = [
+  { status:'failed', mode:'video', title:'Танцующий снеговик во дворе', when:'week', seed:'snowman', note:'Не получилось или не прошло модерацию — 20 кредитов вернулись автоматически' },
+];
+
+/* ================= state ================= */
+const S = {
+  view:'thread', thread:'coffee', mode:'photo',
+  params:Object.fromEntries(Object.entries(MODES).map(([k, m]) => [k, { ...m.def }])),
+  balance:238,
+  refs:[], vstart:null, face:{ target:null, src:'me' },
+  lib:{ tab:'mine', filter:'all', project:'all' },
+  promo:true,
+};
+let bonusSeen = false;
+try { bonusSeen = localStorage.getItem('kadroA.bonus') === '1'; } catch (e) {}
+
+/* ================= elements ================= */
+const view = $('#view'), ta = $('#prompt'), composer = $('#composer'), mentionEl = $('#mention');
+
+/* static icon placeholders */
+function hydrateIcons(root = document) {
+  $$('[data-i]', root).forEach(el => { el.outerHTML = el.hasAttribute('data-fill') ? zap() : ic(el.dataset.i); });
+  $$('[data-mark]', root).forEach(el => { el.outerHTML = MARK; });
+}
+
+/* ================= sidebar ================= */
+function renderSidebar() {
+  const groups = { today:'Сегодня', yesterday:'Вчера', week:'На этой неделе' };
+  const running = tid => THREADS[tid].turns.some(t => t.status === 'queued');
+  const modeOf = tid => { const u = THREADS[tid].turns.find(t => t.role === 'user'); return u ? MODES[u.mode].icon : 'image'; };
+  const projCount = p => HIST.filter(t => THREADS[t].project === p).length;
+  let h = `<div class="sb-h">Проекты</div>`;
+  h += Object.entries(PROJECTS).map(([k, v]) => `<button class="hist-item" data-act="project" data-p="${k}">${ic('folder')}<span class="t">${esc(v)}</span><span class="cnt">${projCount(k)}</span></button>`).join('');
+  h += `<div class="sb-h">История</div>`;
+  for (const [g, label] of Object.entries(groups)) {
+    const ids = HIST.filter(t => THREADS[t].when === g);
+    if (!ids.length) continue;
+    h += `<div class="sb-sub">${label}</div>`;
+    h += ids.map(tid => `<button class="hist-item" data-act="open" data-id="${tid}" ${S.view === 'thread' && S.thread === tid ? 'aria-current="page"' : ''}>${ic(modeOf(tid))}<span class="t">${esc(THREADS[tid].title)}</span>${running(tid) ? '<span class="run" title="Идёт генерация"></span><span class="sr-only">идёт генерация</span>' : ''}</button>`).join('');
+  }
+  $('#sbScroll').innerHTML = h;
+  $('#navLib').toggleAttribute('aria-current', S.view === 'library');
+  if (S.view === 'library') $('#navLib').setAttribute('aria-current', 'page');
+}
+
+function updateBalance() {
+  $('#balNum').textContent = S.balance;
+  $('#balPill').textContent = S.balance;
+}
+
+/* ================= top bar ================= */
+function renderTop() {
+  let title = 'Новая генерация', proj = '';
+  if (S.view === 'thread') { const th = THREADS[S.thread]; title = th.title; proj = th.project ? 'Проект: ' + PROJECTS[th.project] : ''; }
+  if (S.view === 'library') title = 'Библиотека';
+  $('#topTitle').textContent = title;
+  $('#topProj').textContent = proj;
+  document.title = `${title} — Kadro, концепт A`;
+}
+
+/* ================= views ================= */
+function render(scrollEnd = true) {
+  renderTop(); renderSidebar();
+  $('#dock').hidden = S.view === 'library';
+  if (S.view === 'thread') renderThread(scrollEnd);
+  else if (S.view === 'new') renderNew();
+  else renderLibrary();
+}
+
+function renderThread(scrollEnd) {
+  const th = THREADS[S.thread];
+  view.innerHTML = `<div class="col thread" id="thread">${th.turns.map(renderTurn).join('')}</div>`;
+  clearFresh(th.turns);
+  syncEpisodes();
+  if (scrollEnd) requestAnimationFrame(() => { view.scrollTop = view.scrollHeight; });
+}
+const clearFresh = turns => requestAnimationFrame(() => turns.forEach(t => { t.fresh = false; t.drawSel = false; }));
+
+function renderTurn(t) { return t.role === 'user' ? renderUser(t) : renderAI(t); }
+
+function fmtMentions(text) {
+  let s = esc(text);
+  CHARS.forEach(c => { s = s.split('@' + esc(c.handle)).join(`<span class="tok">@${esc(c.handle)}</span>`); });
+  return s;
+}
+function paramChips(mode, p) {
+  if (mode === 'photo') return [p.ratio, `${p.count} ${plural(+p.count,['вариант','варианта','вариантов'])}`, p.style !== 'Без стиля' && p.style, p.model !== 'Авто' && p.model];
+  if (mode === 'video') return [p.q === 'Черновик' && 'Черновик 480p', p.dur, p.ratio, p.cam, p.sound === 'Без звука' && 'Без звука'];
+  if (mode === 'face') return [p.target, p.quality === 'Высокое' && 'Высокое качество'];
+  return [`${p.scenes} ${plural(+p.scenes,['сцена','сцены','сцен'])}`, p.ratio, p.look];
+}
+function renderUser(t) {
+  const m = MODES[t.mode];
+  const chips = [`${ic(m.icon)}${m.label}`, ...(t.chips || paramChips(t.mode, t.params))].filter(Boolean);
+  let att = '';
+  if (t.start) att = `<div class="slip-att"><img src="${pic(t.start, 120, 150)}" alt="" width="40" height="50" loading="lazy"><span>Начальный кадр: ${esc(t.startLabel || 'загрузка')}</span></div>`;
+  if (t.mode === 'face') { const c = CHARS.find(x => x.id === (t.face || 'me')); att = `<div class="slip-att"><span class="mini">${scene60({ slice:true, caption:false })}</span><span>${esc(t.targetLabel || 'Фото')}</span><span class="arrow">${ic('arrowR','i-sm')}</span>${avatar(c.kind, 32)}<span>${esc(c.name)}</span></div>`; }
+  if (t.refs && t.refs.length) att = `<div class="slip-att">${t.refs.map(r => `<img src="${pic(r, 120, 150)}" alt="" width="40" height="50" loading="lazy">`).join('')}<span>${t.refs.length} ${plural(t.refs.length,['референс','референса','референсов'])}</span></div>`;
+  return `<article class="turn user" id="${t.id}" aria-label="Ваш запрос"><div class="slip">${att}<p class="slip-text">${fmtMentions(t.text)}</p><ul class="pchips">${chips.map(c => `<li>${c}</li>`).join('')}</ul></div></article>`;
+}
+
+function aiMeta(t) {
+  if (t.status !== 'done') return '';
+  if (t.kind === 'photo') { const n = t.seeds.length; return n > 1 ? `${n} ${plural(n,['вариант','варианта','вариантов'])} за ${t.took} с. Нажмите на кадр, чтобы выбрать` : `Готово за ${t.took} с`; }
+  if (t.kind === 'video') return `Видео ${t.dur} с${t.q === 'Черновик' ? ', черновик 480p' : ''}, готово за ${t.took} с`;
+  if (t.kind === 'upscale') return `Качество улучшено, ${t.took} с`;
+  if (t.kind === 'face') return `Готово за ${t.took} с`;
+  if (t.kind === 'board') return `Раскадровка готова за ${t.took} с`;
+  if (t.kind === 'episode') return `Серия собрана за ${t.took} с`;
+  return '';
+}
+function renderAI(t) {
+  const meta = aiMeta(t);
+  const head = `<div class="ai-head">${MARK}<span class="ai-name">Kadro</span>${meta ? `<span class="ai-meta">${meta}</span>` : ''}</div>`;
+  let body;
+  if (t.status !== 'done') body = renderQueue(t);
+  else body = ({ photo:rPhoto, upscale:rUpscale, video:rVideo, face:rFace, board:rBoard, episode:rEpisode })[t.kind](t);
+  return `<article class="turn ai" id="${t.id}" aria-label="Ответ Kadro">${head}${body}</article>`;
+}
+
+function renderQueue(t) {
+  const ar = (t.ratio || '4:5').replace(':', '/');
+  const n = t.kind === 'photo' ? t.seeds.length : t.kind === 'episode' ? t.scenes.length : 1;
+  const label = { photo:'фото', upscale:'фото', video:'видео', face:'замена лица', board:'раскадровка', episode:'серия' }[t.kind];
+  return `<div class="queue">
+    <div class="q-top"><span class="q-spin" aria-hidden="true"></span><span class="q-label">В очереди · ~${t.eta} с</span><span class="sr-only">, ${label}</span></div>
+    <div class="q-bar" role="progressbar" aria-label="Прогресс" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <div class="q-row"><p class="q-note">Можно уйти со страницы — результат появится здесь и в истории.</p>
+      <button class="notify" data-act="notify" data-turn="${t.id}" aria-pressed="${!!t.notify}">${ic('bell')}<span>${t.notify ? 'Сообщим, когда будет готово' : 'Сообщить, когда готово'}</span></button></div>
+    <div class="q-frames" aria-hidden="true">${Array.from({ length:n }, (_, i) => `<span style="--ar:${ar};--i:${i}"></span>`).join('')}</div>
+  </div>`;
+}
+
+function actionsRow(t) {
+  const isV = t.kind === 'video';
+  const multi = t.kind === 'photo' && t.seeds.length > 1;
+  const list = [
+    ['more','refresh','Ещё варианты'],
+    ['upscale','zoom','Улучшить'],
+    !isV && ['animate','video','Оживить → видео'],
+    isV && ['extend','skip','Продлить'],
+    ['swap','face','Заменить лицо'],
+    ['download','download','Скачать'],
+    ['share','share','Поделиться'],
+  ].filter(Boolean);
+  return `<div class="actions" role="group" aria-label="${multi ? `Действия с кадром ${t.sel + 1}` : 'Действия с результатом'}">${list.map(([a, i, l]) => `<button class="act" data-act="${a}" data-turn="${t.id}">${ic(i)}<span>${l}</span></button>`).join('')}</div>`;
+}
+
+function altFor(t) { const th = THREADS[t.tid]; const i = th.turns.indexOf(t); const u = th.turns[i - 1]; return u ? u.text.slice(0, 80) : 'результат'; }
+
+function rPhoto(t) {
+  const [w, h] = DIMS[t.ratio]; const ar = t.ratio.replace(':', '/'); const n = t.seeds.length; const alt = esc(altFor(t));
+  const frames = t.seeds.map((s, i) => {
+    const sel = i === t.sel && n > 1;
+    return `<figure class="frame${sel ? ' is-sel' : ''}" style="--ar:${ar};--i:${i}">
+      <div class="print-wrap">
+        <button class="print" data-act="sel" data-turn="${t.id}" data-i="${i}" aria-pressed="${sel}" aria-label="Кадр ${i + 1}${sel ? ', выбран' : ', выбрать'}">
+          <img src="${pic(s, w, h)}" alt="Вариант ${i + 1}: ${alt}" width="${w}" height="${h}" loading="lazy" decoding="async">
+        </button>
+        ${sel ? pencil(t.ratio, t.drawSel) : ''}
+      </div>
+      <figcaption>${i + 1}${sel ? ' — выбран' : ''}</figcaption>
+    </figure>`;
+  }).join('');
+  return `<div class="csheet ${rcls(t.ratio)}${t.fresh ? ' develop' : ''}">${frames}</div>${actionsRow(t)}`;
+}
+function rUpscale(t) {
+  const [w, h] = DIMS[t.ratio];
+  return `<div class="csheet ${rcls(t.ratio)}${t.fresh ? ' develop' : ''}"><figure class="frame" style="--ar:${t.ratio.replace(':', '/')};--fw:300px"><div class="print-wrap"><div class="print"><img src="${pic(t.seed, w * 2, h * 2)}" alt="Улучшенный кадр: ${esc(altFor(t))}" width="${w}" height="${h}" loading="lazy"></div></div><figcaption>2048 px, больше деталей</figcaption></figure></div>${actionsRow({ ...t, kind:'photo', seeds:[t.seed], sel:0 })}`;
+}
+function rVideo(t) {
+  const [w, h] = DIMS[t.ratio] || DIMS['9:16'];
+  const vw = { '16:9':'440px', '1:1':'340px', '4:5':'300px', '9:16':'250px' }[t.ratio] || '300px';
+  return `<div class="${t.fresh ? 'develop' : ''}"><div class="vid" style="--ar:${t.ratio.replace(':', '/')};--vw:${vw};--dur:${t.dur}s" data-vid="${t.id}">
+    <div class="vid-screen">
+      <img src="${pic(t.seed, w, h)}" alt="Кадр видео: ${esc(altFor(t))}" width="${w}" height="${h}" loading="lazy">
+      ${t.q === 'Черновик' ? '<span class="draft-tag">Черновик 480p</span>' : ''}
+      <button class="vid-play" data-act="vplay" data-turn="${t.id}" aria-label="Смотреть видео, ${t.dur} секунд"><span>${ic('play','i-fill')}</span></button>
+      <div class="vid-meta"><span>0:${String(t.dur).padStart(2, '0')}</span><span>${ic('volume')}Со звуком</span></div>
+      <div class="vid-prog"><i></i></div>
+    </div></div></div>
+    ${t.q === 'Черновик' ? `<div class="actions"><button class="btn-primary" data-act="final" data-turn="${t.id}">Сделать финал 1080p<span class="cost">· ${t.dur === 5 ? 25 : 45}${zap()}</span></button></div>` : ''}
+    ${actionsRow(t)}`;
+}
+function rFace(t) {
+  const u = prevUser(t), src = CHARS.find(c => c.id === ((u && u.face) || 'me')) || CHARS[0];
+  return `<div class="face-res${t.fresh ? ' develop' : ''}">
+    <div class="illu-wrap">${scene60({ swapped:true })}<span class="ai-mark">${ic('shield')}Создано ИИ</span></div>
+    <div class="face-note">
+      <p>${ic('check')}<span>${src.id === 'me' ? 'Лицо взято из «Мой образ», подтверждено селфи.' : `Лицо: ${esc(src.name)}. ${esc(src.consent)}.`}</span></p>
+      <p>${ic('info')}<span>Метка «Создано ИИ» остаётся на файле при скачивании и пересылке.</span></p>
+    </div>
+  </div>
+  <div class="actions" role="group" aria-label="Действия с результатом">
+    <button class="act" data-act="more" data-turn="${t.id}">${ic('refresh')}<span>Ещё вариант</span></button>
+    <button class="act" data-act="upscale" data-turn="${t.id}">${ic('zoom')}<span>Улучшить</span></button>
+    <button class="act" data-act="toast" data-msg="Оживление фото с заменённым лицом — в следующей версии концепта">${ic('video')}<span>Оживить → видео</span></button>
+    <button class="act" data-act="download" data-turn="${t.id}">${ic('download')}<span>Скачать</span></button>
+    <button class="act" data-act="share" data-turn="${t.id}">${ic('share')}<span>Поделиться</span></button>
+  </div>`;
+}
+
+const VOICES = ['Тёплый мужской','Спокойный женский','Без голоса'];
+const MUSIC = ['Лёгкий фанк','Городской лоу-фай','Без музыки'];
+function rBoard(t) {
+  const n = t.scenes.length, total = t.scenes.reduce((a, s) => a + s.dur, 0);
+  const scenes = t.scenes.map((s, k) => `<li class="scene">
+      <div class="scene-thumb${s.busy ? ' busy' : ''}"><img src="${pic(s.seed, 180, 320)}" alt="Эскиз сцены ${k + 1}" width="76" height="135" loading="lazy"></div>
+      <div class="scene-body">
+        <div class="scene-top"><span class="scene-no">Сцена ${k + 1}</span><span class="scene-dur">${s.dur} с</span>
+          ${n > 3 ? `<button class="scene-del" data-act="scene-del" data-turn="${t.id}" data-k="${k}" aria-label="Убрать сцену ${k + 1}" title="Убрать сцену">${ic('trash','i-sm')}</button>` : ''}</div>
+        <textarea class="scene-text" data-turn="${t.id}" data-k="${k}" rows="3" aria-label="Текст сцены ${k + 1}">${esc(s.text)}</textarea>
+        <button class="scene-redo" data-act="scene-redo" data-turn="${t.id}" data-k="${k}" ${s.busy ? 'disabled' : ''}>${ic('refresh')}${s.busy ? 'Переснимаем…' : 'Переснять только эту сцену · 1'}${s.busy ? '' : zap('i-sm')}</button>
+      </div>
+    </li>`).join('');
+  const pills = (key, list, ico, label) => `<span class="pick-label">${ic(ico)}${label}</span><div class="pills" role="radiogroup" aria-label="${label}">${list.map(v => `<button class="pill" role="radio" aria-checked="${t[key] === v}" data-act="bpick" data-key="${key}" data-v="${esc(v)}" data-turn="${t.id}">${esc(v)}</button>`).join('')}</div>`;
+  const cost = buildCost(n, t.q);
+  return `<div class="board">
+    <div class="board-head"><h3>Раскадровка, ${n} ${plural(n,['сцена','сцены','сцен'])}</h3><p>Около ${total} с. Поправьте текст любой сцены или переснимите её отдельно — остальные останутся как есть.</p></div>
+    <ol class="scenes">${scenes}</ol>
+    ${n < 6 ? `<button class="scene-add" data-act="scene-add" data-turn="${t.id}">${ic('plus')}Добавить сцену</button>` : ''}
+    <div class="picks">${pills('voice', VOICES, 'mic', 'Голос')}${pills('music', MUSIC, 'music', 'Музыка')}</div>
+    <div class="board-foot">
+      <div class="seg" role="radiogroup" aria-label="Качество сборки">${['Черновик','Финал'].map(v => `<button role="radio" aria-checked="${t.q === v}" data-act="bq" data-v="${v}" data-turn="${t.id}">${v}<small>${v === 'Черновик' ? '480p' : '1080p'}</small></button>`).join('')}</div>
+      <button class="btn-primary" data-act="build" data-turn="${t.id}">Собрать серию<span class="cost">· ${cost}${zap()}</span></button>
+      <p class="note">Черновик — быстро проверить сюжет. Не получилось или не прошло модерацию — кредиты вернутся автоматически.</p>
+    </div>
+  </div>`;
+}
+
+function rEpisode(t) {
+  const total = t.scenes.reduce((a, s) => a + s.dur, 0);
+  let acc = 0; const starts = t.scenes.map(s => { const a = acc; acc += s.dur; return a; });
+  const k = 0;
+  return `<div class="ep${t.fresh ? ' develop' : ''}" data-ep="${t.id}">
+    <div class="ep-stage">
+      <div class="ep-screen" style="--ar:${t.ratio.replace(':', '/')}">
+        <img class="kb" src="${pic(t.scenes[k].seed, 360, 640)}" alt="Кадр серии" width="360" height="640" style="--sd:${t.scenes[k].dur}s">
+        <p class="ep-sub"><span>${esc(t.scenes[k].text)}</span></p>
+        <button class="ep-big" data-act="ep-toggle" data-turn="${t.id}" aria-label="Смотреть серию"><span>${ic('play','i-fill')}</span></button>
+        ${t.q === 'Черновик' ? '<span class="draft-tag">Черновик 480p</span>' : ''}
+        <span class="ai-mark">${ic('shield')}Создано ИИ</span>
+      </div>
+      <div class="ep-side">
+        <h3>${esc(t.title)}</h3>
+        <p class="meta">${t.scenes.length} ${plural(t.scenes.length,['сцена','сцены','сцен'])}, ${fmtT(total)}. Голос: ${t.voice.toLowerCase()}, музыка: ${t.music.toLowerCase()}</p>
+        <ol class="ep-list">${t.scenes.map((s, i) => `<li><button data-act="ep-seek" data-turn="${t.id}" data-k="${i}" aria-current="${i === 0}"><span class="n">${i + 1}</span><span>${esc(s.text)}</span><span class="tm">${fmtT(starts[i])}</span></button></li>`).join('')}</ol>
+      </div>
+    </div>
+    <div class="ep-ctrl">
+      <button class="ep-toggle" data-act="ep-toggle" data-turn="${t.id}" aria-label="Смотреть">${ic('play','i-fill')}</button>
+      <span class="ep-time">0:00 / ${fmtT(total)}</span>
+      <div class="tl" role="group" aria-label="Таймлайн сцен">
+        ${t.scenes.map((s, i) => `<button class="tl-seg" style="flex:${s.dur}" data-act="ep-seek" data-turn="${t.id}" data-k="${i}" aria-label="Сцена ${i + 1}, с ${fmtT(starts[i])}" aria-current="${i === 0}"><img src="${pic(s.seed, 160, 90)}" alt="" loading="lazy"><span>${i + 1}</span></button>`).join('')}
+        <span class="tl-head" style="left:0%"></span>
+      </div>
+    </div>
+    <div class="actions" role="group" aria-label="Действия с серией">
+      ${t.q === 'Черновик' ? `<button class="btn-primary" data-act="ep-final" data-turn="${t.id}">Собрать финал 1080p<span class="cost">· ${buildCost(t.scenes.length, 'Финал')}${zap()}</span></button>` : ''}
+      <button class="act" data-act="next-ep" data-turn="${t.id}">${ic('skip')}<span>Следующая серия</span></button>
+      <button class="act" data-act="download" data-turn="${t.id}">${ic('download')}<span>Скачать</span></button>
+      <button class="act" data-act="share" data-turn="${t.id}">${ic('share')}<span>Поделиться</span></button>
+    </div>
+  </div>`;
+}
+
+/* ---------- empty / new ---------- */
+function renderNew() {
+  const entry = (mode, pic_, desc) => `<button class="entry" data-act="entry" data-mode="${mode}"><span class="entry-pic ep-${mode === 'series' ? 'series' : mode}">${pic_}</span><span class="entry-name">${MODES[mode].label}</span><span class="entry-desc">${desc}</span></button>`;
+  const presets = PRESETS.map((p, i) => `<article class="preset" role="listitem">
+      <div class="preset-pic">${p.illu ? scene60({ slice:true, caption:false }) : `<img src="${pic(p.seed, 344, 430)}" alt="" width="172" height="215" loading="lazy">`}</div>
+      <h3>${esc(p.title)}</h3>
+      <span class="mode-tag">${ic(MODES[p.mode].icon)}${MODES[p.mode].label}</span>
+      <button class="use" data-act="preset" data-i="${i}" aria-label="Использовать сцену «${esc(p.title)}»">Использовать</button>
+    </article>`).join('');
+  view.innerHTML = `<div class="col new">
+    <section class="hello">
+      ${MARK}
+      <h1 class="display">Что снимем сегодня?</h1>
+      <p class="lede">Опишите кадр своими словами. Kadro сделает фото, оживит его в видео или соберёт целую серию с вашими героями.</p>
+    </section>
+    ${S.promo ? `<aside class="promo" aria-label="Бонус">${ic('gift')}<p><b>Первая генерация — бесплатно.</b> Кредиты начнём списывать со второй.</p><button class="x" data-act="promo-x" aria-label="Скрыть">${ic('x')}</button></aside>` : ''}
+    <section aria-label="С чего начать">
+      <div class="entries">
+        ${entry('photo', `<img src="${pic('entry-portrait', 140, 176)}" alt="" loading="lazy"><img src="${pic('entry-coffee', 140, 176)}" alt="" loading="lazy">`, 'Портрет, открытка, реклама. По описанию или по вашему фото')}
+        ${entry('video', `<img src="${pic('entry-sea', 360, 232)}" alt="" loading="lazy"><span class="pl">${ic('play','i-fill')}</span>`, 'Оживит фото или снимет ролик по описанию, 5–10 секунд')}
+        ${entry('face', `${avatar('me', 52)}<span class="arrow">${ic('arrowR')}</span><span class="tgt">${scene60({ slice:true, caption:false })}</span>`, 'Ваше лицо в любом кадре. Только с вашего согласия')}
+        ${entry('series', `<img src="${pic('courier-ride', 88, 156)}" alt="" loading="lazy"><img src="${pic('courier-roof', 88, 156)}" alt="" loading="lazy"><img src="${pic('courier-door', 88, 156)}" alt="" loading="lazy">`, 'Свои герои, раскадровка и озвучка. Серия за пару минут')}
+      </div>
+    </section>
+    <section aria-labelledby="presetsH">
+      <div class="sec-h"><h2 id="presetsH">Готовые сцены</h2><span class="count">80+ сцен</span><button class="link" data-act="toast" data-msg="Здесь откроется каталог всех сцен с поиском">Все сцены</button></div>
+      <div class="preset-row" role="list">
+        <article class="preset own" role="listitem">
+          <div class="preset-pic"><div>${ic('pencil')}Любая идея своими словами</div></div>
+          <h3>Свой промпт</h3>
+          <span class="mode-tag">${ic(MODES[S.mode].icon)}${MODES[S.mode].label}</span>
+          <button class="use" data-act="own">Написать</button>
+        </article>
+        ${presets}
+      </div>
+    </section>
+    <section aria-labelledby="howH">
+      <div class="sec-h"><h2 id="howH">Как это работает</h2></div>
+      <ol class="steps">
+        <li class="step"><span class="step-n">1</span><h3>Опишите кадр</h3><p>Словами, как другу. Или возьмите готовую сцену и поправьте под себя.</p></li>
+        <li class="step"><span class="step-n">2</span><h3>Выберите лучший</h3><p>Kadro покажет до четырёх вариантов. Нажмите на понравившийся — он будет обведён.</p></li>
+        <li class="step"><span class="step-n">3</span><h3>Оживите и поделитесь</h3><p>Превратите фото в видео или в серию и отправьте близким. Метка «Создано ИИ» сохранится.</p></li>
+      </ol>
+    </section>
+  </div>`;
+  view.scrollTop = 0;
+}
+
+/* ---------- library ---------- */
+const MODE_OF_KIND = { photo:'photo', upscale:'photo', video:'video', face:'face', board:'series', episode:'series' };
+const WHEN = { today:'сегодня', yesterday:'вчера', week:'на этой неделе' };
+function libItems() {
+  const items = [];
+  for (const tid of HIST) {
+    const th = THREADS[tid];
+    th.turns.forEach((t, i) => {
+      if (t.role !== 'ai') return;
+      const u = th.turns[i - 1];
+      let thumb;
+      const seed = t.kind === 'photo' ? t.seeds[t.sel] : (t.kind === 'board' || t.kind === 'episode') ? t.scenes[0].seed : t.seed;
+      if (t.status !== 'done') thumb = `<span class="empty">Создаётся…</span>`;
+      else if (t.kind === 'face') thumb = scene60({ swapped:true, slice:true, caption:false });
+      else thumb = `<img src="${pic(seed, 352, 440)}" alt="" loading="lazy">${(t.kind === 'video' || t.kind === 'episode') ? `<span class="pl">${ic('play','i-fill')}</span>` : ''}`;
+      items.push({ tid, t, mode:MODE_OF_KIND[t.kind], project:th.project, when:th.when, prompt:u ? u.text : th.title, thumb, status:t.status === 'done' ? 'done' : 'queued', fav:!!t.fav });
+    });
+  }
+  LIB_EXTRA.forEach(x => items.push({ extra:x, mode:x.mode, project:null, when:x.when, prompt:x.title, status:x.status, thumb:`<img src="${pic(x.seed, 352, 440)}" alt="" loading="lazy" style="filter:grayscale(1) opacity(.5)">`, fav:false }));
+  return items;
+}
+function renderLibrary() {
+  const L = S.lib;
+  const filters = [['all','Все'],['photo','Фото'],['video','Видео'],['face','Замена лица'],['series','Мини-сериал'],['fav','Избранное']];
+  let cards = '';
+  if (L.tab === 'mine') {
+    let items = libItems();
+    if (L.filter === 'fav') items = items.filter(x => x.fav);
+    else if (L.filter !== 'all') items = items.filter(x => x.mode === L.filter);
+    if (L.project !== 'all') items = items.filter(x => x.project === L.project);
+    cards = items.map(x => {
+      const st = { done:'Готово', queued:'Создаётся', failed:'Не получилось' }[x.status];
+      return `<article class="lib-card">
+        <div class="lib-thumb">${x.thumb}<span class="badge st-${x.status}">${st}</span>${x.t ? `<button class="fav" data-act="fav" data-turn="${x.t.id}" aria-pressed="${x.fav}" aria-label="В избранное">${ic('star')}</button>` : ''}</div>
+        <p class="lib-prompt">${fmtMentions(x.prompt)}</p>
+        <p class="lib-meta">${ic(MODES[x.mode].icon)}${MODES[x.mode].label}, ${WHEN[x.when]}</p>
+        ${x.extra ? `<p class="lib-fail">${esc(x.extra.note)}</p><button class="btn-line" data-act="repeat-fail">Повторить</button>` : `<button class="btn-line" data-act="open" data-id="${x.tid}" data-focus="${x.t.id}">Открыть</button>`}
+      </article>`;
+    }).join('') || `<p class="lib-empty">Здесь пока пусто. Отметьте звёздочкой то, что хотите держать под рукой.</p>`;
+  } else {
+    let items = FEED.map((f, i) => ({ ...f, i }));
+    if (L.filter !== 'all' && L.filter !== 'fav') items = items.filter(x => x.mode === L.filter);
+    cards = items.map(f => `<article class="lib-card">
+        <div class="lib-thumb"><img src="${pic(f.seed, 352, 440)}" alt="" loading="lazy">${f.mode === 'video' || f.mode === 'series' ? `<span class="pl">${ic('play','i-fill')}</span>` : ''}</div>
+        <p class="lib-prompt">${fmtMentions(f.text)}</p>
+        <p class="lib-meta">${ic(MODES[f.mode].icon)}${MODES[f.mode].label}, автор — ${esc(f.who)}</p>
+        <button class="btn-line" data-act="repeat" data-i="${f.i}">${ic('rotate')}Повторить</button>
+      </article>`).join('') || `<p class="lib-empty">В ленте пока нет работ в этом режиме.</p>`;
+  }
+  view.innerHTML = `<div class="col lib">
+    <h2 class="lib-title">Библиотека</h2>
+    <div class="lib-bar">
+      <div class="seg" role="radiogroup" aria-label="Чьи работы">${[['mine','Мои'],['feed','Лента']].map(([k, l]) => `<button role="radio" aria-checked="${L.tab === k}" data-act="lib-tab" data-v="${k}">${l}</button>`).join('')}</div>
+      <div class="filters" role="radiogroup" aria-label="Фильтр по режиму">${filters.filter(f => L.tab === 'mine' || f[0] !== 'fav').map(([k, l]) => `<button class="pill" role="radio" aria-checked="${L.filter === k}" data-act="lib-filter" data-v="${k}">${l}</button>`).join('')}</div>
+      ${L.tab === 'mine' ? `<label class="sr-only" for="projSel">Проект</label><select class="proj-sel" id="projSel"><option value="all">Все проекты</option>${Object.entries(PROJECTS).map(([k, v]) => `<option value="${k}" ${L.project === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>` : ''}
+    </div>
+    <div class="lib-grid">${cards}</div>
+  </div>`;
+  const sel = $('#projSel');
+  if (sel) sel.addEventListener('change', () => { S.lib.project = sel.value; renderLibrary(); $('#projSel').focus(); });
+  view.scrollTop = 0;
+}
+
+/* ================= composer ================= */
+function renderModes() {
+  const box = $('#modes');
+  box.innerHTML = Object.entries(MODES).map(([k, m]) => `<button type="button" class="mode" role="radio" aria-checked="${S.mode === k}" data-act="mode" data-mode="${k}">${ic(m.icon)}<span>${m.label}</span></button>`).join('');
+  const a = $('[aria-checked="true"]', box);
+  if (a && box.scrollWidth > box.clientWidth) box.scrollLeft += a.getBoundingClientRect().left - box.getBoundingClientRect().left - (box.clientWidth - a.offsetWidth) / 2;
+}
+function renderExtra() {
+  const ex = $('#extra'); let h = '';
+  if (S.mode === 'photo' && S.refs.length) {
+    h = `<div class="refs"><span class="lbl">Референсы, до 4:</span>${S.refs.map((r, i) => `<span class="ref"><img src="${pic(r, 88, 108)}" alt="Референс ${i + 1}"><button type="button" data-act="ref-x" data-i="${i}" aria-label="Убрать референс ${i + 1}">${ic('x')}</button></span>`).join('')}</div>`;
+  }
+  if (S.mode === 'video') {
+    h = S.vstart
+      ? `<div class="slots one"><div class="slot filled"><img src="${pic(S.vstart.seed, 80, 96)}" alt=""><span class="grow"><b>Начальный кадр</b><small>${esc(S.vstart.label)}</small></span><button type="button" class="slot-x" data-act="vstart-x" aria-label="Убрать начальный кадр">${ic('x')}</button></div></div>`
+      : `<div class="slots one"><button type="button" class="slot" data-act="vstart-up"><span class="slot-ico">${ic('upload')}</span><span class="grow"><b>Начальный кадр</b><small>Фото · до 10 МБ</small></span></button><button type="button" class="slot" data-act="vstart-pick"><span class="slot-ico">${ic('image')}</span><span class="grow"><b>Из моих генераций</b><small>Последний выбранный кадр</small></span></button></div>`;
+  }
+  if (S.mode === 'face') {
+    const src = CHARS.find(c => c.id === S.face.src);
+    const tgt = S.face.target;
+    h = `<div class="slots">
+      <div><span class="slot-cap" id="capT">Куда переносим</span>
+        ${tgt ? `<div class="slot filled"><span class="thumbsvg">${scene60({ slice:true, caption:false })}</span><span class="grow"><b>${esc(tgt.label)}</b><small>${esc(tgt.size)}</small></span><button type="button" class="slot-x" data-act="face-tx" aria-label="Убрать файл">${ic('x')}</button></div>`
+        : `<button type="button" class="slot" id="slotT" data-act="face-t" aria-describedby="capT"><span class="slot-ico">${ic('upload')}</span><span class="grow"><b>Фото или видео</b><small>Фото · до 10 МБ, видео · до 50 МБ</small></span></button>`}
+      </div>
+      <div><span class="slot-cap" id="capS">Чьё лицо</span>
+        <button type="button" class="slot filled" data-act="face-s" aria-haspopup="menu" aria-expanded="false" aria-describedby="capS">${avatar(src.kind, 40)}<span class="grow"><b>${esc(src.name)}</b><small>${ic('shield')}${esc(src.consent)}</small></span><span class="end">${ic('chev')}</span></button>
+      </div>
+    </div>
+    <div class="rules">${ic('info')}<p>Нельзя: чужие лица без согласия, известных людей, детей, интимные сцены. На результате будет метка «Создано ИИ». <button type="button" class="link-btn" data-act="rules">Правила загрузки</button></p></div>`;
+  }
+  ex.innerHTML = h;
+}
+function chipLabel(p, v) { return p.show ? p.show(v) : v; }
+function renderParams() {
+  const m = MODES[S.mode], P = S.params[S.mode];
+  $('#params').innerHTML = m.params.map(p => {
+    if (p.seg) return `<div class="seg" role="radiogroup" aria-label="${p.label}">${p.opts.map(o => `<button type="button" role="radio" aria-checked="${P[p.k] === o}" data-act="pseg" data-k="${p.k}" data-v="${o}">${o}<small>${p.hint[o]}</small></button>`).join('')}</div>`;
+    return `<button type="button" class="pchip" data-act="param" data-k="${p.k}" aria-haspopup="menu" aria-expanded="false" aria-label="${p.label}: ${esc(chipLabel(p, P[p.k]))}" title="${p.label}">${ic(p.icon)}<span>${esc(chipLabel(p, P[p.k]))}</span>${ic('chev','chev')}</button>`;
+  }).join('') + (S.mode === 'face' ? `<span class="pchip locked" title="Метку нельзя отключить">${ic('lock')}<span>Метка «Создано ИИ»</span></span>` : '');
+  $('#paramsSum').textContent = m.sum(P);
+  updateCost();
+  if (document.body.classList.contains('sheet-open')) renderSheet();
+}
+function updateCost() {
+  const c = MODES[S.mode].cost(S.params[S.mode]);
+  $('#cost').textContent = c; $('#cost2').textContent = c;
+  $('#send').setAttribute('aria-label', `Создать, ${c} ${plural(c,['кредит','кредита','кредитов'])}`);
+}
+function renderComposer() {
+  renderModes(); renderExtra(); renderParams();
+  ta.placeholder = phoneMQ.matches ? MODES[S.mode].phs : MODES[S.mode].ph;
+  renderCast();
+}
+function setMode(mode, { focus = false } = {}) {
+  S.mode = mode; renderComposer(); closeMention();
+  if (focus) ta.focus({ preventScroll:true });
+}
+function autosize() { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, phoneMQ.matches ? 140 : 200) + 'px'; }
+function pulse() { composer.classList.remove('pulse'); void composer.offsetWidth; composer.classList.add('pulse'); setTimeout(() => composer.classList.remove('pulse'), 900); }
+
+/* cast row from @mentions */
+function mentionsIn(text) { return CHARS.filter(c => text.includes('@' + c.handle)); }
+function renderCast() {
+  const list = mentionsIn(ta.value);
+  const el = $('#cast');
+  if (!list.length) { el.innerHTML = S.mode === 'series' ? `<span>${ic('users','i-sm')} Героев добавьте через @ — они останутся теми же во всех сериях</span>` : ''; return; }
+  el.innerHTML = `<span>В кадре:</span>` + list.map(c => `<span class="cast-chip">${avatar(c.kind, 24)}${esc(c.name)}<button type="button" data-act="cast-x" data-h="${esc(c.handle)}" aria-label="Убрать ${esc(c.name)}">${ic('x')}</button></span>`).join('');
+}
+
+/* mention popover */
+let M = { open:false, list:[], idx:0, start:0 };
+function mentionCheck() {
+  const pos = ta.selectionStart, before = ta.value.slice(0, pos);
+  const m = before.match(/(^|\s)@([А-Яа-яЁёA-Za-z]*)$/);
+  if (!m) { closeMention(); return; }
+  const q = m[2].toLowerCase();
+  const list = CHARS.filter(c => c.handle.toLowerCase().startsWith(q) || c.name.toLowerCase().includes(q));
+  if (!list.length) { closeMention(); return; }
+  M = { open:true, list, idx:0, start:pos - m[2].length - 1 };
+  paintMention();
+}
+function paintMention() {
+  mentionEl.hidden = false;
+  ta.setAttribute('aria-expanded', 'true');
+  mentionEl.innerHTML = `<h4>Кого добавить в кадр</h4>` + M.list.map((c, i) => `<button type="button" class="m-item" role="option" id="mo-${c.id}" aria-selected="${i === M.idx}" data-act="mention-pick" data-h="${esc(c.handle)}">${avatar(c.kind, 32)}<span><b>${esc(c.name)}</b><small>${esc(c.consent)}</small></span></button>`).join('');
+  ta.setAttribute('aria-activedescendant', 'mo-' + M.list[M.idx].id);
+}
+function closeMention() { if (!M.open && mentionEl.hidden) return; M.open = false; mentionEl.hidden = true; ta.removeAttribute('aria-activedescendant'); ta.setAttribute('aria-expanded', 'false'); }
+function pickMention(handle) {
+  const pos = ta.selectionStart;
+  const v = ta.value;
+  const ins = '@' + handle + ' ';
+  ta.value = v.slice(0, M.start) + ins + v.slice(pos);
+  const caret = M.start + ins.length;
+  ta.setSelectionRange(caret, caret);
+  closeMention(); autosize(); renderCast(); ta.focus();
+}
+ta.addEventListener('input', () => { autosize(); mentionCheck(); renderCast(); });
+ta.addEventListener('click', mentionCheck);
+ta.addEventListener('keydown', e => {
+  if (M.open) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); M.idx = (M.idx + 1) % M.list.length; paintMention(); return; }
+    if (e.key === 'ArrowUp') { e.preventDefault(); M.idx = (M.idx - 1 + M.list.length) % M.list.length; paintMention(); return; }
+    if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); pickMention(M.list[M.idx].handle); return; }
+    if (e.key === 'Escape') { e.preventDefault(); closeMention(); return; }
+  }
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !phoneMQ.matches) { e.preventDefault(); submit(); }
+});
+ta.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== ta) closeMention(); }, 150));
+mentionEl.addEventListener('mousedown', e => e.preventDefault());
+
+/* generic popover menu */
+let POP = null;
+function openPop(anchor, title, items, onPick) {
+  closePop();
+  const p = document.createElement('div');
+  p.className = 'pop'; p.setAttribute('role', 'menu'); p.setAttribute('aria-label', title);
+  p.innerHTML = `<h4>${esc(title)}</h4>` + items.map(it => `<button type="button" class="pop-item" role="menuitemradio" aria-checked="${!!it.checked}" data-v="${esc(it.value)}" ${it.disabled ? 'disabled' : ''}>${it.ava || ''}<span><b>${esc(it.label)}</b>${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</span>${ic('check','chk')}</button>`).join('');
+  document.body.appendChild(p);
+  const r = anchor.getBoundingClientRect(), ph = p.offsetHeight, pw = p.offsetWidth;
+  let top = r.top - ph - 8; if (top < 8) top = Math.min(r.bottom + 8, innerHeight - ph - 8);
+  let left = Math.max(8, Math.min(r.left, innerWidth - pw - 8));
+  p.style.top = top + 'px'; p.style.left = left + 'px';
+  POP = { el:p, anchor };
+  anchor.setAttribute('aria-expanded', 'true');
+  p.addEventListener('click', e => { const b = e.target.closest('.pop-item'); if (!b || b.disabled) return; onPick(b.dataset.v); closePop(true); });
+  p.addEventListener('keydown', e => {
+    const its = $$('.pop-item:not(:disabled)', p); const i = its.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); its[(i + 1) % its.length].focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); its[(i - 1 + its.length) % its.length].focus(); }
+    if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); closePop(true); }
+  });
+  ($('.pop-item[aria-checked="true"]:not(:disabled)', p) || $('.pop-item:not(:disabled)', p)).focus();
+}
+function closePop(refocus) { if (!POP) return; POP.el.remove(); POP.anchor.setAttribute('aria-expanded', 'false'); if (refocus) POP.anchor.focus(); POP = null; }
+document.addEventListener('pointerdown', e => { if (POP && !POP.el.contains(e.target) && !POP.anchor.contains(e.target)) closePop(); });
+
+/* bottom sheet (phone parameters) */
+let sheetReturn = null;
+function renderSheet() {
+  const m = MODES[S.mode], P = S.params[S.mode];
+  $('#psheetTitle').textContent = 'Параметры: ' + m.label;
+  $('#psheetBody').innerHTML = m.params.map(p => `<fieldset class="sg"><legend>${p.label}</legend><div class="pills" role="radiogroup" aria-label="${p.label}">${p.opts.map(o => `<button type="button" class="pill" role="radio" aria-checked="${P[p.k] === o}" data-act="sheet-pick" data-k="${p.k}" data-v="${esc(o)}">${esc(chipLabel(p, o))}${p.hint ? ` <small>${p.hint[o]}</small>` : ''}</button>`).join('')}</div></fieldset>`).join('')
+    + (S.mode === 'face' ? `<p class="muted" style="font-size:13.5px">${ic('lock','i-sm')} Метка «Создано ИИ» ставится на каждый результат и не отключается.</p>` : '');
+}
+function openSheet() {
+  sheetReturn = document.activeElement;
+  renderSheet();
+  const sh = $('#psheet'); sh.inert = false; sh.style.transform = '';
+  document.body.classList.add('sheet-open');
+  setTimeout(() => ($('.pill[aria-checked="true"]', sh) || sh).focus(), 60);
+}
+function closeSheet() {
+  if (!document.body.classList.contains('sheet-open')) return;
+  document.body.classList.remove('sheet-open');
+  const sh = $('#psheet'); sh.inert = true; sh.style.transform = '';
+  if (sheetReturn && sheetReturn.focus) sheetReturn.focus({ preventScroll:true });
+}
+/* drag the sheet header down to close */
+(() => {
+  const head = $('#psheetHead'), sh = $('#psheet'); let y0 = null, dy = 0;
+  head.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; y0 = e.clientY; dy = 0; sh.style.transition = 'none'; head.setPointerCapture(e.pointerId); });
+  head.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); sh.style.transform = `translateY(${dy}px)`; });
+  const end = () => { if (y0 === null) return; y0 = null; sh.style.transition = ''; if (dy > 80) closeSheet(); else sh.style.transform = ''; };
+  head.addEventListener('pointerup', end); head.addEventListener('pointercancel', end);
+})();
+
+/* dialog */
+const dlg = $('#dlg');
+function openDlg(title, html) {
+  $('#dlgIn').innerHTML = `<div class="dlg-head"><h2 id="dlgTitle">${esc(title)}</h2><button class="icon-btn" data-act="dlg-close" aria-label="Закрыть">${ic('x')}</button></div>${html}`;
+  if (!dlg.open) dlg.showModal();
+}
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+/* toast */
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2800); }
+
+/* ================= jobs (fake queue) ================= */
+const RUN = new Map(); let ticking = false;
+function startJob(t) {
+  t.status = 'queued';
+  RUN.set(t.id, { t0:performance.now(), ms:t.ms || 7000, eta:t.eta || 40 });
+  if (!ticking) { ticking = true; setTimeout(tick, 120); }
+}
+function tick() {
+  const now = performance.now();
+  for (const [id, j] of RUN) {
+    const p = Math.min(1, (now - j.t0) / j.ms);
+    const el = document.getElementById(id);
+    if (el) {
+      const lab = $('.q-label', el), bar = $('.q-bar', el);
+      if (lab) lab.textContent = p < .2 ? `В очереди · ~${j.eta} с` : `Создаём · ~${Math.max(1, Math.round(j.eta * (1 - p)))} с`;
+      if (bar) { $('i', bar).style.transform = `scaleX(${p.toFixed(3)})`; bar.setAttribute('aria-valuenow', Math.round(p * 100)); }
+    }
+    if (p >= 1) { RUN.delete(id); finish(TURN.get(id)); }
+  }
+  if (RUN.size) setTimeout(tick, 120); else ticking = false;
+}
+function finish(t) {
+  t.status = 'done'; t.fresh = true; t.took = t.took || Math.round(t.eta * (.8 + Math.random() * .3));
+  const el = document.getElementById(t.id);
+  if (el) { el.outerHTML = renderAI(t); clearFresh([t]); syncEpisodes(); }
+  renderSidebar();
+  const th = THREADS[t.tid];
+  const here = S.view === 'thread' && S.thread === t.tid;
+  if (t.notify || !here) toast(`Готово — ${th.title}${t.notify && here ? '' : '. Откройте в истории'}`);
+  if (S.view === 'library') renderLibrary();
+}
+
+/* ================= creating turns ================= */
+function newThread(text) {
+  const id = 'n' + Date.now().toString(36);
+  const clean = text.replace(/@/g, '').trim();
+  const title = clean ? (clean.length > 42 ? clean.slice(0, 40).replace(/\s+\S*$/, '') + '…' : clean) : 'Замена лица';
+  THREADS[id] = { title:title.charAt(0).toUpperCase() + title.slice(1), project:null, when:'today', turns:[] };
+  HIST.unshift(id);
+  return id;
+}
+function aiFor(mode, p, text, slug) {
+  if (mode === 'photo') return A({ kind:'photo', ratio:p.ratio, seeds:Array.from({ length:+p.count }, (_, i) => `${slug}-${i}`), sel:0, status:'queued', eta:40, ms:6500 });
+  if (mode === 'video') return A({ kind:'video', ratio:p.ratio, seed:S.vstart ? S.vstart.seed : slug + '-v', dur:parseInt(p.dur, 10), q:p.q, status:'queued', eta:p.q === 'Черновик' ? 25 : (p.dur === '5 с' ? 70 : 120), ms:p.q === 'Черновик' ? 5000 : 8000 });
+  if (mode === 'face') return A({ kind:'face', status:'queued', eta:30, ms:6000 });
+  return A({ kind:'board', ratio:p.ratio, scenes:makeScenes(text, +p.scenes, slug), voice:VOICES[0], music:MUSIC[0], q:p.q, status:'queued', eta:15, ms:4500 });
+}
+function makeScenes(text, n, slug) {
+  if (/пицц|курьер|@Макс/i.test(text)) return COURIER.slice(0, n).map(s => ({ ...s }));
+  const idea = text.replace(/@/g, '').replace(/\.$/, '');
+  const tpl = [
+    ['Знакомство: герой в обычный день, спокойный общий план', 5],
+    [`Завязка: ${idea}`, 6],
+    ['Всё идёт не по плану: крупный план, герой решает действовать', 6],
+    ['Поворот: помощь приходит оттуда, откуда не ждали', 6],
+    ['Развязка: всё получилось, герой улыбается', 5],
+    ['Финал: намёк на следующую серию', 4],
+  ];
+  const pickIdx = { 3:[1,2,4], 4:[0,1,2,4], 5:[0,1,2,3,4], 6:[0,1,2,3,4,5] }[n];
+  return pickIdx.map((i, k) => ({ text:tpl[i][0], dur:tpl[i][1], seed:`${slug}-s${k}` }));
+}
+function charge(cost) {
+  if (cost > S.balance) { toast('Не хватает кредитов. Пополните баланс — это займёт минуту'); return false; }
+  S.balance -= cost; updateBalance(); return true;
+}
+function pushTurns(tid, turns) {
+  const th = THREADS[tid];
+  turns.forEach(t => th.turns.push(mk(t, tid)));
+  if (S.view === 'thread' && S.thread === tid) {
+    const col = $('#thread');
+    turns.forEach(t => col.insertAdjacentHTML('beforeend', renderTurn(t)));
+    requestAnimationFrame(() => view.scrollTo({ top:view.scrollHeight, behavior:reduceMQ.matches ? 'auto' : 'smooth' }));
+  }
+  turns.filter(t => t.role === 'ai' && t.status === 'queued').forEach(startJob);
+  renderSidebar();
+}
+function submit() {
+  closeMention(); closeSheet();
+  const mode = S.mode, p = { ...S.params[mode] }; let text = ta.value.trim();
+  if (mode === 'face' && !S.face.target) {
+    const s = $('#slotT'); if (s) { s.classList.remove('need'); void s.offsetWidth; s.classList.add('need'); s.focus(); }
+    toast('Добавьте фото или видео, куда перенести лицо'); return;
+  }
+  if (mode !== 'face' && !text) { ta.focus(); pulse(); toast(mode === 'series' ? 'Напишите идею серии одной фразой' : 'Опишите, что должно быть в кадре — хватит пары слов'); return; }
+  if (!text) text = 'Перенести лицо без дополнительных пожеланий';
+  const cost = MODES[mode].cost(p);
+  if (!charge(cost)) return;
+  let tid = S.view === 'thread' ? S.thread : null;
+  const created = !tid;
+  if (!tid) tid = newThread(text);
+  const slug = 'k' + hash(text + Date.now());
+  const u = U(mode, text, p, {
+    start:mode === 'video' && S.vstart ? S.vstart.seed : null, startLabel:mode === 'video' && S.vstart ? S.vstart.label : null,
+    refs:mode === 'photo' && S.refs.length ? [...S.refs] : null,
+    face:mode === 'face' ? S.face.src : null, targetLabel:mode === 'face' ? S.face.target.label : null,
+  });
+  const a = aiFor(mode, p, text, slug);
+  ta.value = ''; autosize(); S.refs = []; if (mode === 'video') S.vstart = null; if (mode === 'face') S.face.target = null;
+  renderExtra(); renderCast();
+  if (created) { S.view = 'thread'; S.thread = tid; THREADS[tid].turns = []; render(); }
+  pushTurns(tid, [u, a]);
+}
+composer.addEventListener('submit', e => { e.preventDefault(); submit(); });
+
+/* ================= episode player ================= */
+let EP = { t:null, last:0, raf:0 };
+const epTotal = t => t.scenes.reduce((a, s) => a + s.dur, 0);
+function epScene(t) { let acc = 0; for (let k = 0; k < t.scenes.length; k++) { if (t.pos < acc + t.scenes[k].dur) return { k, start:acc }; acc += t.scenes[k].dur; } return { k:t.scenes.length - 1, start:acc - t.scenes[t.scenes.length - 1].dur }; }
+function epPaint(t) {
+  const el = document.querySelector(`[data-ep="${t.id}"]`); if (!el) return;
+  const total = epTotal(t); const { k } = epScene(t);
+  el.classList.toggle('is-playing', !!t.playing);
+  const img = $('.ep-screen img', el);
+  if (img.dataset.k !== String(k)) {
+    img.dataset.k = k; img.src = pic(t.scenes[k].seed, 360, 640);
+    img.style.setProperty('--sd', t.scenes[k].dur + 's');
+    img.classList.remove('kb'); void img.offsetWidth; img.classList.add('kb');
+    $('.ep-sub span', el).textContent = t.scenes[k].text;
+    $$('.ep-list button', el).forEach((b, i) => b.setAttribute('aria-current', i === k));
+    $$('.tl-seg', el).forEach((b, i) => b.setAttribute('aria-current', i === k));
+  }
+  $('.tl-head', el).style.left = (100 * t.pos / total).toFixed(2) + '%';
+  $('.ep-time', el).textContent = `${fmtT(t.pos)} / ${fmtT(total)}`;
+  const tg = $('.ep-toggle', el);
+  tg.innerHTML = ic(t.playing ? 'pause' : 'play', 'i-fill');
+  tg.setAttribute('aria-label', t.playing ? 'Пауза' : 'Смотреть');
+}
+function epLoop() {
+  const t = EP.t; if (!t || !t.playing) return;
+  const now = performance.now(); t.pos += (now - EP.last) / 1000; EP.last = now;
+  if (t.pos >= epTotal(t)) { t.pos = epTotal(t); t.playing = false; }
+  epPaint(t);
+  if (t.playing) EP.raf = requestAnimationFrame(epLoop);
+}
+function epToggle(t) {
+  if (EP.t && EP.t !== t && EP.t.playing) { EP.t.playing = false; epPaint(EP.t); }
+  t.pos = t.pos || 0;
+  t.playing = !t.playing;
+  if (t.playing) { if (t.pos >= epTotal(t) - .05) t.pos = 0; EP.t = t; EP.last = performance.now(); cancelAnimationFrame(EP.raf); EP.raf = requestAnimationFrame(epLoop); }
+  epPaint(t);
+}
+function epSeek(t, k) {
+  let acc = 0; for (let i = 0; i < k; i++) acc += t.scenes[i].dur;
+  t.pos = acc + .01;
+  const el = document.querySelector(`[data-ep="${t.id}"]`); if (el) $('.ep-screen img', el).dataset.k = '';
+  epPaint(t);
+}
+function syncEpisodes() { $$('[data-ep]').forEach(el => { const t = TURN.get(el.dataset.ep); if (t) { t.playing = false; t.pos = t.pos || 0; $('.ep-screen img', el).dataset.k = ''; epPaint(t); } }); }
+
+/* ================= actions ================= */
+function threadOf(t) { return THREADS[t.tid]; }
+function selSeed(t) { return t.kind === 'photo' ? t.seeds[t.sel] : t.seed; }
+function goThread(tid) { S.view = 'thread'; S.thread = tid; render(); }
+function prevUser(t) { const th = threadOf(t); return th.turns[th.turns.indexOf(t) - 1]; }
+
+const ACT = {
+  'sb-open'() { document.body.classList.add('sb-open'); syncSbInert(); setTimeout(() => $('#sb .new-btn').focus(), 50); },
+  'sb-close'() { closeDrawer(); },
+  new(b, e) { e.preventDefault(); S.view = 'new'; closeDrawer(); render(); ta.focus({ preventScroll:true }); },
+  library() { S.view = 'library'; S.lib = { tab:'mine', filter:'all', project:'all' }; closeDrawer(); render(); },
+  project(b) { S.view = 'library'; S.lib = { tab:'mine', filter:'all', project:b.dataset.p }; closeDrawer(); render(); },
+  open(b) {
+    closeDrawer(); goThread(b.dataset.id);
+    if (b.dataset.focus) requestAnimationFrame(() => document.getElementById(b.dataset.focus)?.scrollIntoView({ block:'center' }));
+  },
+  me() {
+    closeDrawer();
+    openDlg('Мой образ', `<div class="me-card">${avatar('me', 88)}<div><p class="ok-line">${ic('shield')}Подтверждено селфи 2 декабря</p><p class="body">Ваше лицо для замены лица и мини-сериалов. Его видите и используете только вы — другим людям оно недоступно.</p></div></div>
+      <div class="dlg-actions"><button class="btn-primary" data-act="insert" data-h="Мой образ">Добавить в промпт</button><button class="btn-line" data-act="toast" data-msg="Откроется камера: повернитесь влево и вправо">Обновить селфи</button></div>`);
+  },
+  chars() {
+    closeDrawer();
+    openDlg('Персонажи', `<p class="body">Герои живут между генерациями и сериями. Позовите любого через @ в описании.</p>
+      <div class="char-list">${CHARS.filter(c => c.id !== 'me').map(c => `<div class="char-row">${avatar(c.kind, 44)}<div class="grow"><b>${esc(c.name)}</b><small>${c.id === 'galya' ? ic('shield') : ''}${esc(c.consent)}</small></div><button class="btn-line" data-act="insert" data-h="${esc(c.handle)}" aria-label="Добавить ${esc(c.name)} в промпт">@ В промпт</button></div>`).join('')}</div>
+      <div class="dlg-actions"><button class="btn-line" data-act="toast" data-msg="Новый персонаж: описание, 3–5 эскизов, имя для @">${ic('plus')}Новый персонаж</button></div>`);
+  },
+  insert(b) { dlg.close(); if (S.view === 'library') { S.view = 'new'; render(); } const h = b.dataset.h; ta.value = (ta.value.trim() ? ta.value.trim() + ' ' : '') + '@' + h + ' '; autosize(); renderCast(); ta.focus(); pulse(); },
+  'dlg-close'() { dlg.close(); },
+  rules() {
+    openDlg('Правила загрузки', `<ul class="rule-list">
+      <li>${ic('image')}<span>Фото — до 10 МБ: JPG, PNG или HEIC. Видео — до 50 МБ и до 15 секунд: MP4 или MOV.</span></li>
+      <li>${ic('face')}<span>Фото лица — до 5 МБ, только для «Мой образ»: подтверждаем селфи с поворотом головы.</span></li>
+      <li>${ic('shield')}<span>Чужое лицо — только если человек сам подтвердил согласие в Kadro.</span></li>
+      <li class="no">${ic('ban')}<span>Нельзя: лица без согласия, известные люди, дети, интимные и откровенные сцены. Такие загрузки отклоняем, кредиты вернутся автоматически.</span></li>
+      <li>${ic('info')}<span>На каждом результате — метка «Создано ИИ». Она остаётся при скачивании.</span></li>
+    </ul>`);
+  },
+  topup() {
+    closeDrawer();
+    openDlg('Пополнить баланс', `<p class="body">Сейчас ${S.balance} ${plural(S.balance,['кредит','кредита','кредитов'])}. Фото — от 3, видео — от 3 в черновике, серия — от 12.</p>
+      ${!bonusSeen ? `<p class="ok-line">${ic('gift')}+30% к первому пополнению</p>` : ''}
+      <div class="packs">${[[100,'199 ₽','на 30 фото'],[300,'490 ₽','на 10 видео'],[1000,'1 290 ₽','на 5 серий']].map(([n, pr, d]) => `<div class="pack"><b>${n}</b><span>${d}</span><span class="price">${pr}</span></div>`).join('')}</div>
+      <p class="body" style="font-size:13px">Оплата в концепте не подключена.</p>`);
+  },
+  'bonus-x'() { $('#bonus').remove(); bonusSeen = true; try { localStorage.setItem('kadroA.bonus', '1'); } catch (e) {} },
+  'promo-x'(b) { S.promo = false; b.closest('.promo').remove(); },
+  mode(b) { setMode(b.dataset.mode); $('#modes [aria-checked="true"]').focus({ preventScroll:true }); },
+  entry(b) { setMode(b.dataset.mode, { focus:true }); pulse(); },
+  own() { ta.value = ''; autosize(); renderCast(); ta.focus(); pulse(); },
+  preset(b) {
+    const p = PRESETS[+b.dataset.i];
+    S.params[p.mode] = { ...MODES[p.mode].def, ...p.params };
+    if (p.mode === 'face') S.face.target = { label:'dacha-1964.jpg', size:'Фото, 3,1 МБ' };
+    setMode(p.mode);
+    ta.value = p.text; autosize(); renderCast();
+    ta.focus({ preventScroll:true }); ta.setSelectionRange(ta.value.length, ta.value.length);
+    pulse(); toast(`Сцена «${p.title}» в поле ввода. Поправьте и нажмите «Создать»`);
+  },
+  param(b) {
+    if (POP && POP.anchor === b) { closePop(); return; }
+    const def = MODES[S.mode].params.find(p => p.k === b.dataset.k);
+    openPop(b, def.label, def.opts.map(o => ({ value:o, label:chipLabel(def, o), checked:S.params[S.mode][def.k] === o })), v => { S.params[S.mode][def.k] = v; renderParams(); $(`.pchip[data-k="${def.k}"]`).focus(); });
+  },
+  pseg(b) { S.params[S.mode][b.dataset.k] = b.dataset.v; renderParams(); $(`[data-act="pseg"][data-v="${b.dataset.v}"]`).focus(); },
+  'sheet-open'() { openSheet(); },
+  'sheet-close'() { closeSheet(); },
+  'sheet-pick'(b) { S.params[S.mode][b.dataset.k] = b.dataset.v; renderParams(); renderSheet(); $(`#psheetBody [data-k="${b.dataset.k}"][data-v="${CSS.escape(b.dataset.v)}"]`)?.focus(); },
+  'sheet-send'() { submit(); },
+  attach() {
+    if (S.mode === 'photo') { if (S.refs.length >= 4) { toast('Не больше четырёх референсов'); return; } S.refs.push('ref-' + (S.refs.length + 1) + '-' + Date.now() % 97); renderExtra(); toast('Фото добавлено как референс'); }
+    else if (S.mode === 'video') ACT['vstart-up']();
+    else if (S.mode === 'face') ACT['face-t']();
+    else toast('В мини-сериале герои добавляются через @');
+  },
+  at() { const pos = ta.selectionStart ?? ta.value.length; const before = ta.value.slice(0, pos); const pre = before && !/\s$/.test(before) ? ' @' : '@'; ta.value = before + pre + ta.value.slice(pos); ta.focus(); const c = pos + pre.length; ta.setSelectionRange(c, c); mentionCheck(); },
+  'mention-pick'(b) { pickMention(b.dataset.h); },
+  'cast-x'(b) { ta.value = ta.value.split('@' + b.dataset.h + ' ').join('').split('@' + b.dataset.h).join('').replace(/\s{2,}/g, ' '); autosize(); renderCast(); ta.focus(); },
+  'ref-x'(b) { S.refs.splice(+b.dataset.i, 1); renderExtra(); },
+  'vstart-up'() { S.vstart = { seed:'upload-frame', label:'IMG_2041.jpg, 2,4 МБ' }; renderExtra(); },
+  'vstart-pick'() { const t = THREADS.coffee.turns[1]; S.vstart = { seed:t.seeds[t.sel], label:`Кадр ${t.sel + 1}, «Реклама кофейни»` }; renderExtra(); },
+  'vstart-x'() { S.vstart = null; renderExtra(); },
+  'face-t'() { S.face.target = S.params.face.target === 'Видео' ? { label:'dacha-video.mp4', size:'Видео, 12 с, 38 МБ' } : { label:'dacha-1964.jpg', size:'Фото, 3,1 МБ' }; renderExtra(); },
+  'face-tx'() { S.face.target = null; renderExtra(); },
+  'face-s'(b) {
+    if (POP && POP.anchor === b) { closePop(); return; }
+    const items = [
+      { value:'me', label:'Мой образ', sub:'Подтверждено селфи', ava:avatar('me', 32), checked:S.face.src === 'me' },
+      { value:'galya', label:'Бабушка Галя', sub:'Согласие подтверждено 28 ноября', ava:avatar('galya', 32), checked:S.face.src === 'galya' },
+      { value:'invite', label:'Другой человек', sub:'Пришлём ему ссылку, чтобы он подтвердил согласие', ava:`<span class="slot-ico">${ic('users')}</span>` },
+    ];
+    openPop(b, 'Чьё лицо', items, v => { if (v === 'invite') { toast('Ссылка для согласия скопирована. Лицо появится после подтверждения'); return; } S.face.src = v; renderExtra(); });
+  },
+  rulesLink() { ACT.rules(); },
+  sel(b) { const t = TURN.get(b.dataset.turn); const i = +b.dataset.i; if (t.sel === i) return; t.sel = i; t.drawSel = true; const el = document.getElementById(t.id); el.outerHTML = renderAI(t); clearFresh([t]); document.querySelector(`#${t.id} .print[data-i="${i}"]`)?.focus({ preventScroll:true }); },
+  more(b) {
+    const t = TURN.get(b.dataset.turn), u = prevUser(t);
+    const mode = t.kind === 'face' ? 'face' : t.kind === 'video' ? 'video' : 'photo';
+    const p = { ...u.params }; if (t.kind === 'upscale') { p.count = '4'; }
+    const cost = MODES[mode].cost(p); if (!charge(cost)) return;
+    const slug = 'm' + hash(u.text + Date.now());
+    const nu = U(mode, t.kind === 'face' ? 'Ещё вариант с тем же лицом' : 'Ещё варианты по тому же описанию', p, { face:u.face, targetLabel:u.targetLabel });
+    let na;
+    if (mode === 'photo') na = A({ kind:'photo', ratio:p.ratio, seeds:Array.from({ length:+p.count }, (_, i) => `${slug}-${i}`), sel:0, status:'queued', eta:40, ms:6000 });
+    else if (mode === 'video') na = A({ kind:'video', ratio:t.ratio, seed:slug, dur:t.dur, q:t.q, status:'queued', eta:70, ms:7000 });
+    else na = A({ kind:'face', status:'queued', eta:30, ms:5500 });
+    pushTurns(t.tid, [nu, na]);
+  },
+  upscale(b) {
+    const t = TURN.get(b.dataset.turn);
+    if (t.kind === 'face') { if (!charge(4)) return; pushTurns(t.tid, [U('face','Улучшить качество',{ target:'Фото', quality:'Высокое' },{ chips:['Высокое качество'] }), A({ kind:'face', status:'queued', eta:20, ms:5000 })]); return; }
+    if (!charge(4)) return;
+    const n = t.kind === 'photo' ? t.sel + 1 : 1;
+    const label = t.kind === 'video' ? 'Улучшить качество видео до 1080p' : `Улучшить качество кадра ${n}`;
+    if (t.kind === 'video') { pushTurns(t.tid, [U('video', label, { ...prevUser(t).params, q:'Финал' }, { chips:['1080p, больше деталей'] }), A({ kind:'video', ratio:t.ratio, seed:t.seed, dur:t.dur, q:'Финал', status:'queued', eta:60, ms:7000 })]); return; }
+    pushTurns(t.tid, [U('photo', label, { ratio:t.ratio, count:'1' }, { chips:['×2, больше деталей'] }), A({ kind:'upscale', ratio:t.ratio, seed:selSeed(t), status:'queued', eta:20, ms:5000 })]);
+  },
+  animate(b) {
+    const t = TURN.get(b.dataset.turn); const n = t.kind === 'photo' ? t.sel + 1 : 1;
+    S.vstart = { seed:selSeed(t), label:`Кадр ${n} — ${threadOf(t).title}` };
+    S.params.video.ratio = ['9:16','4:5','1:1','16:9'].includes(t.ratio) ? t.ratio : '9:16';
+    setMode('video'); ta.value = ''; autosize(); renderCast(); ta.focus({ preventScroll:true }); pulse();
+    toast(`Кадр ${n} — начальный кадр видео. Опишите движение`);
+  },
+  swap(b) {
+    const t = TURN.get(b.dataset.turn); const n = t.kind === 'photo' ? t.sel + 1 : 1;
+    S.params.face.target = t.kind === 'video' ? 'Видео' : 'Фото';
+    S.face.target = { label:t.kind === 'video' ? `Видео — ${threadOf(t).title}` : `Кадр ${n} — ${threadOf(t).title}`, size:t.kind === 'video' ? `Видео, ${t.dur} с` : 'Ваша генерация' };
+    setMode('face'); ta.focus({ preventScroll:true }); pulse();
+    toast('Файл в слоте. Проверьте, чьё лицо, и нажмите «Создать»');
+  },
+  extend(b) {
+    const t = TURN.get(b.dataset.turn); if (!charge(20)) return;
+    pushTurns(t.tid, [U('video', 'Продлить ещё на 5 секунд, сохранить движение камеры', { ...prevUser(t).params }, { chips:['+5 с'] }), A({ kind:'video', ratio:t.ratio, seed:t.seed, dur:t.dur + 5, q:t.q, status:'queued', eta:70, ms:7000 })]);
+  },
+  final(b) { const t = TURN.get(b.dataset.turn); const c = t.dur === 5 ? 25 : 45; if (!charge(c)) return; pushTurns(t.tid, [U('video', 'Сделать финал в 1080p из черновика', { ...prevUser(t).params, q:'Финал' }, { chips:['Финал 1080p'] }), A({ kind:'video', ratio:t.ratio, seed:t.seed, dur:t.dur, q:'Финал', status:'queued', eta:70, ms:7000 })]); },
+  download() { toast('Скачиваем в полном размере. Метка «Создано ИИ» сохранится'); },
+  share() { toast('Ссылка скопирована'); },
+  toast(b) { toast(b.dataset.msg); },
+  notify(b) { const t = TURN.get(b.dataset.turn); t.notify = !t.notify; b.setAttribute('aria-pressed', t.notify); $('span', b).textContent = t.notify ? 'Сообщим, когда будет готово' : 'Сообщить, когда готово'; if (t.notify) toast('Пришлём уведомление, даже если закроете вкладку'); },
+  vplay(b) {
+    const v = b.closest('.vid'); const playing = v.classList.toggle('playing');
+    b.setAttribute('aria-label', playing ? 'Пауза' : 'Смотреть видео');
+    clearTimeout(v._t);
+    if (playing) { const d = parseFloat(getComputedStyle(v).getPropertyValue('--dur')) || 5; v._t = setTimeout(() => { v.classList.remove('playing'); b.setAttribute('aria-label', 'Смотреть видео ещё раз'); }, d * 1000 + 100); }
+  },
+  'scene-redo'(b) {
+    const t = TURN.get(b.dataset.turn), k = +b.dataset.k, s = t.scenes[k];
+    if (!charge(1)) return;
+    s.busy = true; repaintTurn(t, `.scene-text[data-k="${k}"]`);
+    setTimeout(() => { s.busy = false; s.seed = s.seed.replace(/-r\d+$/, '') + '-r' + (Date.now() % 1000); repaintTurn(t); toast(`Сцена ${k + 1} переснята, остальные без изменений`); }, 1800);
+  },
+  'scene-del'(b) { const t = TURN.get(b.dataset.turn); t.scenes.splice(+b.dataset.k, 1); repaintTurn(t); },
+  'scene-add'(b) { const t = TURN.get(b.dataset.turn); const k = t.scenes.length; t.scenes.push({ text:'Новая сцена: опишите, что происходит', dur:5, seed:`add-${t.id}-${k}-${Date.now() % 999}` }); repaintTurn(t, `.scene-text[data-k="${k}"]`, true); },
+  bpick(b) { const t = TURN.get(b.dataset.turn); t[b.dataset.key] = b.dataset.v; repaintTurn(t, `[data-act="bpick"][data-key="${b.dataset.key}"][aria-checked="true"]`); },
+  bq(b) { const t = TURN.get(b.dataset.turn); t.q = b.dataset.v; repaintTurn(t, `[data-act="bq"][data-v="${b.dataset.v}"]`); },
+  build(b) {
+    const t = TURN.get(b.dataset.turn); const cost = buildCost(t.scenes.length, t.q);
+    if (!charge(cost)) return;
+    const th = threadOf(t); const nEp = th.turns.filter(x => x.kind === 'episode').length + 1;
+    const title = /Курьер/.test(th.title) ? `Курьер Макс. Серия ${nEp}` : `${th.title.replace(/…$/, '')}. Серия ${nEp}`;
+    pushTurns(t.tid, [
+      U('series', `Собрать серию: голос — ${t.voice.toLowerCase()}, музыка — ${t.music.toLowerCase()}`, { ...prevUser(t).params, q:t.q }, { chips:[t.q === 'Черновик' ? 'Черновик 480p' : 'Финал 1080p', `${t.scenes.length} ${plural(t.scenes.length,['сцена','сцены','сцен'])}`] }),
+      A({ kind:'episode', ratio:t.ratio || '9:16', title, scenes:t.scenes.map(s => ({ ...s, busy:false })), voice:t.voice, music:t.music, q:t.q, status:'queued', eta:t.q === 'Черновик' ? 30 : 90, ms:t.q === 'Черновик' ? 5000 : 7500 }),
+    ]);
+  },
+  'ep-toggle'(b) { epToggle(TURN.get(b.dataset.turn)); },
+  'ep-seek'(b) { epSeek(TURN.get(b.dataset.turn), +b.dataset.k); },
+  'ep-final'(b) {
+    const t = TURN.get(b.dataset.turn); const cost = buildCost(t.scenes.length, 'Финал'); if (!charge(cost)) return;
+    pushTurns(t.tid, [U('series', 'Собрать финал 1080p из черновика', { ...prevUser(t).params, q:'Финал' }, { chips:['Финал 1080p'] }), A({ kind:'episode', ratio:t.ratio, title:t.title, scenes:t.scenes.map(s => ({ ...s })), voice:t.voice, music:t.music, q:'Финал', status:'queued', eta:90, ms:7000 })]);
+  },
+  'next-ep'(b) {
+    const t = TURN.get(b.dataset.turn); const n = (parseInt((t.title.match(/Серия (\d+)/) || [0, 1])[1], 10) || 1) + 1;
+    const heroes = [...new Set(t.scenes.map(s => s.text).join(' ').match(/Макс/g) || [])];
+    setMode('series');
+    ta.value = `${heroes.length ? '@Макс ' : ''}Серия ${n}: `; autosize(); renderCast();
+    ta.focus({ preventScroll:true }); ta.setSelectionRange(ta.value.length, ta.value.length); pulse();
+    toast('Герои те же. Напишите, что случится в новой серии');
+  },
+  fav(b) { const t = TURN.get(b.dataset.turn); t.fav = !t.fav; b.setAttribute('aria-pressed', t.fav); toast(t.fav ? 'Добавлено в избранное' : 'Убрано из избранного'); },
+  'lib-tab'(b) { S.lib.tab = b.dataset.v; if (S.lib.tab === 'feed' && S.lib.filter === 'fav') S.lib.filter = 'all'; renderLibrary(); $(`[data-act="lib-tab"][data-v="${b.dataset.v}"]`).focus(); },
+  'lib-filter'(b) { S.lib.filter = b.dataset.v; renderLibrary(); $(`[data-act="lib-filter"][data-v="${b.dataset.v}"]`).focus(); },
+  repeat(b) {
+    const f = FEED[+b.dataset.i];
+    S.params[f.mode] = { ...MODES[f.mode].def, ...f.params };
+    S.view = 'new'; render(); setMode(f.mode);
+    ta.value = f.text; autosize(); renderCast(); ta.focus({ preventScroll:true }); pulse();
+    toast(`Промпт и параметры от автора «${f.who}» подставлены`);
+  },
+  'repeat-fail'() {
+    S.params.video = { ...MODES.video.def, q:'Черновик' };
+    S.view = 'new'; render(); setMode('video');
+    ta.value = 'Снеговик во дворе машет рукой детям на горке, лёгкий снег'; autosize(); ta.focus({ preventScroll:true }); pulse();
+    toast('Попробуйте сначала черновик — он стоит 3 кредита');
+  },
+};
+function repaintTurn(t, focusSel, select) {
+  const el = document.getElementById(t.id); if (!el) return;
+  el.outerHTML = renderAI(t);
+  if (focusSel) { const f = document.querySelector(`#${t.id} ${focusSel}`); if (f) { f.focus({ preventScroll:true }); if (select && f.select) f.select(); } }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const fn = ACT[b.dataset.act]; if (!fn) return;
+  if (b.tagName === 'A') e.preventDefault();
+  fn(b, e);
+});
+document.addEventListener('input', e => {
+  const st = e.target.closest('.scene-text'); if (!st) return;
+  const t = TURN.get(st.dataset.turn); t.scenes[+st.dataset.k].text = st.value;
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (POP) { closePop(true); return; }
+  if (document.body.classList.contains('sheet-open')) { closeSheet(); return; }
+  if (document.body.classList.contains('sb-open')) { closeDrawer(); return; }
+});
+
+/* drawer */
+function closeDrawer() { if (!document.body.classList.contains('sb-open')) return; document.body.classList.remove('sb-open'); syncSbInert(); $('.menu-btn').focus({ preventScroll:true }); }
+function syncSbInert() { $('#sb').inert = phoneMQ.matches && !document.body.classList.contains('sb-open'); }
+phoneMQ.addEventListener('change', () => { if (!phoneMQ.matches) { document.body.classList.remove('sb-open'); closeSheet(); } syncSbInert(); ta.placeholder = phoneMQ.matches ? MODES[S.mode].phs : MODES[S.mode].ph; autosize(); });
+
+/* ================= init ================= */
+hydrateIcons();
+$('#charStack').innerHTML = ['max','sonya','cat'].map(k => avatar(k, 22)).join('');
+if (bonusSeen) $('#bonus')?.remove();
+updateBalance();
+const h = location.hash.slice(1);
+if (h === 'new') S.view = 'new';
+else if (h === 'library') S.view = 'library';
+else if (THREADS[h]) S.thread = h;
+if (h === 'courier') S.mode = 'series';
+renderComposer();
+render();
+syncSbInert();
+THREADS.coffee.turns.filter(t => t.status === 'queued').forEach(startJob);
+})();
+</script>
+</body>
+</html>
