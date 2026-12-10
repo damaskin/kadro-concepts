@@ -34,7 +34,9 @@
   h1 em { font-style: normal; color: var(--accent); }
   .lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 60ch; margin: 0; }
   .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; padding: 0; list-style: none; }
-  .facts li { border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 14px; background: var(--card); }
+  .facts a { display: flex; align-items: center; min-height: 44px; border: 1px solid var(--line); border-radius: 999px; padding: 0 16px; font-size: 15px; font-weight: 600; background: var(--card); text-decoration: none; transition: background-color .2s ease; }
+  .facts a:hover { background: var(--ink); color: var(--bg); }
+  .variant { scroll-margin-top: 16px; }
 
   section.variants { padding: 36px 0 24px; display: grid; gap: 28px; }
   .variant { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px); padding: 28px; }
@@ -85,19 +87,20 @@
   <div class="wrap">
     <p class="eyebrow">Концепт интерфейса · рабочее название Kadro</p>
     <h1>Фото, видео и сериалы — <em>из одной строки</em></h1>
-    <p class="lead">Сервис генерации контента: фото, видео, замена лица с согласием и мини-сериалы с постоянными героями. Три разных подхода к одному продукту — от простого диалога до полноценной студии. Каждый вариант работает и на компьютере, и на телефоне.</p>
+    <p class="lead">Сервис генерации контента: фото, видео, замена лица с согласием и мини-сериалы с постоянными героями. Пять разных подходов к одному продукту: от простого диалога и студии до двух вечерних версий в духе сервисов для взрослых. Каждый вариант работает и на компьютере, и на телефоне.</p>
     <ul class="facts">
-      <li>4 режима: Фото · Видео · Замена лица · Мини-сериал</li>
-      <li>Стоимость видна на кнопке</li>
-      <li>Сцены-пресеты в одно касание</li>
-      <li>Телефон — основная версия</li>
+      <li><a href="#a">A «Диалог»</a></li>
+      <li><a href="#b">B «Студия»</a></li>
+      <li><a href="#c">C «Витрина»</a></li>
+      <li><a href="#d">D «Кабаре»</a></li>
+      <li><a href="#e">E «Полночь»</a></li>
     </ul>
   </div>
 </header>
 
 <main class="wrap">
   <section class="variants" aria-label="Варианты концепта">
-    <article class="variant">
+    <article class="variant" id="a">
       <div>
         <p class="letter">ВАРИАНТ A</p>
         <h2>«Диалог»</h2>
@@ -118,7 +121,7 @@
       </div>
     </article>
 
-    <article class="variant">
+    <article class="variant" id="b">
       <div>
         <p class="letter">ВАРИАНТ B</p>
         <h2>«Студия»</h2>
@@ -139,7 +142,7 @@
       </div>
     </article>
 
-    <article class="variant">
+    <article class="variant" id="c">
       <div>
         <p class="letter">ВАРИАНТ C</p>
         <h2>«Витрина»</h2>
@@ -159,6 +162,48 @@
         <div class="frame phone"><iframe src="c/" title="Вариант C на телефоне" loading="lazy" tabindex="-1"></iframe><a class="cover" href="c/" aria-label="Открыть вариант C" tabindex="-1"></a></div>
       </div>
     </article>
+
+    <article class="variant" id="d">
+      <div>
+        <p class="letter">ВАРИАНТ D</p>
+        <h2>«Кабаре»</h2>
+        <p>Вечернее заведение: винный бархат, пудра и занавес. Сцены листаются карточками, как в приложении для знакомств, а результат выходит из-за занавеса. Телефоном можно пользоваться одной рукой.</p>
+        <ul>
+          <li>Своё фото — за два касания: галерея, камера, вставка или снимок из прошлых</li>
+          <li>Несколько фото и видео сразу, по местам раскладываются сами; длинное видео обрезается тут же</li>
+          <li>Тихий режим, скрытая папка по PIN, нейтральный значок и выписка</li>
+        </ul>
+        <div class="acts">
+          <a class="open" href="d/">Открыть вариант D <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+          <a class="open line" href="d/cjm/">CJM: все экраны на телефоне</a>
+        </div>
+      </div>
+      <div class="previews">
+        <div class="frame desk"><iframe src="d/" title="Вариант D на компьютере" loading="lazy" tabindex="-1"></iframe><a class="cover" href="d/" aria-label="Открыть вариант D" tabindex="-1"></a><span class="tag">Компьютер</span></div>
+        <div class="frame phone"><iframe src="d/" title="Вариант D на телефоне" loading="lazy" tabindex="-1"></iframe><a class="cover" href="d/" aria-label="Открыть вариант D" tabindex="-1"></a></div>
+      </div>
+    </article>
+
+    <article class="variant" id="e">
+      <div>
+        <p class="letter">ВАРИАНТ E</p>
+        <h2>«Полночь»</h2>
+        <p>Ночной клуб и фотобудка: экран работает как камера телефона. Сцены проходят через кнопку затвора, фото добавляются прямо под ней, а результат приходит полоской из четырёх кадров.</p>
+        <ul>
+          <li>Привычно с первой секунды: всё как в камере телефона</li>
+          <li>Загрузка в том же экране, без отдельных окон</li>
+          <li>Свет на экране берётся от самой сцены, интерфейс не спорит с картинкой</li>
+        </ul>
+        <div class="acts">
+          <a class="open" href="e/">Открыть вариант E <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+          <a class="open line" href="e/cjm/">CJM: все экраны на телефоне</a>
+        </div>
+      </div>
+      <div class="previews">
+        <div class="frame desk"><iframe src="e/" title="Вариант E на компьютере" loading="lazy" tabindex="-1"></iframe><a class="cover" href="e/" aria-label="Открыть вариант E" tabindex="-1"></a><span class="tag">Компьютер</span></div>
+        <div class="frame phone"><iframe src="e/" title="Вариант E на телефоне" loading="lazy" tabindex="-1"></iframe><a class="cover" href="e/" aria-label="Открыть вариант E" tabindex="-1"></a></div>
+      </div>
+    </article>
   </section>
 
   <section class="common" aria-label="Общее для всех вариантов">
@@ -172,7 +217,7 @@
     </div>
     <div>
       <h3>Лицо — только с согласия</h3>
-      <p>Замена лица работает со своим подтверждённым образом или с персонажем, у которого есть согласие. Публичные лица, дети и интимный контент запрещены, на результатах — метка «Создано ИИ».</p>
+      <p>Замена лица работает со своим подтверждённым образом или с персонажем, у которого есть согласие. Публичные лица, дети и интимный контент запрещены во всех вариантах: D и E взрослые только по оформлению, на результатах — метка «Создано ИИ».</p>
     </div>
   </section>
 </main>

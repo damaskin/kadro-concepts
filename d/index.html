@@ -1,0 +1,1238 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#22040D">
+<title>Kadro — концепт D «Кабаре»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Yeseva+One&display=swap">
+<style>
+/* Кабаре: винный бархат, пудра, помада, тёплая лампа. Одна вольность — занавес. */
+:root{
+  --velvet:#370716; --pit:#22040D; --fold:#4E1126; --fold2:#681B36; --seam:#A94D6B;
+  --powder:#FFE3D6; --powder2:#E0B2A6; --rouge:#FF3A60; --lamp:#FFC07A; --ink:#2C0611;
+  --out:cubic-bezier(.23,1,.32,1); --io:cubic-bezier(.77,0,.175,1); --drawer:cubic-bezier(.32,.72,0,1);
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  --arch:50% 50% 26px 26px/19% 19% 26px 26px;
+}
+*{box-sizing:border-box}
+html{background:var(--pit);color:var(--powder);color-scheme:dark;font:400 16px/1.4 Jost,system-ui,sans-serif;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+body{margin:0;height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:var(--velvet);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+a{color:inherit;touch-action:manipulation}
+h1,h2,h3,p,ul,ol,fieldset,legend{margin:0;padding:0;border:0}
+ul,ol{list-style:none}
+img{display:block;-webkit-user-drag:none}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2.5px solid var(--lamp);outline-offset:3px}
+::selection{background:var(--rouge);color:#fff}
+[hidden]{display:none!important}
+.yes{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
+.lamp{display:inline-block;width:.62em;height:.62em;border-radius:50%;background:var(--lamp);flex:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.concept{flex:none;display:flex;align-items:center;gap:14px;height:28px;padding:0 14px;background:var(--pit);color:var(--powder2);font-size:12.5px;white-space:nowrap}
+.concept nav{margin-left:auto;display:flex;gap:4px}
+.concept a{text-decoration:none;padding:4px 6px}
+.concept a[aria-current]{color:var(--lamp)}
+.concept .long{display:none}
+
+/* ---------- Каркас ---------- */
+.app{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.top{flex:none;display:flex;align-items:center;gap:6px;height:52px;padding:0 8px 0 16px}
+.logo{font:400 25px/1 "Yeseva One",serif;margin-right:auto;padding:8px 8px 8px 0}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none;transition:background-color .15s,transform .14s var(--out)}
+.ib:active{transform:scale(.94);background:var(--fold)}
+.ib[aria-pressed=true]{color:var(--rouge)}
+.bal{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;border-radius:99px;font-weight:500;font-variant-numeric:tabular-nums}
+.bal span{display:flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:99px;background:var(--fold);transition:background-color .15s}
+.tabs{flex:1;min-height:0;position:relative}
+.tab{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;display:none}
+.tab.on{display:flex;flex-direction:column}
+.bnav{flex:none;display:grid;grid-template-columns:repeat(4,1fr);padding:0 8px var(--sab);background:var(--pit)}
+.bnav button{height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;color:var(--powder2);transition:color .15s,transform .14s var(--out)}
+.bnav button:active{transform:scale(.95)}
+.bnav button.on{color:var(--powder)}
+.bnav button.on svg{stroke:var(--rouge)}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 22px;border-radius:99px;font-size:18px;font-weight:600;text-align:center;transition:transform .14s var(--out),background-color .15s,opacity .15s}
+.btn:active{transform:scale(.975)}
+.btn.main{background:var(--powder);color:var(--ink)}
+.btn.main .lamp{background:var(--rouge)}
+.btn.soft{background:var(--fold);color:var(--powder)}
+.btn.line{box-shadow:inset 0 0 0 1.5px var(--seam)}
+.btn[disabled]{background:var(--fold);color:var(--powder2);cursor:default;transform:none}
+.btn.main[disabled] .lamp{display:none}
+.wide{width:100%}
+.txt{min-height:44px;padding:0 10px;color:var(--powder2);font-size:15px;text-decoration:underline;text-decoration-color:var(--seam);text-underline-offset:4px}
+.priv{display:flex;gap:10px;align-items:flex-start;color:var(--powder2);font-size:14.5px;line-height:1.35}
+.priv svg{width:18px;height:18px;margin-top:1px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 16px;margin-inline:-16px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:99px;background:var(--fold);display:inline-flex;align-items:center;gap:8px;font-size:15.5px;white-space:nowrap;transition:background-color .15s,color .15s,transform .14s var(--out)}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed=true],.chip.on{background:var(--powder);color:var(--ink)}
+.chip svg{width:18px;height:18px}
+
+/* ---------- Сцены: колода ---------- */
+.modes{flex:none;display:flex;align-items:stretch;padding:0 4px 0 10px;position:relative}
+.modes [role=tab]{flex:1 1 auto;height:44px;padding:0 6px;font-size:16.5px;color:var(--powder2);position:relative;transition:color .18s}
+.modes [role=tab]::after{content:"";position:absolute;left:50%;bottom:4px;width:22px;height:3px;border-radius:3px;background:var(--rouge);transform:translateX(-50%) scaleX(0);transition:transform .22s var(--out)}
+.modes [aria-selected=true]{color:var(--powder);font-weight:500}
+.modes [aria-selected=true]::after{transform:translateX(-50%) scaleX(1)}
+.deckwrap{flex:1;min-height:250px;padding:8px 16px 20px;display:flex}
+.deck{flex:1;position:relative;touch-action:pan-y;cursor:grab;max-width:460px;margin:0 auto}
+.card{position:absolute;inset:0;border-radius:var(--arch);overflow:hidden;background:var(--fold);transform-origin:50% 100%;will-change:transform}
+.card[data-k="1"]{transform:translateY(9px) scale(.95)}
+.card[data-k="2"]{transform:translateY(18px) scale(.9)}
+.card[data-k="1"]::after,.card[data-k="2"]::after{content:"";position:absolute;inset:0;background:rgba(34,3,12,.55)}
+.card[data-k="2"]::after{background:rgba(34,3,12,.75)}
+.card.ease{transition:transform .34s cubic-bezier(.3,1.25,.5,1)}
+.card img,.stage img.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .cap{position:absolute;inset:auto 0 0;padding:90px 22px 20px;background:linear-gradient(transparent,rgba(34,3,12,.72) 45%,rgba(34,3,12,.94));pointer-events:none}
+.card .cap h2{font-size:clamp(28px,8.4vw,36px)}
+.card .cap p{margin-top:7px;font-size:16.5px;max-width:30ch}
+.card .meta{margin-top:11px;display:flex;align-items:center;gap:8px;color:var(--powder);font-size:15px}
+.card .meta b{font-weight:500;display:flex;align-items:center;gap:7px}
+.card .meta b+b::before{content:"";width:1px;height:14px;background:var(--seam);margin:0 5px 0 4px}
+.stamp{position:absolute;top:34%;padding:8px 20px;border-radius:99px;font-size:20px;font-weight:600;opacity:0;pointer-events:none}
+.stamp.y{left:22px;background:var(--powder);color:var(--ink)}
+.stamp.n{right:22px;background:var(--pit);color:var(--powder)}
+.playb{position:absolute;left:50%;top:40%;width:72px;height:72px;margin:-36px;border-radius:50%;background:rgba(34,3,12,.66);display:grid;place-items:center;transition:transform .14s var(--out)}
+.playb:active{transform:scale(.94)}
+.playb svg{width:28px;height:28px;fill:currentColor;stroke:none;margin-left:4px}
+.deckacts{flex:none;display:grid;grid-template-columns:60px 1fr 60px;gap:12px;padding:6px 16px 14px;max-width:492px;width:100%;margin:0 auto}
+.round{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--fold);transition:transform .14s var(--out),background-color .15s,color .15s}
+.round:active{transform:scale(.93)}
+.round svg{width:26px;height:26px}
+.round.on{color:var(--rouge)}
+.round.on svg{fill:currentColor}
+.deckacts .btn{min-height:60px}
+.wall{display:none}
+.move{animation:kb 9s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.16) translate(-2.4%,-1.6%)}}
+
+/* ---------- Занавес ---------- */
+.curtain{position:absolute;inset:0;z-index:4;overflow:hidden;border-radius:inherit;pointer-events:none}
+.curtain i{position:absolute;top:0;bottom:0;width:50.5%;transition:transform 1.35s var(--io);
+  background:linear-gradient(180deg,rgba(15,0,5,.5),transparent 22%,transparent 66%,rgba(15,0,5,.6)),
+  repeating-linear-gradient(90deg,#3F0717 0,#7C1430 5%,#B32445 9.5%,#8C1836 13%,#560C20 18%,#38061400 18%),
+  repeating-linear-gradient(90deg,#46091B 0,#8A1735 6%,#5A0E24 12%,#3F0717 18%)}
+.curtain i:first-child{left:0;transform-origin:0 0}
+.curtain i:last-child{right:0;transform-origin:100% 0}
+.curtain.open i{transform:scaleX(0)}
+.curtain.shut i{transition-duration:.7s}
+.curtain.sway i:first-child{animation:sway 4.6s ease-in-out infinite alternate}
+.curtain.sway i:last-child{animation:sway2 5.2s ease-in-out infinite alternate}
+@keyframes sway{from{transform:skewX(.35deg)}to{transform:skewX(-.55deg) scaleX(1.012)}}
+@keyframes sway2{from{transform:skewX(-.4deg) scaleX(1.012)}to{transform:skewX(.5deg)}}
+.spot{position:absolute;left:50%;top:44%;width:74%;aspect-ratio:1;margin-left:-37%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,170,.5),rgba(255,192,122,.2) 55%,transparent);mix-blend-mode:screen;animation:spot 5s ease-in-out infinite alternate;z-index:5;pointer-events:none;transition:opacity .4s}
+@keyframes spot{from{transform:translate(-26%,-12%)}to{transform:translate(26%,10%)}}
+.valance{position:absolute;inset:0 0 auto;height:40px;z-index:6;pointer-events:none;background:linear-gradient(#560C20,#560C20) 0 0/100% 4px no-repeat,radial-gradient(ellipse 50% 100% at 50% 0,#B32445 0,#7C1430 55%,#560C20 89%,var(--lamp) 91% 97%,transparent 98%) 50% 0/52px 100% repeat-x}
+.card.own{background:var(--fold)}
+.card.own .cap{inset:0;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(transparent 30%,rgba(34,3,12,.9) 78%)}
+.card.own .curtain,.card.own .cap{z-index:1}
+.card.own .stamp{z-index:2}
+
+/* ---------- Страницы поверх ---------- */
+.page{position:fixed;inset:0;z-index:30;background:var(--velvet);display:flex;flex-direction:column;visibility:hidden;transform:translateX(100%);transition:transform .38s var(--drawer),visibility 0s .38s;padding-top:var(--sat)}
+.page.on{visibility:visible;transform:none;transition:transform .38s var(--drawer)}
+.ptop{flex:none;display:flex;align-items:center;height:56px;padding:0 6px}
+.ptop h1{flex:1;font-size:20px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
+.scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 20px}
+.scroll>*+h3{margin-top:24px}
+h3{font-size:17px;font-weight:600}
+h3+*{margin-top:12px}
+.foot{flex:none;padding:12px 16px calc(14px + var(--sab));background:var(--velvet)}
+.foot small{display:block;margin-top:8px;text-align:center;color:var(--powder2);font-size:14.5px}
+.stage{position:relative;border-radius:var(--arch);overflow:hidden;background:var(--fold);isolation:isolate}
+.fitstage{height:clamp(170px,33dvh,330px)}
+.fitstage img.full{object-position:50% 30%}
+.fitstage.sm{height:clamp(150px,23dvh,270px)}
+.fitstage .cap{position:absolute;inset:auto 0 0;display:flex;align-items:flex-end;gap:12px;padding:70px 18px 14px;background:linear-gradient(transparent,rgba(34,3,12,.9))}
+.fitstage .cap h2{flex:1;font-size:27px}
+.tiny{min-height:44px;padding:0 16px;border-radius:99px;background:rgba(34,3,12,.72);font-size:15px;transition:transform .14s var(--out)}
+.tiny:active{transform:scale(.96)}
+
+/* Ячейки загрузки */
+.slots{display:flex;gap:14px}
+.slot{flex:1 1 0;max-width:124px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;line-height:1.2;text-align:center;transition:transform .14s var(--out)}
+.slot:active{transform:scale(.97)}
+.hole{position:relative;width:100%;aspect-ratio:.8;border-radius:50%;background:var(--fold);display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--seam)}
+.slot.sq .hole{border-radius:50% 50% 16px 16px/22% 22% 16px 16px}
+.slot.need .hole{box-shadow:inset 0 0 0 2px var(--powder)}
+.slot .hole svg.i{width:28px;height:28px}
+.hole img{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:cover;border-radius:inherit}
+.hole.full{box-shadow:inset 0 0 0 2px var(--lamp)}
+.slot small{display:block;margin-top:2px;color:var(--powder2);font-size:13.5px}
+.slot small.ok{color:var(--lamp)}
+.drop .hole{animation:land .42s var(--out)}
+@keyframes land{from{transform:scale(1.14);opacity:.2}}
+.wish{width:100%;min-height:56px;padding:12px 16px;border-radius:18px;background:var(--fold);display:flex;align-items:center;gap:12px;text-align:left;color:var(--powder2);transition:background-color .15s}
+.wish.has{color:var(--powder)}
+.wish svg{color:var(--powder)}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.who label{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:16px;background:var(--fold);cursor:pointer;text-align:center;padding:4px 10px;transition:background-color .15s,color .15s}
+.who input{position:absolute;opacity:0;pointer-events:none}
+.who label:has(:checked){background:var(--powder);color:var(--ink)}
+.who label:has(:focus-visible){outline:2.5px solid var(--lamp);outline-offset:3px}
+.chk{display:flex;gap:12px;align-items:flex-start;margin-top:10px;padding:14px 16px;border-radius:16px;background:var(--fold);font-size:15.5px;cursor:pointer}
+.chk input{width:24px;height:24px;margin:0;accent-color:var(--rouge);flex:none}
+
+/* ---------- Ожидание и результат ---------- */
+.showstage{flex:1;min-height:200px;margin:0 16px;transition:border-radius .5s var(--out)}
+.ai{position:absolute;left:16px;bottom:14px;z-index:3;padding:5px 12px;border-radius:99px;background:rgba(34,3,12,.74);font-size:13.5px}
+.kissmark{position:absolute;right:20px;bottom:16px;z-index:3;color:var(--rouge);transform:rotate(-14deg)}
+.kissmark svg{width:64px;height:64px;fill:currentColor;stroke:var(--velvet);stroke-width:.5;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}
+.kissmark.pop{animation:kiss .38s var(--out)}
+@keyframes kiss{from{transform:rotate(6deg) scale(1.6);opacity:0}}
+.waitbox{padding:18px 24px calc(18px + var(--sab));text-align:center}
+.waitbox h2{font-size:27px}
+.waitbox p{margin-top:6px;color:var(--powder2)}
+.bar{height:5px;border-radius:5px;background:var(--fold2);margin:16px auto;max-width:280px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--lamp);transform-origin:0 50%;transform:scaleX(0);transition:transform .25s linear}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.wrow .btn{font-size:16.5px;padding:0 8px;white-space:nowrap}.wrow .btn+.btn{flex-grow:1.5}
+.resbox{padding:14px 16px calc(14px + var(--sab));display:grid;gap:14px}
+.vars{display:flex;justify-content:center;gap:10px}
+.vars button{position:relative;width:54px;height:68px;border-radius:50% 50% 12px 12px/24% 24% 12px 12px;overflow:hidden;opacity:.62;transition:opacity .15s,transform .14s var(--out)}
+.vars button:active{transform:scale(.95)}
+.vars button img{width:100%;height:100%;object-fit:cover}
+.vars button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px var(--velvet),0 0 0 4.5px var(--rouge)}
+.ops{display:grid;grid-template-columns:repeat(4,1fr)}
+.ops button{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:56px;justify-content:center;font-size:14px;border-radius:14px;transition:transform .14s var(--out),background-color .15s}
+.ops button:active{transform:scale(.95);background:var(--fold)}
+.dl{display:grid;grid-template-columns:1fr 56px;gap:10px}
+.dl .round{width:56px;height:56px}
+.v1{transform:scale(1.02)} .v2{transform:scale(1.5);transform-origin:52% 34%} .v3{transform:scaleX(-1) scale(1.12)} .v4{filter:grayscale(1) contrast(1.1)}
+.cmp{position:absolute;inset:0;z-index:2;touch-action:pan-y}
+.cmp .b{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .ln{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--powder)}
+.cmp .ln::after{content:"";position:absolute;top:56%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--powder) no-repeat 50%/24px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232C0611' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E")}
+.cmp span{position:absolute;top:34%;padding:5px 12px;border-radius:99px;background:rgba(34,3,12,.74);font-size:14px}
+.cmp .l{left:14px}.cmp .r{right:14px}
+.cmpb{position:absolute;right:14px;bottom:12px;z-index:3}
+.tl{position:absolute;left:18px;right:18px;bottom:16px;z-index:3;display:flex;align-items:center;gap:12px}
+.tl .pp{width:48px;height:48px;border-radius:50%;background:var(--powder);color:var(--ink);display:grid;place-items:center;flex:none;transition:transform .14s var(--out)}
+.tl .pp:active{transform:scale(.94)}
+.tl .pp svg{fill:currentColor;stroke:none;width:20px;height:20px}
+.tl .seg{flex:1;display:flex;gap:4px}
+.tl .seg i{flex:1;height:5px;border-radius:5px;background:rgba(255,227,214,.35);overflow:hidden}
+.tl .seg b{display:block;height:100%;background:var(--powder);transform-origin:0 50%;transform:scaleX(0)}
+.tl time{font-size:14px;font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+.shade{position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(34,3,12,.85));z-index:1;pointer-events:none}
+.subt{position:absolute;left:24px;right:24px;bottom:82px;z-index:3;text-align:center;font-size:18px;font-weight:500;line-height:1.25;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+
+/* ---------- Нижний лист ---------- */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(15,1,5,.66);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.scrim.on{opacity:1;visibility:visible;transition:opacity .3s}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:min(92dvh,860px);display:flex;flex-direction:column;background:#430B1D;border-radius:28px 28px 0 0;transform:translateY(105%);visibility:hidden;transition:transform .42s var(--drawer),visibility 0s .42s}
+.sheet.on{transform:none;visibility:visible;transition:transform .42s var(--drawer)}
+.sheet.drag{transition:none}
+.sheet:focus{outline:none}
+.sheet.tall{height:min(92dvh,860px)}
+.grab{flex:none;padding:10px 16px 0;touch-action:none;cursor:grab}
+.grab::before{content:"";display:block;width:44px;height:5px;border-radius:5px;background:var(--seam);margin:0 auto 8px}
+.shead{display:flex;align-items:center;gap:8px;min-height:48px}
+.shead h2{flex:1;font-size:25px}
+.shead .ib{margin-right:-10px}
+.sbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 16px}
+.sbody>p.sub{color:var(--powder2);margin-bottom:14px}
+.sbody h3{margin-top:22px}
+.sfoot{flex:none;padding:10px 16px calc(14px + var(--sab))}
+.sfoot:empty{display:none}
+.sfoot small{display:block;margin-top:8px;text-align:center;color:var(--powder2);font-size:14.5px}
+.sheet .chip,.sheet .wish,.sheet .soft,.sheet .who label,.sheet .chk{background:var(--fold2)}
+.sheet .chip[aria-pressed=true],.sheet .who label:has(:checked){background:var(--powder)}
+
+/* Загрузка */
+.src{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px}
+.src button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;border-radius:22px;background:var(--fold2);font-size:16px;font-weight:500;transition:transform .14s var(--out)}
+.src button:active{transform:scale(.97)}
+.src button svg{width:28px;height:28px}
+.src .big{background:var(--powder);color:var(--ink);font-size:18px;font-weight:600}
+.src.small{grid-template-columns:repeat(3,1fr)}
+.src.small button{min-height:52px;flex-direction:row;border-radius:16px;font-size:15.5px;background:var(--fold2);color:var(--powder);font-weight:500}
+.src.small svg{width:20px;height:20px}
+.tray{display:flex;gap:12px;overflow-x:auto;margin:0 -16px 14px;padding:10px 16px 2px;scrollbar-width:none}
+.it{flex:none;width:112px;position:relative;text-align:center}
+.it-p{display:block;position:relative;width:112px;height:140px;border-radius:50%;background:var(--fold2)}
+.it.sq .it-p{border-radius:50% 50% 18px 18px/20% 20% 18px 18px}
+.it-p img,.it-p video{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;border-radius:inherit}
+.it-p::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2.5px var(--lamp);opacity:1;transition:opacity .3s}
+.it.load .it-p::after{opacity:0}
+.it.load .it-p img,.it.load .it-p video{opacity:.5}
+.it-p .pc{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;font-size:19px;font-variant-numeric:tabular-nums}
+.it-x{position:absolute;top:-8px;right:-6px;width:44px;height:44px;display:grid;place-items:center;z-index:2}
+.it-x span{width:30px;height:30px;border-radius:50%;background:var(--pit);display:grid;place-items:center}
+.it-x svg{width:16px;height:16px;stroke-width:2.4}
+.role{min-height:44px;margin:2px -4px 0;width:calc(100% + 8px);font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap}
+.role svg{width:15px;height:15px;color:var(--powder2)}
+.it .nt{display:block;font-size:13.5px;line-height:1.2;color:var(--powder2)}
+.it .fix{min-height:44px;width:100%;margin-top:2px;font-size:14px;line-height:1.2;font-weight:500;color:var(--lamp);text-decoration:underline;text-underline-offset:3px}
+.it.new{animation:land .4s var(--out)}
+.past{display:flex;gap:14px;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none}
+.past button{flex:none;width:76px;font-size:14px;text-align:center;transition:transform .14s var(--out)}
+.past button:active{transform:scale(.96)}
+.past img{width:76px;height:94px;object-fit:cover;border-radius:50%;margin-bottom:5px}
+.past .add{width:76px;height:94px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--seam);display:grid;place-items:center;margin-bottom:5px}
+.sbody .priv{margin-top:18px}
+.adj{position:relative;height:min(44dvh,380px);border-radius:22px;overflow:hidden;background:var(--pit);touch-action:none;cursor:grab}
+.adj img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.adj::after{content:"";position:absolute;left:50%;top:50%;height:84%;aspect-ratio:.76;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 2.5px var(--powder),0 0 0 999px rgba(34,3,12,.62);pointer-events:none}
+.zoom{display:flex;align-items:center;gap:12px;margin:12px 0}
+input[type=range]{flex:1;accent-color:var(--rouge);height:44px;margin:0;background:none}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:64px;border-radius:16px;font-size:14px;transition:transform .14s var(--out)}
+.tools button:active{transform:scale(.95)}
+.tools [aria-pressed=true]{color:var(--lamp)}
+.tv{position:relative;height:min(38dvh,330px);border-radius:22px;overflow:hidden;background:var(--pit)}
+.tv img,.tv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel{position:relative;height:64px;margin:18px 0 10px;border-radius:14px;touch-action:none}
+.reel .fr{position:absolute;inset:0;display:flex;border-radius:14px;overflow:hidden;opacity:.45}
+.reel .fr img{flex:1;min-width:0;height:100%;object-fit:cover}
+.reel .win{position:absolute;top:-3px;bottom:-3px;border-radius:14px;box-shadow:0 0 0 3px var(--powder);overflow:visible;cursor:grab;backdrop-filter:brightness(1.9)}
+.reel .win i{position:absolute;top:0;bottom:0;width:44px;cursor:ew-resize}
+.reel .win i::after{content:"";position:absolute;top:0;bottom:0;width:16px;background:var(--powder);border-radius:12px 0 0 12px;right:14px}
+.reel .win .hl{left:-30px}.reel .win .hr{right:-30px}
+.reel .win .hr::after{right:auto;left:14px;border-radius:0 12px 12px 0}
+.trimt{text-align:center;font-size:18px;font-weight:500;font-variant-numeric:tabular-nums}
+
+textarea,.inp{width:100%;border:0;border-radius:18px;background:var(--fold2);padding:14px 16px;font-size:17px;line-height:1.4;color:var(--powder);resize:none;caret-color:var(--rouge)}
+.page textarea{background:var(--fold)}
+textarea:focus-visible,.inp:focus-visible{outline-offset:-2.5px}
+textarea::placeholder,.inp::placeholder{color:var(--powder2);opacity:1}
+.find{position:relative}
+.find svg{position:absolute;left:16px;top:50%;margin-top:-11px;color:var(--powder2)}
+.find .inp{padding-left:48px;min-height:52px}
+.cat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.tile{position:relative;display:block;aspect-ratio:.78;border-radius:50% 50% 18px 18px/16% 16% 18px 18px;overflow:hidden;background:var(--fold2);text-align:left;transition:transform .16s var(--out)}
+.tile:active{transform:scale(.975)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile span{position:absolute;inset:auto 0 0;padding:44px 14px 12px;background:linear-gradient(transparent,rgba(34,3,12,.9));font-size:17px;line-height:1.15}
+.tile em{font-style:normal;display:flex;align-items:center;gap:6px;margin-top:4px;font:400 14px/1.2 Jost,sans-serif;color:var(--powder2)}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;text-align:left;padding:8px 0;border-top:1px solid var(--fold2)}
+.opt:first-child{border-top:0}
+.opt svg.i{color:var(--powder2)}
+.opt div{flex:1;min-width:0}
+.opt small{display:block;color:var(--powder2);font-size:14.5px;line-height:1.3}
+.opt .val{color:var(--powder2);font-size:15px}
+.sw{position:relative;width:52px;height:32px;border-radius:32px;background:var(--fold2);flex:none;transition:background-color .2s}
+.sw::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--powder);transition:transform .22s var(--out)}
+[aria-checked=true] .sw{background:var(--rouge)}
+[aria-checked=true] .sw::after{transform:translateX(20px)}
+.pack{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:12px 18px;border-radius:20px;background:var(--fold2);text-align:left;margin-top:10px;transition:transform .14s var(--out),background-color .15s,color .15s}
+.pack:active{transform:scale(.985)}
+.pack div{flex:1}
+.pack b{font-size:20px;font-weight:600;display:flex;align-items:center;gap:8px}
+.pack small{font-size:14.5px;color:var(--powder2)}
+.pack strong{font-size:20px;font-weight:600}
+.pack[aria-pressed=true]{background:var(--powder);color:var(--ink)}
+.pack[aria-pressed=true] small{color:#7A3346}
+.pack[aria-pressed=true] .lamp{background:var(--rouge)}
+.rules li{display:flex;gap:12px;padding:10px 0}
+.rules svg{color:var(--lamp);margin-top:1px}
+.rules .no svg{color:var(--rouge)}
+.pin{display:flex;justify-content:center;gap:18px;margin:10px 0 18px}
+.pin i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--seam);transition:background-color .12s}
+.pin i.on{background:var(--powder);box-shadow:none}
+.keys{display:grid;grid-template-columns:repeat(3,84px);justify-content:center;gap:10px}
+.keys button{height:62px;border-radius:31px;font-size:26px;background:var(--fold2);transition:transform .12s var(--out)}
+.keys button:active{transform:scale(.94)}
+.keys .e{background:none;font-size:15px}
+.icons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.icons button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px;border-radius:20px;font-size:15px}
+.icons button[aria-pressed=true]{background:var(--fold2)}
+.icons i{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;font:400 30px/1 "Yeseva One",serif}
+
+/* ---------- Мои работы ---------- */
+.pad{padding:4px 16px 24px}
+.pad h1{font-size:32px;margin-bottom:14px}
+.pad h3{margin:22px 0 10px}
+.hid{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin-top:14px;padding:0 16px;border-radius:18px;background:var(--fold);text-align:left}
+.hid span{flex:1}
+.hid small{color:var(--powder2);font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.w{position:relative;isolation:isolate;aspect-ratio:.78;border-radius:18px;overflow:hidden;background:var(--fold);text-align:left;-webkit-touch-callout:none;transition:transform .16s var(--out)}
+.w:active{transform:scale(.98)}
+.w img{width:100%;height:100%;object-fit:cover}
+.w .b{position:absolute;right:10px;bottom:10px;padding:3px 9px;border-radius:99px;background:rgba(34,3,12,.76);font-size:13.5px;font-variant-numeric:tabular-nums;display:flex;gap:5px;align-items:center}
+.w .b svg{width:13px;height:13px;fill:currentColor;stroke:none}
+.w .k{position:absolute;right:8px;top:8px;color:var(--rouge);transform:rotate(-12deg)}
+.w .k svg{width:34px;height:34px;fill:currentColor;stroke:none}
+.w .msg{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:14px;z-index:5;line-height:1.25}
+.w .msg small{color:var(--powder2);font-size:14px}
+.w .tick{position:absolute;left:10px;top:10px;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--powder);background:rgba(34,3,12,.45);display:none;place-items:center}
+.sel .w .tick{display:grid}
+.w .tick svg{width:17px;height:17px;opacity:0;stroke-width:3}
+.w.picked .tick{background:var(--powder);color:var(--ink)}
+.w.picked .tick svg{opacity:1}
+.w.picked img{opacity:.55}
+.selbar{display:none;position:sticky;bottom:0;z-index:8;margin:14px -16px -24px;padding:10px 12px;background:var(--pit);grid-template-columns:repeat(4,1fr)}
+.sel .selbar{display:grid}
+.selbar button{min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px}
+.empty{text-align:center;padding:56px 20px}
+.empty h2{font-size:26px}
+.empty p{color:var(--powder2);margin:8px 0 20px}
+.empty .btn{display:inline-flex}
+
+.mebox{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.mebox img{width:84px;height:104px;border-radius:50%;object-fit:cover}
+.mebox h1{font-size:26px;margin:0 0 2px}
+.mebox p{color:var(--powder2);font-size:15.5px}
+.wallet{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:14px 14px 14px 20px;border-radius:22px;background:var(--fold)}
+.wallet div{flex:1}
+.wallet b{font:400 30px/1 "Yeseva One",serif;display:flex;align-items:center;gap:9px}
+.wallet b .lamp{width:13px;height:13px}
+.wallet .btn{min-height:48px;font-size:16px;padding:0 20px}
+.wallet small{color:var(--powder2);font-size:14.5px}
+
+/* ---------- Сериал ---------- */
+.cast{display:flex;gap:14px;overflow-x:auto;margin:12px -16px 0;padding:4px 16px;scrollbar-width:none}
+.cast button{flex:none;width:78px;text-align:center;font-size:15px;transition:transform .14s var(--out)}
+.cast button:active{transform:scale(.96)}
+.cast .o{display:grid;place-items:center;position:relative;width:78px;height:96px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--seam);margin-bottom:5px;overflow:hidden}
+.cast img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.cast [aria-pressed=true] img{opacity:1}
+.cast [aria-pressed=true] .o::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 3px var(--rouge)}
+.ideas{display:grid;gap:8px}
+.board{display:grid;gap:10px;margin-top:12px}
+.sc{display:grid;grid-template-columns:76px 1fr 44px;gap:14px;align-items:center;padding:10px;border-radius:22px;background:var(--fold)}
+.sc img{width:76px;height:96px;object-fit:cover;border-radius:50% 50% 12px 12px/22% 22% 12px 12px}
+.sc b{font-weight:500;display:block;font-size:15px;color:var(--lamp);margin-bottom:2px}
+.sc p{font-size:16px;line-height:1.3}
+.sc textarea{grid-column:1/-1;background:var(--fold2)}
+
+/* ---------- Плашка очереди, тост ---------- */
+.pill{position:absolute;left:16px;right:16px;bottom:calc(68px + var(--sab));z-index:12;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px 8px 8px;border-radius:99px;background:var(--powder);color:var(--ink);text-align:left;transform:translateY(90px);opacity:0;visibility:hidden;transition:transform .34s var(--out),opacity .2s,visibility 0s .34s}
+.pill.on{transform:none;opacity:1;visibility:visible;transition:transform .34s var(--out),opacity .2s}
+.app.busy .tabs{margin-bottom:76px}
+.pill .mini{position:relative;width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none}
+.pill .mini img{width:100%;height:100%;object-fit:cover}
+.pill b{display:block;font-weight:600;line-height:1.2}
+.pill small{font-size:14px;color:#7A3346}
+.pill span{flex:1}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(84px + var(--sab));z-index:70;display:flex;justify-content:center;pointer-events:none;opacity:0;transform:translateY(16px);transition:opacity .2s,transform .3s var(--out)}
+#toast.on{opacity:1;transform:none}
+#toast>div{display:flex;align-items:center;gap:6px;min-height:50px;padding:6px 8px 6px 20px;border-radius:26px;background:var(--pit);box-shadow:0 10px 30px -8px rgba(0,0,0,.7);max-width:100%;line-height:1.25}
+#toast>div:not(:has(button)){padding-right:20px}
+#toast button{pointer-events:auto;min-height:44px;padding:0 14px;font-weight:600;color:var(--lamp)}
+
+/* ---------- Вход 18+ ---------- */
+#gate{position:fixed;inset:0;z-index:80;overflow:hidden}
+#gate .plaque{position:absolute;z-index:8;left:50%;top:50%;width:min(340px,calc(100vw - 40px));transform:translate(-50%,-50%);padding:58px 28px 26px;border-radius:50% 50% 30px 30px/22% 22% 30px 30px;background:var(--velvet);text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);transition:opacity .28s,transform .4s var(--out)}
+#gate .big{font-size:92px;line-height:.9}
+#gate h1{font-size:26px;margin:14px 0 6px}
+#gate p{color:var(--powder2);margin-bottom:22px}
+#gate .btn{margin-top:10px}
+#gate small{display:block;margin-top:14px;color:var(--powder2);font-size:14px}
+#gate.go{pointer-events:none}
+#gate.go .plaque{opacity:0;transform:translate(-50%,-50%) scale(.96)}
+#gate.go .valance{transform:translateY(-100%);transition:transform .8s var(--io) .5s}
+
+/* ---------- «Заметки» ---------- */
+#notes{position:fixed;inset:0;z-index:90;background:#f4f4f2;color:#222;color-scheme:light;padding:calc(22px + var(--sat)) 20px;font:400 16px/1.4 system-ui,sans-serif;overflow:auto}
+#notes h1{font-size:30px;margin-bottom:14px}
+#notes ul{background:#fff;border-radius:12px;padding:0 16px}
+#notes li{padding:12px 0;border-top:1px solid #e6e6e2}
+#notes li:first-child{border:0}
+#notes b{display:block;font-weight:600}
+#notes small{color:#6c6c68;font-size:14px}
+
+/* ---------- Тихий режим ---------- */
+.pic{transition:filter .25s}
+.quiet .pic{filter:blur(22px) saturate(.5)}
+.quiet .peek .pic,.quiet .pic.peek{filter:none}
+.quiet .card .cap,.quiet .tile span{z-index:1}
+
+@media (max-height:640px){
+  .card .cap p{display:none}
+  .deckwrap{padding-bottom:16px}
+  .ops button{min-height:50px}
+}
+@media (max-width:374px){
+  .modes [role=tab]{font-size:15.5px;padding:0 3px}
+  .src{grid-template-columns:1.3fr 1fr 1fr}
+  .btn{font-size:17px;padding:0 14px}
+}
+
+/* ---------- Компьютер ---------- */
+@media (min-width:1000px){
+  .concept{height:32px;padding:0 24px}
+  .concept .long{display:inline}
+  .concept .short{display:none}
+  .app{display:grid;grid-template-columns:216px minmax(0,1fr) 420px;grid-template-rows:68px minmax(0,1fr)}
+  .top{grid-column:1/-1;height:68px;padding:0 20px 0 28px}
+  .logo{font-size:30px}
+  .bnav{grid-row:2;grid-column:1;display:flex;flex-direction:column;background:none;padding:8px 12px;gap:4px}
+  .bnav button{flex-direction:row;justify-content:flex-start;gap:14px;height:52px;padding:0 16px;font-size:17px;border-radius:16px;white-space:nowrap}
+  .bnav button.on{background:var(--fold)}
+  .tabs{grid-row:2;grid-column:2}
+  .pages{grid-row:2;grid-column:3;position:relative;background:var(--velvet)}
+  .page{position:absolute;z-index:1;transform:none;transition:opacity .2s;opacity:0;padding:0}
+  .page.on{opacity:1;transition:opacity .25s}
+  .page .back.desk0,.ptop .ib[data-a=quiet],.modes .ib{display:none}
+  .tab,.scroll,.sbody{scrollbar-width:thin;scrollbar-color:var(--seam) transparent}
+  .ptop h1{text-align:left;padding-left:10px}
+  .deckwrap,.deckacts{display:none}
+  .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding:18px 24px 40px}
+  .modes{padding:0 18px;max-width:560px}
+  .tile span{font-size:20px;padding:60px 18px 16px}
+  .tile[aria-pressed=true]{box-shadow:0 0 0 3px var(--velvet),0 0 0 6px var(--rouge)}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+  .pad{padding:8px 24px 40px;max-width:1100px;width:100%}
+  #t-me .pad{max-width:640px}
+  .app.busy .tabs{margin-bottom:0}
+  .pill{left:auto;right:440px;width:340px;bottom:24px}
+  .sheet{left:50%;right:auto;bottom:auto;top:50%;width:520px;max-height:min(84dvh,760px);border-radius:28px;transform:translate(-50%,-50%) scale(.97);opacity:0;transition:transform .22s var(--out),opacity .18s,visibility 0s .22s}
+  .sheet.on{transform:translate(-50%,-50%);opacity:1;transition:transform .22s var(--out),opacity .18s}
+  .sheet.tall{height:min(84dvh,760px)}
+  .grab{cursor:default}.grab::before{visibility:hidden}
+  #toast{bottom:28px}
+  .dropzone::after{content:"Отпустите — разложим сами";position:fixed;inset:16px;z-index:60;display:grid;place-items:center;border-radius:28px;background:rgba(34,3,12,.84);box-shadow:inset 0 0 0 2px var(--powder);font:400 34px "Yeseva One",serif}
+}
+@media (hover:hover) and (pointer:fine){
+  .btn.main:not([disabled]):hover{background:#fff1ea}
+  .btn.soft:hover,.round:hover,.ib:hover,.bal:hover span{background:var(--fold2)}
+  .bnav button:hover{color:var(--powder)}
+  .tile img,.w img{transition:transform .4s var(--out),filter .25s}
+  .tile:hover img,.w:hover img{transform:scale(1.04)}
+  .txt:hover{color:var(--powder)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
+  .curtain i{transition:opacity .4s!important}
+  .curtain.open i{opacity:0;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="concept">
+  <span class="short">Концепт D «Кабаре»</span>
+  <span class="long">Концепт, вариант D «Кабаре», рабочее название Kadro. Картинки: Wikimedia Commons, CC0 и общественное достояние</span>
+  <nav aria-label="Варианты концепта"><a href="../index.html">Все варианты</a><a href="../a/">A</a><a href="../b/">B</a><a href="../c/">C</a><a href="../d/" aria-current="page">D</a><a href="../e/">E</a></nav>
+</div>
+
+<div class="app" id="app">
+  <header class="top">
+    <button class="logo" id="logo" data-a="tab" data-v="scenes" aria-label="Kadro, на главную">Kadro</button>
+    <button class="bal" data-a="topup" aria-label="Баланс, пополнить"><span><i class="lamp"></i><b id="bal" style="font-weight:500">240</b></span></button>
+    <button class="ib" id="eye" data-a="quiet" aria-pressed="false" aria-label="Тихий режим: размыть картинки"></button>
+  </header>
+
+  <main class="tabs">
+    <section class="tab on" id="t-scenes" aria-label="Сцены"></section>
+    <section class="tab" id="t-works" aria-label="Мои работы"></section>
+    <section class="tab" id="t-me" aria-label="Профиль"></section>
+  </main>
+
+  <nav class="bnav" aria-label="Разделы"></nav>
+  <button class="pill" id="pill" data-a="openJob"></button>
+
+  <div class="pages">
+    <section class="page" id="p-fit" aria-label="Примерка"></section>
+    <section class="page" id="p-series" aria-label="Новая серия"></section>
+    <section class="page" id="p-show" aria-label="Результат"></section>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" data-a="closeSheet"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" tabindex="-1"><div class="grab" id="grab"></div><div class="sbody" id="sbody"></div><div class="sfoot" id="sfoot"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="gate" hidden></div>
+<div id="notes" hidden></div>
+<input type="file" id="f-any" accept="image/*,video/*" multiple hidden>
+<input type="file" id="f-cam" accept="image/*" capture="user" hidden>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const desk = matchMedia('(min-width:1000px)');
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plural = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? b : c;
+
+// ---------- Иконки ----------
+const P = {
+  x:'<path d="M18 6 6 18M6 6l12 12"/>', plus:'<path d="M12 5v14M5 12h14"/>', check:'<path d="M20 6 9 17l-5-5"/>',
+  left:'<path d="m15 18-6-6 6-6"/>', right:'<path d="m9 18 6-6-6-6"/>', down:'<path d="m6 9 6 6 6-6"/>',
+  undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+  grid:'<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',
+  cards:'<rect x="7.5" y="3" width="13" height="16" rx="3"/><path d="M4 7v10.5A3.5 3.5 0 0 0 7.5 21H15"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+  eyeoff:'<path d="M9.9 5.2A10 10 0 0 1 12 5c6.500 0 10 7 10 7a17 17 0 0 1-2.200 3.100M6.600 6.600A16 16 0 0 0 2 12s3.500 7 10 7a9.600 9.600 0 0 0 5.400-1.600M3 3l18 18M14.100 14.100a3 3 0 1 1-4.200-4.200"/>',
+  camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.300"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.800"/><path d="m21 15-3.100-3.100a2 2 0 0 0-2.800 0L6 21"/>',
+  clip:'<rect x="8" y="2" width="8" height="4" rx="1.200"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
+  load:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>', share:'<path d="M12 15V3M8 7l4-4 4 4M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/>',
+  again:'<path d="M3 12a9 9 0 0 1 15-6.700L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.700L3 16M3 21v-5h5"/>',
+  film:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/>',
+  user:'<path d="M19 21v-1a5 5 0 0 0-5-5h-4a5 5 0 0 0-5 5v1"/><circle cx="12" cy="7.500" r="4"/>',
+  face:'<ellipse cx="12" cy="12" rx="8" ry="9.500"/><path d="M9 10v.500M15 10v.500M9 15.500c1.800 1.300 4.200 1.300 6 0"/>',
+  lock:'<rect x="4" y="11" width="16" height="10" rx="2.500"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/>',
+  trash:'<path d="M4 6h16M18 6v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6M9 6V4.500A1.500 1.500 0 0 1 10.500 3h3A1.500 1.500 0 0 1 15 4.500V6"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/>',
+  turn:'<path d="M21 12a9 9 0 1 1-3-6.700L21 8M21 3v5h-5"/>',
+  pencil:'<path d="M17 3.500a2.500 2.500 0 0 1 3.500 3.500L8 19.500 3 21l1.500-5z"/>', note:'<path d="M9 18V5l11-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="15" r="2.500"/>',
+  play:'<path d="M7 4.500v15l13-7.500z"/>', pause:'<rect x="6" y="5" width="4.500" height="14" rx="1"/><rect x="13.500" y="5" width="4.500" height="14" rx="1"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.500-4.500"/>', card:'<rect x="2.500" y="5" width="19" height="14" rx="3"/><path d="M2.500 10h19"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', home:'<rect x="6" y="2.500" width="12" height="19" rx="3"/><path d="M11 18.500h2"/>', mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 5 8-5"/>', send:'<path d="M21 4 3 11l6 2.500L11.500 20z"/><path d="M21 4 9 13.500"/>',
+  file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+  lips:'<path d="M2 12.200C4.800 8.500 7.800 6.300 9.700 6.300c1.100 0 1.700.6 2.300 1.300.6-.7 1.200-1.300 2.300-1.300 1.900 0 4.900 2.200 7.700 5.900-2.900 4.300-6.100 6.300-10 6.300s-7.100-2-10-6.300z"/><path d="M2.300 12.200c2.800.2 4.700-.7 6.500-.7 1.300 0 2.100.8 3.200.8s1.900-.8 3.200-.8c1.800 0 3.700.9 6.500.7"/>',
+};
+const I = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+
+// ---------- Данные ----------
+const src = x => /[:/]/.test(x) ? x : `../img/${x}.webp`;
+const pic = (x, cls = '', st = '') => `<img class="pic ${cls}" src="${src(x)}" alt="" draggable="false"${st ? ` style="${st}"` : ''}>`;
+const CURTAIN = (c = '') => `<div class="curtain ${c}"><i></i><i></i></div>`;
+const MODES = { photo:'Фото', video:'Видео', face:'Лицо', series:'Сериал' };
+const sc = (img, t, d, cat) => ({ img, t, d, cat });
+const SC = {
+  photo: [
+    sc('mask-gold','Карнавал','Золотая маска, перья и ночь без имён','Маски'),
+    sc('loge','Ложа в опере','Жемчуг, бархат и взгляд поверх веера','Кабаре'),
+    sc('klimt-hat','Незнакомка','Шляпа, дым и чёрно-белая плёнка','Нуар'),
+    sc('chandelier','Красный зал','Люстра, бар и тишина после полуночи','Кабаре'),
+    { own: true, t: 'Своя сцена', d: 'Опишите словами, а мы поставим' },
+    sc('rose-hand','Свидание','Роза крупным планом и мягкий свет','Вечер'),
+    sc('corridor','Третий этаж','Ковёр, бра и дверь в конце коридора','Нуар'),
+    sc('disco-red','Последний танец','Зеркальный шар и пустой танцпол','Вечер'),
+    sc('stairs','Бал-маскарад','Красная лестница, шёлк и шёпот','Маски'),
+    sc('jewel','Ночь в музее','Колье, которое вы вернёте утром','Вечер'),
+    sc('klimt-sonja','Розовый тюль','Парадный портрет в платье до пола','Портрет'),
+    sc('pug','Хозяин вечера','Даже мопс сегодня при параде','Вечер'),
+  ],
+  video: [
+    sc('hands','Медленный танец','Камера кружит вокруг пары','5 секунд'),
+    sc('stage','Выход на сцену','Зал гудит, свет бьёт в лицо','10 секунд'),
+    sc('ballerina','Прима','Один прожектор и один прыжок','5 секунд'),
+    sc('rose-dark','Лепестки','Роза раскрывается за пять секунд','5 секунд'),
+    sc('disco-rays','Зеркальный шар','Лучи бегут по стенам','5 секунд'),
+    sc('perfume','Реклама духов','Блик, тень, медленный наезд','10 секунд'),
+  ],
+  face: [
+    sc('swap-was','Вечернее платье','Тюль, живые цветы и прямой взгляд','Портрет'),
+    sc('mask-gold','Под маской','Лицо открыто, имя — нет','Маски'),
+    sc('venetian','Венеция, 1880','Синие тени и белая юбка','Портрет'),
+    sc('bust','Античный герой','Мрамор, который умеет улыбаться','Портрет'),
+    sc('klimt-lady','Муза','Портрет в духе венского модерна','Портрет'),
+  ],
+  series: [
+    sc('divan','Тайны «Дивана»','Кто каждую ночь занимает третий столик?','Детектив, 4 серии'),
+    { own: true, t: 'Ваша премьера', d: 'Герои, идея в одну фразу — и занавес' },
+    sc('goulue','Звезда Монмартра','Она танцует лучше всех и всё про всех знает','Драма, 6 серий'),
+    sc('grevin','Гастроль','Оркестр уехал, дирижёр остался','Комедия, 3 серии'),
+    sc('lidia','Лидия','Певица, которая поёт только по вторникам','Романтика, 5 серий'),
+    sc('bal','Красная мельница','Бал, после которого никто не поехал домой','Приключения, 4 серии'),
+  ],
+};
+const SLOTS = {
+  photo: [{ k:'me', t:'Вы', need:1 }, { k:'other', t:'Ещё человек' }, { k:'place', t:'Фон или вещь', sq:1 }],
+  video: [{ k:'me', t:'Первый кадр', need:1, sq:1 }, { k:'other', t:'Последний', sq:1 }, { k:'place', t:'Ваш ролик', sq:1 }],
+  face:  [{ k:'me', t:'Чьё лицо', need:1 }, { k:'place', t:'Куда', sq:1 }],
+};
+const PAST = [['klimt-lady','Вы'],['bust','Марк'],['rose-hand','Роза'],['lidia','Лидия'],['chandelier','Зал']];
+const FACE_Y = { 'mask-gold': 50, 'swap-was': 18, 'klimt-lady': 16, 'klimt-sonja': 10, venetian: 22, bust: 14, hands: 46 }; // где лицо в кадре, %
+const HEROES = [['klimt-lady','я'],['bust','марк'],['lidia','лидия']];
+const IDEAS = ['Дирижёр пропал за час до концерта', 'Певица поёт только по вторникам', 'В маске пришли двое, а ушёл один'];
+const PLOT = [
+  ['divan','Вечер в «Диване». @я вхожу и вижу: третий столик занят'],
+  ['chandelier','Красный зал пустеет. @марк оставляет записку под бокалом'],
+  ['corridor','Коридор гостиницы. Шаги, но за поворотом никого'],
+  ['rose-hand','Утро. На пороге роза и ключ от третьего столика'],
+];
+const work = (img, mode, t, o = {}) => ({ img, mode, t, ...o });
+
+const S = {
+  tab:'scenes', mode:'photo', idx:{ photo:0, video:0, face:0, series:0 }, hist:[], saved:new Set(), bal:240, quiet:false, frozen:false, signed:false,
+  scene:null, slots:{}, wish:'', n:4, ratio:'4:5', dur:5, cam:'Наезд', sound:true, who:'me', ok:false,
+  job:null, shot:null, vi:1, page:null, works:[], wf:'all', sel:null, pin:'', heroes:['я','марк'], idea:'', board:null, edit:-1, voice:'Низкий, вкрадчивый', music:'Ночной джаз',
+  up:{ items:[], ctx:'fit', step:'pick', cur:0 }, opts:{ pin:false, wipe:true, icon:'Заметки' },
+};
+S.works = [
+  work('mask-gold','photo','Карнавал',{ fav:1, day:'Сегодня' }), work('hands','video','Медленный танец',{ dur:'0:05', day:'Сегодня' }),
+  work('stage','video','Выход на сцену',{ q:62, day:'Сегодня' }), work('swap-now','face','Вечернее платье',{ day:'Сегодня', before:'swap-was' }),
+  work('divan','series','Тайны «Дивана», серия 1',{ dur:'0:32', day:'Вчера', fav:1 }), work('corridor','photo','Третий этаж',{ day:'Вчера' }),
+  work('rose-wine','photo','Крупный план',{ bad:1, day:'Вчера' }), work('chandelier','photo','Красный зал',{ day:'Вчера' }), work('pug','photo','Хозяин вечера',{ fav:1, day:'Вчера' }), work('jewel','photo','Ночь в музее',{ day:'Вчера' }),
+];
+const cost = () => S.mode === 'photo' ? S.n * 3 : S.mode === 'video' ? (S.dur === 10 ? 44 : 24) : S.mode === 'face' ? 8 : (S.board || PLOT).length * 10;
+const price = m => ({ photo:'от 3 кредитов', video:'24 кредита', face:'8 кредитов', series:'10 за сцену' })[m];
+
+// ---------- Мелочи интерфейса ----------
+let toastT;
+function toast(text, act) {
+  const el = $('#toast');
+  el.innerHTML = `<div><span>${esc(text)}</span>${act ? `<button>${esc(act.t)}</button>` : ''}</div>`;
+  if (act) $('button', el).onclick = () => { act.fn(); el.classList.remove('on'); };
+  el.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), act ? 4200 : 2600);
+}
+function setTab(t) {
+  S.tab = t; closePage(); endSelect();
+  $$('.tab').forEach(x => x.classList.toggle('on', x.id === 't-' + t));
+  drawNav(); ({ scenes:drawScenes, works:drawWorks, me:drawMe })[t]();
+}
+function page(id) {
+  S.page = id;
+  $$('.page').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  drawPill();
+}
+function closePage() { S.page = null; $$('.page').forEach(p => p.classList.remove('on')); if (desk.matches) { $('#p-fit').classList.add('on'); S.page = 'fit'; } drawPill(); }
+function drawNav() {
+  $('.bnav').innerHTML = [['scenes','cards','Сцены'],['add','plus','Добавить фото'],['works','film','Работы'],['me','user','Профиль']]
+    .map(([v, i, t]) => `<button data-a="${v === 'add' ? 'addStart' : 'tab'}" data-v="${v}" class="${S.tab === v ? 'on' : ''}"${S.tab === v ? ' aria-current="page"' : ''}>${I(i)}<span>${t}</span></button>`).join('');
+  $('#eye').innerHTML = I(S.quiet ? 'eyeoff' : 'eye');
+  $('#eye').setAttribute('aria-pressed', S.quiet);
+  $('#bal').textContent = S.bal;
+}
+const eyeBtn = () => `<button class="ib" data-a="quiet" aria-pressed="${S.quiet}" aria-label="Тихий режим: размыть картинки">${I(S.quiet ? 'eyeoff' : 'eye')}</button>`;
+
+// ---------- Сцены ----------
+const list = () => SC[S.mode];
+const top0 = () => list()[S.idx[S.mode] % list().length];
+function drawScenes() {
+  $('#t-scenes').innerHTML = `
+    <div class="modes" role="tablist" aria-label="Что создаём">${Object.entries(MODES).map(([k, t]) => `<button role="tab" data-a="mode" data-v="${k}" aria-selected="${S.mode === k}">${t}</button>`).join('')}<button class="ib" data-a="catalog" aria-label="Все сцены списком">${I('grid')}</button></div>
+    <div class="deckwrap"><div class="deck" id="deck"></div></div>
+    <div class="deckacts"></div>
+    <div class="wall">${list().map((s, i) => tile(s, i)).join('')}</div>`;
+  drawDeck();
+}
+const tile = (s, i, act = 'pickTile') => s.own
+  ? `<button class="tile" data-a="${act}" data-v="${i}">${CURTAIN()}<span class="yes" style="z-index:5">${s.t}<em>${s.d}</em></span></button>`
+  : `<button class="tile" data-a="${act}" data-v="${i}" aria-pressed="${S.scene === s}">${pic(s.img)}<span class="yes">${s.t}<em><i class="lamp"></i>${price(S.mode)}</em></span></button>`;
+function cardHTML(s, k) {
+  const cap = `<div class="cap"><h2 class="yes">${s.t}</h2><p>${s.d}</p>${s.own ? '' : `<div class="meta"><b><i class="lamp"></i>${price(S.mode)}</b><b>${s.cat}</b></div>`}</div>`;
+  const st = `<div class="stamp y">${S.mode === 'series' ? 'Снять похожую' : 'Примерить'}</div><div class="stamp n">Дальше</div>`;
+  return `<article class="card${s.own ? ' own' : ''}" data-k="${k}"${k ? ' aria-hidden="true"' : ''}>${s.own ? CURTAIN() : pic(s.img, S.mode === 'video' && !k ? 'move' : '')}${cap}${!k && S.mode === 'series' && !s.own ? `<button class="playb" data-a="watch" aria-label="Смотреть серию">${I('play')}</button>` : ''}${k ? '' : st}</article>`;
+}
+function drawDeck() {
+  const l = list(), i = S.idx[S.mode], d = $('#deck'); if (!d) return;
+  d.innerHTML = [2, 1, 0].map(k => cardHTML(l[(i + k) % l.length], k)).join('');
+  const s = top0(), sv = S.saved.has(s.img);
+  $('.deckacts').innerHTML = `
+    ${S.hist.length ? `<button class="round" data-a="undo" aria-label="Вернуть прошлую сцену">${I('undo')}</button>` : `<button class="round" data-a="skip" aria-label="Дальше">${I('x')}</button>`}
+    <button class="btn main" data-a="try">${s.own ? (S.mode === 'series' ? 'Придумать серию' : 'Описать сцену') : S.mode === 'series' ? 'Снять похожую' : 'Примерить'}</button>
+    <button class="round${sv ? ' on' : ''}" data-a="save" aria-pressed="${sv}" aria-label="Отложить сцену">${I('lips')}</button>`;
+}
+function step(n) { const l = list(); S.idx[S.mode] = (S.idx[S.mode] + n + l.length) % l.length; drawDeck(); }
+function fly(dir, then) {
+  const c = $('.card[data-k="0"]');
+  if (!c || still.matches) return then();
+  const m = new DOMMatrix(getComputedStyle(c).transform);
+  ['1', '2'].forEach(k => { const b = $(`.card[data-k="${k}"]`); if (b) { b.classList.add('ease'); b.style.transform = k === '1' ? 'none' : 'translateY(9px) scale(.95)'; } });
+  c.animate([{ transform: `translate(${m.e}px,${m.f}px) rotate(${m.e * .045}deg)` }, { transform: `translate(${dir * (innerWidth + 120)}px,${m.f + 30}px) rotate(${dir * 16}deg)` }], { duration: 260, easing: 'cubic-bezier(.3,0,.6,1)', fill: 'forwards' }).onfinish = then;
+}
+const skip = () => fly(-1, () => { S.hist.push(S.idx[S.mode]); step(1); clearTimeout(skip.t); skip.t = setTimeout(() => { S.hist = []; drawDeck(); }, 3200); });
+function tryScene(s = top0()) {
+  if (s.own) return S.mode === 'series' ? openSeries() : (S.scene = null, openFit(null), sheetPrompt());
+  if (S.mode === 'series') return openSeries(s);
+  openFit(s);
+}
+// Жест колоды: пока палец на экране, карточка идёт за ним 1:1.
+let g = null;
+document.addEventListener('pointerdown', e => {
+  const c = e.target.closest('#deck .card[data-k="0"]');
+  if (!c || e.button || e.target.closest('button') || g) return;
+  c.classList.remove('ease'); g = { c, id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, t: e.timeStamp, on: false };
+});
+document.addEventListener('pointermove', e => {
+  if (!g || e.pointerId !== g.id) return;
+  g.dx = e.clientX - g.x; const dy = e.clientY - g.y;
+  if (!g.on) { if (Math.abs(g.dx) < 8 || Math.abs(g.dx) < Math.abs(dy)) return; g.on = true; g.c.setPointerCapture(e.pointerId); }
+  drag(g.c, g.dx, dy * .15);
+});
+function drag(c, dx, dy) {
+  c.style.transform = `translate(${dx}px,${dy}px) rotate(${dx * .045}deg)`;
+  const p = clamp(Math.abs(dx) / 120, 0, 1);
+  $('.stamp.y', c).style.opacity = dx > 0 ? p : 0; $('.stamp.n', c).style.opacity = dx < 0 ? p : 0;
+  const b = $('.card[data-k="1"]'); if (b) b.style.transform = `translateY(${9 - 9 * p}px) scale(${.95 + .05 * p})`;
+}
+const drop = e => {
+  if (!g || e.pointerId !== g.id) return;
+  const { c, dx, y, on, t } = g, v = dx / Math.max(1, e.timeStamp - t); g = null;
+  if (!on) { if (e.type === 'pointerup' && Math.hypot(dx, e.clientY - y) < 8 && e.timeStamp - t < 400) tryScene(); return; }
+  if (e.type === 'pointerup' && (Math.abs(dx) > 110 || Math.abs(v) > .5)) return dx > 0 ? fly(1, () => { drawDeck(); tryScene(); }) : skip();
+  c.classList.add('ease'); c.style.transform = ''; $$('.stamp', c).forEach(x => x.style.opacity = 0);
+  const b = $('.card[data-k="1"]'); if (b) { b.classList.add('ease'); b.style.transform = ''; }
+};
+document.addEventListener('pointerup', drop); document.addEventListener('pointercancel', drop);
+
+// ---------- Примерка ----------
+function openFit(s) { S.scene = s; S.ok = false; drawFit(); page('fit'); }
+function slotHTML(sl) {
+  const f = S.slots[sl.k] || (S.mode === 'face' && sl.k === 'place' && S.scene ? { src: S.scene.img, note: 'Сцена', scene: 1 } : null);
+  return `<button class="slot${sl.sq ? ' sq' : ''}${sl.need && !f ? ' need' : ''}${f && f.fresh ? ' drop' : ''}" data-a="slot" data-v="${sl.k}" aria-label="${f ? 'Изменить' : 'Добавить'}: ${sl.t}">
+    <span class="hole${f ? ' full' : ''}">${f ? (f.video ? `<img class="pic" src="${src(f.poster || 'hands')}" alt="">` : pic(f.src, '', f.fx || '')) : I('plus')}</span>
+    <span>${sl.t}${f ? `<small class="ok">${f.note || 'Подходит'}</small>` : sl.need ? '' : '<small>по желанию</small>'}</span></button>`;
+}
+const other = () => S.mode === 'face' ? S.who === 'other' : !!S.slots.other && S.mode === 'photo';
+function drawFit() {
+  const s = S.scene, m = S.mode === 'series' ? 'photo' : S.mode, has = SLOTS[m].some(x => x.need && S.slots[x.k]);
+  const text = !has && (S.wish || !s);
+  const needOk = other() && has && !S.ok;
+  const c = cost(), poor = S.bal < c;
+  const label = needOk ? 'Подтвердите согласие' : has || (text && S.wish) ? (poor ? `Не хватает ${c - S.bal}, пополнить` : `${m === 'video' ? 'Снять видео' : m === 'face' ? 'Заменить лицо' : 'Создать'} за <i class="lamp"></i>${c}`) : m === 'face' ? 'Добавить лицо' : 'Добавить фото';
+  const go = needOk ? '' : has || (text && S.wish) ? (poor ? 'topup' : 'create') : 'upload';
+  $('#p-fit').innerHTML = `
+    <div class="ptop"><button class="ib back desk0" data-a="back" aria-label="Назад">${I('left')}</button><h1 class="yes">${m === 'face' ? 'Замена лица' : m === 'video' ? 'Видео' : 'Примерка'}</h1>${eyeBtn()}</div>
+    <div class="scroll">
+      <div class="stage fitstage${has ? '' : ' sm'}">${s ? pic(s.img, 'full' + (m === 'video' ? ' move' : ''), FACE_Y[s.img] ? `object-position:50% ${FACE_Y[s.img]}%` : '') : CURTAIN()}<div class="cap" style="z-index:5"><h2 class="yes">${s ? s.t : 'Своя сцена'}</h2><button class="tiny" data-a="catalog">Сменить</button></div></div>
+      <h3>${m === 'face' ? 'Чьё лицо и куда' : m === 'video' ? 'С чего начнём' : 'Кто в кадре'}</h3>
+      <div class="slots">${SLOTS[m].map(slotHTML).join('')}</div>
+      ${has ? '' : `<h3>Или одно из прошлых</h3><div class="past">${PAST.map(([im, t]) => `<button data-a="quick" data-v="${im}">${pic(im)}${t}</button>`).join('')}</div>`}
+      ${m === 'face' ? `<h3 id="whoL">Чьё это лицо?</h3><div class="who" role="radiogroup" aria-labelledby="whoL"><label><input type="radio" name="who" value="me"${S.who === 'me' ? ' checked' : ''}>Моё</label><label><input type="radio" name="who" value="other"${S.who === 'other' ? ' checked' : ''}>Другого взрослого</label></div>` : ''}
+      ${other() ? `<label class="chk"><input type="checkbox" id="ok"${S.ok ? ' checked' : ''}><span>Человеку больше 18, и он согласен. Отправим ему ссылку, чтобы подтвердил.</span></label>` : ''}
+      ${m === 'video' ? `<h3>Движение камеры</h3><div class="chips">${['Наезд','Облёт','Отъезд','Без движения'].map(x => `<button class="chip" data-a="cam" data-v="${x}" aria-pressed="${S.cam === x}">${x}</button>`).join('')}</div>` : ''}
+      <h3>Пожелание</h3>
+      <button class="wish${S.wish ? ' has' : ''}" data-a="prompt">${I('pencil')}<span>${S.wish ? esc(S.wish) : 'Свет, ракурс, настроение. Можно пропустить'}</span></button>
+      <h3>Настройки</h3>
+      <div class="chips">${params().map(x => `<button class="chip" data-a="params">${x}</button>`).join('')}</div>
+      <div class="priv" style="margin-top:22px">${I('lock')}<span>Видите только вы. Исходники удалим через 24 часа. <button class="txt" style="min-height:0;padding:0" data-a="rules">Что можно загружать</button></span></div>
+    </div>
+    <div class="foot"><button class="btn main wide" data-a="${go}"${needOk ? ' disabled' : ''}>${label}</button>${has || text ? `<small>${needOk ? 'Отметьте галочку выше' : 'Не получится — кредиты вернём'}</small>` : `<small>Или <button class="txt" style="min-height:0;padding:0" data-a="prompt">опишите словами</button>, без фото</small>`}</div>`;
+  Object.values(S.slots).forEach(f => f && (f.fresh = 0));
+}
+const params = () => S.mode === 'video' ? [`${S.dur} секунд`, 'Вертикально', S.sound ? 'Со звуком' : 'Без звука'] : S.mode === 'face' ? ['Бережно', 'Свет как в кадре'] : [`${S.n} ${plural(S.n, 'вариант', 'варианта', 'вариантов')}`, `Формат ${S.ratio}`, 'Модель: авто'];
+
+// ---------- Генерация ----------
+function create() {
+  if (S.bal < cost()) return sheetTop(true);
+  S.bal -= cost(); drawNav();
+  const ser = S.mode === 'series';
+  S.job = { mode: S.mode, t: ser ? (S.poster || list()[0]).t : S.scene ? S.scene.t : 'Своя сцена', img: ser ? PLOT[0][0] : S.scene ? S.scene.img.replace('swap-was', 'swap-now') : 'silhouette', before: S.mode === 'face' && S.scene?.img === 'swap-was' ? 'swap-was' : (S.slots.me || {}).src, p: 0, s: S.mode === 'photo' ? 40 : S.mode === 'face' ? 50 : 120 };
+  S.vi = 1; S.shot = null; drawShow(); page('show');
+  if (!S.frozen) run();
+}
+let runT;
+function run() {
+  clearInterval(runT);
+  runT = setInterval(() => {
+    const j = S.job; if (!j) return clearInterval(runT);
+    j.p = Math.min(100, j.p + 1.7); progress();
+    if (j.p >= 100) { clearInterval(runT); done(); }
+  }, 100);
+}
+const left = j => j.s * (1 - j.p / 100);
+const leftT = j => left(j) > 60 ? `${Math.ceil(left(j) / 60)} мин` : `${Math.max(1, Math.round(left(j)))} с`;
+function progress() {
+  const j = S.job; if (!j) return;
+  const b = $('#wp'); if (b) { b.style.transform = `scaleX(${j.p / 100})`; $('#wl').textContent = `Занавес через ${leftT(j)}`; }
+  const s = $('#pill small'); if (s) s.textContent = `Занавес через ${leftT(j)}`;
+}
+function done() {
+  const j = S.job; if (!j) return;
+  S.job = null;
+  const w = work(j.img, j.mode, j.t, { day: 'Сегодня', before: j.before, dur: j.mode === 'video' ? (S.dur === 10 ? '0:10' : '0:05') : j.mode === 'series' ? '0:32' : null });
+  S.works.unshift(w); S.shot = w; S.vi = 1;
+  if (S.page === 'show') { drawShow(true); } else { S.fresh = w; drawPill(); }
+  if (S.tab === 'works') drawWorks();
+}
+function drawPill() {
+  const p = $('#pill'), j = S.job, w = S.fresh, on = S.page !== 'show' && (j || w);
+  const show = !!on && (S.page === null || desk.matches);
+  p.classList.toggle('on', show); $('#app').classList.toggle('busy', show);
+  if (j) p.innerHTML = `<i class="mini">${CURTAIN()}</i><span><b>${esc(j.t)}</b><small>Занавес через ${leftT(j)}</small></span>${I('right')}`;
+  else if (w) p.innerHTML = `<i class="mini">${pic(w.img)}</i><span><b>${esc(w.t)}</b><small>Готово, занавес открыт</small></span>${I('right')}`;
+}
+const VAR = { 1:'v1', 2:'v2', 3:'v3', 4:'v4' };
+let cmpOn = false, playT = null, playP = 0;
+function drawShow(open = false, keep = false) {
+  const j = S.job, w = S.shot, el = $('#p-show'); cmpOn = keep && cmpOn; stopPlay();
+  if (j) {
+    el.innerHTML = `
+      <div class="ptop"><button class="ib back" data-a="back" aria-label="Свернуть">${I('down')}</button><h1 class="yes">${esc(j.t)}</h1>${eyeBtn()}</div>
+      <div class="stage showstage">${CURTAIN('sway')}<div class="spot"></div></div>
+      <div class="waitbox"><h2 class="yes" id="wl">Занавес через ${leftT(j)}</h2><p>${j.mode === 'series' ? 'Снимаем сцены по очереди' : 'Можно свернуть: позовём, когда будет готово'}</p><div class="bar"><i id="wp" style="transform:scaleX(${j.p / 100})"></i></div>
+      <div class="row wrow"><button class="btn soft" data-a="back">Свернуть</button><button class="btn soft" data-a="notify">Позвать в Telegram</button></div></div>`;
+    return;
+  }
+  if (!w) return;
+  const moving = w.mode === 'video' || w.mode === 'series', sv = w.fav;
+  const img = w.mode === 'photo' ? pic(w.img, 'full ' + VAR[S.vi]) : pic(w.img, 'full');
+  el.innerHTML = `
+    <div class="ptop"><button class="ib back" data-a="back" aria-label="Назад">${I('left')}</button><h1 class="yes">${esc(w.t)}</h1>${eyeBtn()}</div>
+    <div class="stage showstage" id="showstage">${img}${moving ? `<div class="shade"></div>${w.mode === 'series' ? '<p class="subt" id="subt"></p>' : ''}<div class="tl"><button class="pp" data-a="play" aria-label="Играть">${I('play')}</button><div class="seg">${Array.from({ length: w.mode === 'series' ? 4 : 1 }, () => '<i><b></b></i>').join('')}</div><time id="tm">${w.dur || '0:05'}</time></div>` : '<span class="ai">Создано ИИ</span>'}
+      ${w.before && !moving ? `<button class="tiny cmpb" data-a="cmp">Было и стало</button>` : ''}
+      ${sv && !w.before ? `<span class="kissmark">${I('lips')}</span>` : ''}
+      ${open ? CURTAIN() : ''}</div>
+    <div class="resbox">
+      ${w.mode === 'photo' ? `<div class="vars" role="group" aria-label="Варианты">${[1, 2, 3, 4].map(n => `<button data-a="var" data-v="${n}" aria-pressed="${S.vi === n}" aria-label="Вариант ${n}">${pic(w.img, VAR[n])}</button>`).join('')}</div>` : ''}
+      <div class="ops">${(w.mode === 'series' ? [['seriesEdit','pencil','Сцены'],['seriesNext','plus','Новая серия'],['again','again','Переснять'],['share','share','Поделиться']] : w.mode === 'video' ? [['longer','film','Продлить'],['toFace','face','Лицо'],['again','again','Ещё раз'],['share','share','Поделиться']] : [['toVideo','film','Оживить'],['toFace','face','Лицо'],['again','again','Ещё раз'],['share','share','Поделиться']]).map(([a, i, t]) => `<button data-a="${a}">${I(i)}<span>${t}</span></button>`).join('')}</div>
+      <div class="dl"><button class="btn main" data-a="download">${I('load')}Скачать</button><button class="round${sv ? ' on' : ''}" data-a="fav" aria-pressed="${!!sv}" aria-label="В избранное">${I('lips')}</button></div>
+    </div>`;
+  if (w.mode === 'series') subtitle(0);
+  if (open) { const c = $('.curtain', el); c.classList.add('shut'); requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { c.classList.remove('shut'); c.classList.add('open'); setTimeout(() => c.remove(), 1500); if (moving) setTimeout(startPlay, 900); }, 180))); }
+}
+function compare(x = 50) {
+  const w = S.shot, st = $('#showstage'); $('.cmpb', st)?.remove(); $('.ai', st)?.remove();
+  st.insertAdjacentHTML('beforeend', `<div class="cmp">${`<img class="b pic" src="${src(w.before)}" alt="" style="clip-path:inset(0 ${100 - x}% 0 0)">`}<div class="ln" style="left:${x}%"></div><span class="l">Было</span><span class="r">Стало</span></div><button class="tiny cmpb" data-a="cmpoff">Готово</button>`);
+  const c = $('.cmp', st); const mv = e => { const r = c.getBoundingClientRect(), p = clamp((e.clientX - r.left) / r.width * 100, 4, 96); $('.b', c).style.clipPath = `inset(0 ${100 - p}% 0 0)`; $('.ln', c).style.left = p + '%'; };
+  c.onpointerdown = e => { c.setPointerCapture(e.pointerId); mv(e); c.onpointermove = mv; }; c.onpointerup = c.onpointercancel = () => c.onpointermove = null;
+}
+// Плеер: картинка плавно наезжает, полоски заполняются.
+const SUBS = ['Третий столик снова занят', 'Записка была под бокалом', 'За поворотом — никого', 'И ключ, которого быть не должно'];
+function subtitle(i) { const s = $('#subt'); if (s) s.textContent = SUBS[i] || ''; }
+function stopPlay() { clearInterval(playT); playT = null; const b = $('.pp'); if (b) b.innerHTML = I('play'); $('#showstage .full')?.classList.remove('move'); }
+function startPlay() {
+  if (!$('.tl') || playT) return;
+  $('.pp').innerHTML = I('pause'); $('#showstage .full').classList.add('move');
+  playT = setInterval(() => { playP += 1; if (playP >= 100) { playP = 0; stopPlay(); } paint(); }, 90);
+}
+function paint() {
+  const seg = $$('.tl .seg b'), n = seg.length; if (!n) return;
+  seg.forEach((b, i) => b.style.transform = `scaleX(${clamp(playP / 100 * n - i, 0, 1)})`);
+  if (n > 1) { const i = Math.min(n - 1, Math.floor(playP / 100 * n)), f = $('#showstage .full'); if (f.dataset.i !== String(i)) { f.dataset.i = i; f.src = src(PLOT[i][0]); subtitle(i); } }
+  const tot = n > 1 ? 32 : (S.shot.dur === '0:10' ? 10 : 5); $('#tm').textContent = '0:' + String(Math.round(tot * playP / 100)).padStart(2, '0');
+}
+
+// ---------- Сериал ----------
+function openSeries(s) { S.poster = s || null; S.idea = s ? 'Кто каждую ночь занимает третий столик в «Диване»' : S.idea; S.board = null; S.edit = -1; drawSeries(); page('series'); }
+function drawSeries() {
+  const b = S.board;
+  $('#p-series').innerHTML = `
+    <div class="ptop"><button class="ib back" data-a="back" aria-label="Назад">${I('left')}</button><h1 class="yes">${S.ep ? 'Серия ' + S.ep : 'Новая серия'}</h1>${eyeBtn()}</div>
+    <div class="scroll">
+      <h3 style="margin-top:4px">Кто играет</h3>
+      <div class="cast">${HEROES.map(([im, n]) => `<button data-a="hero" data-v="${n}" aria-pressed="${S.heroes.includes(n)}"><span class="o">${pic(im)}</span>@${n}</button>`).join('')}<button data-a="heroAdd"><span class="o">${I('plus')}</span>Новый</button></div>
+      <h3>О чём серия</h3>
+      <textarea id="idea" rows="2" placeholder="Одна фраза: кто, где и что случилось">${esc(S.idea)}</textarea>
+      ${b ? `<h3>${b.length} ${plural(b.length, 'сцена', 'сцены', 'сцен')}, около ${b.length * 8} секунд</h3><div class="board">${b.map((x, i) => `<div class="sc">${pic(x[0])}<div><b>Сцена ${i + 1}</b><p>${esc(x[1])}</p></div><button class="ib" data-a="scEdit" data-v="${i}" aria-label="Править сцену ${i + 1}">${I(S.edit === i ? 'check' : 'pencil')}</button>${S.edit === i ? `<textarea id="sced" rows="2">${esc(x[1])}</textarea><div class="row" style="grid-column:1/-1"><button class="chip" style="justify-content:center;background:var(--fold2)" data-a="scShot" data-v="${i}">${I('again')}Другой кадр</button><button class="chip" style="justify-content:center;background:var(--fold2)" data-a="scDel" data-v="${i}">${I('trash')}Убрать</button></div>` : ''}</div>`).join('')}</div>
+        ${b.length < 6 ? `<button class="btn line wide" style="margin-top:10px" data-a="scAdd">${I('plus')}Добавить сцену</button>` : ''}
+        <h3 id="snd">Голос</h3><div class="chips">${['Низкий, вкрадчивый','Звонкий','Мой голос','Без голоса'].map(x => `<button class="chip" data-a="voice" data-v="${x}" aria-pressed="${S.voice === x}">${x}</button>`).join('')}</div>
+        <h3>Музыка</h3><div class="chips">${['Ночной джаз','Танго','Шансон','Тишина'].map(x => `<button class="chip" data-a="music" data-v="${x}" aria-pressed="${S.music === x}">${x}</button>`).join('')}</div>` : `<h3>Или готовая</h3><div class="ideas">${IDEAS.map(x => `<button class="wish has" data-a="idea">${x}</button>`).join('')}</div><div class="priv" style="margin-top:20px">${I('user')}<span>Герои не меняются от серии к серии. Для настоящего человека понадобится его согласие.</span></div>`}
+    </div>
+    <div class="foot"><button class="btn main wide" data-a="${b ? 'create' : 'split'}">${b ? `Снять серию за <i class="lamp"></i>${cost()}` : 'Разложить на сцены'}</button><small>${b ? 'Одну сцену потом можно переснять за 10' : 'Это бесплатно, сцены можно поправить'}</small></div>`;
+}
+
+// ---------- Нижний лист ----------
+const sh = $('#sheet');
+function sheet(title, body, foot = '', { tall = false } = {}) {
+  $('#grab').innerHTML = `<div class="shead"><h2 class="yes">${title}</h2><button class="ib" data-a="closeSheet" aria-label="Закрыть">${I('x')}</button></div>`;
+  $('#sbody').innerHTML = body; $('#sfoot').innerHTML = foot; sh.classList.toggle('tall', tall);
+  if (!sh.classList.contains('on')) { $('#sbody').scrollTop = 0; sh.style.transform = ''; sh.classList.add('on'); $('#scrim').classList.add('on'); $('#app').inert = true; sh.focus({ preventScroll: true }); }
+}
+function closeSheet() { sh.style.transform = ''; sh.classList.remove('on', 'drag'); $('#scrim').classList.remove('on'); $('#app').inert = false; }
+let sg = null;
+$('#grab').addEventListener('pointerdown', e => { if (e.target.closest('button') || desk.matches) return; sg = { y: e.clientY, t: e.timeStamp, dy: 0 }; e.currentTarget.setPointerCapture(e.pointerId); sh.classList.add('drag'); });
+$('#grab').addEventListener('pointermove', e => { if (!sg) return; sg.dy = e.clientY - sg.y; const y = sg.dy > 0 ? sg.dy : sg.dy * .12; sh.style.transform = `translateY(${y}px)`; $('#scrim').style.opacity = clamp(1 - y / sh.offsetHeight, 0, 1); });
+['pointerup', 'pointercancel'].forEach(n => $('#grab').addEventListener(n, e => { if (!sg) return; const { dy, y, t } = sg; sg = null; sh.classList.remove('drag'); $('#scrim').style.opacity = ''; if (dy > sh.offsetHeight * .35 || dy / Math.max(1, e.timeStamp - t) > .5) closeSheet(); else sh.style.transform = ''; }));
+
+// ----- Загрузка -----
+let uid = 1;
+function openUpload(ctx, want) { S.up = { items: [], ctx, want, step: 'pick', cur: 0 }; drawUpload(); }
+const roles = () => S.mode === 'series' || !SLOTS[S.mode] ? SLOTS.photo : SLOTS[S.mode];
+function freeRole(kind) {
+  const r = roles(), used = S.up.items.map(x => x.role);
+  if (kind === 'video') return r[r.length - 1].k;
+  const first = S.up.want && !used.includes(S.up.want) ? S.up.want : null;
+  return first || (r.find(x => !used.includes(x.k) && !S.slots[x.k]) || r.find(x => !used.includes(x.k)) || r[0]).k;
+}
+function addItem(o) {
+  const it = { id: uid++, kind: 'photo', p: 0, note: 'Лицо видно', fx: '', z: 1, ox: 0, oy: 0, rot: 0, fresh: 1, ...o };
+  it.role = o.role || freeRole(it.kind); S.up.items.push(it);
+  if (!S.frozen && it.p < 100) { const t = setInterval(() => { it.p = Math.min(100, it.p + 12); if (it.p >= 100) { clearInterval(t); } paintItem(it); }, 90); }
+  return it;
+}
+function paintItem(it) {
+  const el = $(`.it[data-id="${it.id}"]`); if (!el) return;
+  const pc = $('.pc', el); if (it.p >= 100) { el.classList.remove('load'); if (pc) pc.remove(); } else if (pc) pc.textContent = it.p + '%';
+  $('#sfoot .btn')?.replaceWith(Object.assign(document.createElement('template'), { innerHTML: upFoot() }).content.firstElementChild);
+}
+async function addFiles(files) {
+  const ok = [...files].filter(f => /^(image|video)\//.test(f.type));
+  if (!ok.length) return toast('Подойдут фото и видео');
+  if (!sh.classList.contains('on') || !$('#sbody .src')) openUpload('fit');
+  for (const f of ok.slice(0, 6)) {
+    const url = URL.createObjectURL(f), video = f.type.startsWith('video');
+    const it = addItem({ src: url, kind: video ? 'video' : 'photo', note: video ? 'Проверяем длину' : 'Проверяем' });
+    drawUpload();
+    if (video) checkVideo(it); else checkPhoto(it);
+  }
+}
+function checkPhoto(it) {
+  const im = new Image();
+  im.onload = () => {
+    let lum = 128;
+    try { const c = document.createElement('canvas'); c.width = c.height = 24; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 24, 24); const d = x.getImageData(0, 0, 24, 24).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; lum = s / 576; } catch (e) {}
+    if (im.naturalWidth < 480) it.note = 'Маленькое, улучшим сами';
+    else if (lum < 62) { it.note = 'Темновато'; it.warn = 'dark'; }
+    else it.note = 'Подходит';
+    drawUpload();
+  };
+  im.onerror = () => { it.note = 'Не открылось'; drawUpload(); };
+  im.src = it.src;
+}
+function checkVideo(it) {
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = it.src;
+  v.onloadedmetadata = async () => {
+    it.len = v.duration || 8; it.frames = []; it.a = 0; it.b = Math.min(10, it.len);
+    for (let i = 0; i < 7; i++) {
+      await new Promise(r => { v.onseeked = r; v.currentTime = it.len * (i + .5) / 7; setTimeout(r, 900); });
+      try { const c = document.createElement('canvas'); c.height = 128; c.width = Math.round(128 * v.videoWidth / v.videoHeight) || 96; c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); it.frames.push(c.toDataURL('image/jpeg', .7)); } catch (e) {}
+    }
+    it.poster = it.frames[0]; it.note = S.mode === 'photo' ? 'Возьмём кадр' : it.len > 10 ? 'Длиннее 10 секунд' : 'Подходит'; if (it.len > 10 && S.mode !== 'photo') it.warn = 'long';
+    drawUpload();
+  };
+  v.onerror = () => { it.note = 'Не открылось'; drawUpload(); };
+}
+const itemImg = it => it.kind === 'video' ? (it.poster ? pic(it.poster) : it.src.startsWith('blob') ? `<video class="pic" src="${it.src}" muted playsinline></video>` : pic(it.src)) : pic(it.src, '', fx(it));
+const fx = it => [it.fx, it.z !== 1 || it.ox || it.oy || it.rot ? `transform:translate(${it.ox * .3}px,${it.oy * .3}px) scale(${it.z}) rotate(${it.rot}deg)` : ''].filter(Boolean).join(';');
+const upFoot = () => { const n = S.up.items.length, wait = S.up.items.some(x => x.p < 100); return n ? `<button class="btn main wide" data-a="place">${wait ? 'Готово, догрузим сами' : `Поставить ${n} ${plural(n, 'файл', 'файла', 'файлов')}`}</button>` : ''; };
+function drawUpload() {
+  const U = S.up, it = U.items.find(x => x.id === U.cur);
+  if (U.step === 'adjust' && it) return drawAdjust(it);
+  if (U.step === 'trim' && it) return drawTrim(it);
+  const n = U.items.length;
+  const srcs = (c = '') => `<div class="src ${c}"><button class="${c ? '' : 'big'}" data-a="gallery">${I('image')}${n ? 'Ещё' : 'Галерея'}</button><button data-a="cam">${I('camera')}Камера</button><button data-a="paste">${I('clip')}Вставить</button></div>`;
+  sheet(n ? 'Ваши файлы' : S.mode === 'video' ? 'Добавьте фото или видео' : 'Добавьте фото', `
+    ${n ? `<ul class="tray">${U.items.map(x => { const r = roles().find(y => y.k === x.role); return `<li class="it${r && r.sq ? ' sq' : ''}${x.p < 100 ? ' load' : ''}${x.fresh ? ' new' : ''}" data-id="${x.id}"><button class="it-p" data-a="${x.kind === 'video' ? 'trim' : 'adjust'}" data-v="${x.id}" aria-label="Подправить">${itemImg(x)}${x.p < 100 ? `<span class="pc">${x.p}%</span>` : ''}</button><button class="it-x" data-a="rm" data-v="${x.id}" aria-label="Убрать"><span>${I('x')}</span></button><button class="role" data-a="role" data-v="${x.id}" aria-label="Куда поставить: ${r ? r.t : ''}">${r ? r.t : ''}${I('down')}</button>${x.warn === 'dark' ? `<span class="nt">Темновато</span><button class="fix" data-a="light" data-v="${x.id}">Осветлить</button>` : x.warn === 'small' ? `<span class="nt">Лицо далеко</span><button class="fix" data-a="closer" data-v="${x.id}">Приблизить</button>` : x.warn === 'long' ? `<span class="nt">${x.note}</span><button class="fix" data-a="trim" data-v="${x.id}">Выбрать кусок</button>` : `<span class="nt">${x.note}</span>`}</li>`; }).join('')}</ul>${srcs('small')}` : `<p class="sub">${desk.matches ? "Перетащите сюда или выберите" : "Можно сразу несколько, разложим сами"}</p>${srcs()}`}
+    <h3>Уже загружали</h3>
+    <div class="past">${PAST.map(([im, t]) => `<button data-a="past" data-v="${im}">${pic(im)}${t}</button>`).join('')}</div>
+    <div class="priv">${I('lock')}<span>Видите только вы. Исходники и геометки удалим через 24 часа.</span></div>`, upFoot());
+  U.items.forEach(x => x.fresh = 0);
+}
+function drawAdjust(it) {
+  sheet('Подправить', `<p class="sub">Двигайте пальцем, чтобы лицо было в овале</p>
+    <div class="adj" id="adj">${pic(it.src, '', `${it.fx};transform:translate(${it.ox}px,${it.oy}px) scale(${it.z}) rotate(${it.rot}deg)`)}</div>
+    <div class="zoom"><label for="zr">Крупнее</label><input type="range" id="zr" min="1" max="3" step=".02" value="${it.z}"></div>
+    <div class="tools"><button data-a="aLight" aria-pressed="${!!it.fx}">${I('sun')}Осветлить</button><button data-a="aTurn">${I('turn')}Повернуть</button><button data-a="gallery">${I('image')}Заменить</button><button data-a="rm" data-v="${it.id}">${I('trash')}Убрать</button></div>`, `<button class="btn main wide" data-a="upBack">Готово</button>`);
+  const box = $('#adj'), im = $('img', box), pts = new Map(); let d0 = 0, z0 = 1;
+  const put = () => im.style.transform = `translate(${it.ox}px,${it.oy}px) scale(${it.z}) rotate(${it.rot}deg)`;
+  box.onpointerdown = e => { box.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); im.style.transition = 'none'; z0 = it.z; if (pts.size === 2) { const [a, b] = [...pts.values()]; d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); } };
+  box.onpointermove = e => { const p = pts.get(e.pointerId); if (!p) return; if (pts.size === 1) { it.ox += e.clientX - p[0]; it.oy += e.clientY - p[1]; } pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2 && d0) { const [a, b] = [...pts.values()]; it.z = clamp(z0 * Math.hypot(a[0] - b[0], a[1] - b[1]) / d0, 1, 3); $('#zr').value = it.z; } put(); };
+  box.onpointerup = box.onpointercancel = e => { pts.delete(e.pointerId); d0 = 0; im.style.transition = ''; };
+  box.onwheel = e => { e.preventDefault(); it.z = clamp(it.z - e.deltaY * .002, 1, 3); $('#zr').value = it.z; put(); };
+  $('#zr').oninput = e => { it.z = +e.target.value; put(); };
+}
+const mmss = s => `0:${String(Math.round(s)).padStart(2, '0')}`;
+function drawTrim(it) {
+  it.len = it.len || 24; it.a = it.a ?? 4; it.b = it.b ?? 14;
+  const fr = it.frames && it.frames.length ? it.frames.map(f => `<img src="${f}" alt="">`).join('') : Array.from({ length: 7 }, (_, i) => `<img class="pic" src="${src(it.src)}" alt="" style="object-position:${12 + i * 13}% 50%">`).join('');
+  sheet('Выберите кусок', `<p class="sub">До 10 секунд. Тяните за края или двигайте рамку</p>
+    <div class="tv">${it.src.startsWith('blob') ? `<video class="pic" src="${it.src}#t=${it.a}" muted playsinline autoplay loop></video>` : pic(it.src, 'move')}</div>
+    <div class="reel" id="reel"><div class="fr">${fr}</div><div class="win" id="win"><i class="hl"></i><i class="hr"></i></div></div>
+    <p class="trimt" id="trimt"></p>`, `<button class="btn main wide" data-a="trimOk">Взять этот кусок</button>`);
+  const reel = $('#reel'), win = $('#win');
+  const put = () => { win.style.left = it.a / it.len * 100 + '%'; win.style.width = (it.b - it.a) / it.len * 100 + '%'; $('#trimt').textContent = `С ${mmss(it.a)} до ${mmss(it.b)}, ${Math.round(it.b - it.a)} ${plural(Math.round(it.b - it.a), 'секунда', 'секунды', 'секунд')}`; };
+  put(); let m = null;
+  reel.onpointerdown = e => { m = { x: e.clientX, a: it.a, b: it.b, k: e.target.classList.contains('hl') ? 'l' : e.target.classList.contains('hr') ? 'r' : 'm' }; reel.setPointerCapture(e.pointerId); };
+  reel.onpointermove = e => { if (!m) return; const d = (e.clientX - m.x) / reel.offsetWidth * it.len;
+    if (m.k === 'l') it.a = clamp(m.a + d, Math.max(0, it.b - 10), it.b - 2); else if (m.k === 'r') it.b = clamp(m.b + d, it.a + 2, Math.min(it.len, it.a + 10)); else { const w = m.b - m.a; it.a = clamp(m.a + d, 0, it.len - w); it.b = it.a + w; }
+    put(); const v = $('.tv video'); if (v) { v.currentTime = m.k === 'r' ? it.b : it.a; } };
+  reel.onpointerup = reel.onpointercancel = () => m = null;
+}
+function placeItems() {
+  const U = S.up;
+  for (const it of U.items) S.slots[it.role] = { src: it.src, video: it.kind === 'video', poster: it.poster || (it.src.startsWith('blob') ? null : it.src), note: it.p < 100 ? 'Загружается' : it.kind === 'video' && S.mode === 'photo' ? 'Кадр из видео' : it.kind === 'video' ? mmss(it.b - it.a || 8) : 'Подходит', fx: fx(it), fresh: 1 };
+  closeSheet();
+  if (U.ctx === 'me') return toast('Образ сохранён');
+  if (S.page !== 'fit' || U.ctx === 'start') { if (U.ctx === 'start') { if (!S.scene) S.scene = SC[S.mode === 'series' ? 'photo' : S.mode].find(x => !x.own); drawFit(); page('fit'); return; } }
+  drawFit();
+}
+
+// ----- Остальные листы -----
+function sheetPrompt() {
+  sheet(S.scene ? 'Пожелание' : 'Опишите сцену', `
+    <textarea id="wish" rows="4" placeholder="Например: @я у окна ночного поезда, неон на стекле, взгляд в камеру">${esc(S.wish)}</textarea>
+    <h3>Кого позвать</h3><div class="chips">${HEROES.map(([, n]) => `<button class="chip" data-a="at" data-v="@${n}">@${n}</button>`).join('')}</div>
+    <h3>Добавить настроение</h3><div class="chips">${['тёплый свет','крупный план','дым','дождь за окном','чёрно-белое','бархат'].map(x => `<button class="chip" data-a="at" data-v="${x}">${x}</button>`).join('')}</div>`, `<button class="btn main wide" data-a="wishOk">Готово</button>`);
+  setTimeout(() => $('#wish')?.focus(), 60);
+}
+function sheetParams() {
+  const ch = (a, arr, cur) => `<div class="chips" style="margin:12px 0 0;padding:2px 0;flex-wrap:wrap">${arr.map(x => `<button class="chip" data-a="${a}" data-v="${x}" aria-pressed="${String(cur) === String(x)}">${x}</button>`).join('')}</div>`;
+  sheet('Настройки', S.mode === 'video' ? `<h3 style="margin-top:4px">Сколько секунд</h3>${ch('pDur', [5, 10], S.dur)}<h3>Формат</h3>${ch('pRatio', ['9:16', '4:5', '1:1', '16:9'], S.ratio)}<button class="opt" style="margin-top:14px" data-a="pSound" role="switch" aria-checked="${S.sound}">${I('note')}<div>Звук и шумы</div><span class="sw"></span></button>`
+    : S.mode === 'face' ? `<button class="opt" role="switch" aria-checked="true" data-a="flip"><div>Сохранить мимику кадра</div><span class="sw"></span></button><button class="opt" role="switch" aria-checked="true" data-a="flip"><div>Подогнать свет</div><span class="sw"></span></button><button class="opt" role="switch" aria-checked="false" data-a="flip"><div>Заменить и причёску</div><span class="sw"></span></button>`
+    : `<h3 style="margin-top:4px">Сколько вариантов</h3>${ch('pN', [1, 2, 3, 4], S.n)}<h3>Формат</h3>${ch('pRatio', ['9:16', '4:5', '1:1', '16:9'], S.ratio)}<h3>Модель</h3>${ch('pModel', ['Авто', 'Быстрая', 'Точная'], S.model || 'Авто')}`,
+    `<button class="btn main wide" data-a="paramsOk">Готово, <i class="lamp"></i>${cost()}</button>`);
+}
+function sheetCatalog(cat = 'Все', q = '') {
+  const l = list(), cats = ['Все', ...new Set(l.map(x => x.cat).filter(Boolean))].slice(0, 7);
+  const hit = l.map((s, i) => [s, i]).filter(([s]) => (cat === 'Все' || s.cat === cat) && (!q || (s.t + ' ' + (s.d || '')).toLowerCase().includes(q.toLowerCase())));
+  sheet('Все сцены', `<div class="find">${I('search')}<input class="inp" id="q" type="search" enterkeyhint="search" placeholder="Найти сцену" value="${esc(q)}" aria-label="Найти сцену"></div>
+    <div class="chips" style="margin-top:12px">${cats.map(c => `<button class="chip" data-a="cat" data-v="${c}" aria-pressed="${c === cat}">${c}</button>`).join('')}</div>
+    ${hit.length ? `<div class="cat">${hit.map(([s, i]) => tile(s, i, 'catPick')).join('')}</div>` : `<div class="empty"><h2 class="yes">Такой сцены нет</h2><p>Опишите её словами, поставим сами</p><button class="btn main" data-a="own">Описать сцену</button></div>`}`, '', { tall: true });
+  sheetCatalog.cat = cat;
+  $('#q').oninput = e => { clearTimeout(sheetCatalog.t); const v = e.target.value; sheetCatalog.t = setTimeout(() => { sheetCatalog(cat, v); const f = $('#q'); f.focus(); f.setSelectionRange(v.length, v.length); }, 180); };
+}
+function sheetRules() {
+  const li = (c, t) => `<li class="${c ? '' : 'no'}">${I(c ? 'check' : 'x')}<span>${t}</span></li>`;
+  sheet('Что можно загружать', `<ul class="rules">${li(1, 'Своё фото или видео')}${li(1, 'Взрослого человека, который согласился')}${li(1, 'Картины, предметы, животных')}${li(0, 'Людей младше 18 лет, даже со спины')}${li(0, 'Чужие лица без согласия')}${li(0, 'Известных людей')}</ul><div class="priv">${I('lock')}<span>Каждое фото проверяем до генерации. На результате стоит метка «Создано ИИ».</span></div>`, `<button class="btn main wide" data-a="closeSheet">Понятно</button>`);
+}
+const PACKS = [['100','99 ₽','на первые пробы'],['500','399 ₽','около 40 вечеров с фото'],['1500','990 ₽','для сериалов и видео']];
+let packI = 1;
+function sheetTop(low) {
+  sheet(low ? 'Кредиты закончились' : 'Пополнить', `<p class="sub">${low ? `Нужно ${cost()}, на счету ${S.bal}. Всё, что вы собрали, сохранится` : `Сейчас ${S.bal}. Кредиты не сгорают`}</p>
+    ${PACKS.map(([n, p, d], i) => `<button class="pack" data-a="pack" data-v="${i}" aria-pressed="${packI === i}"><div><b><i class="lamp"></i>${n}</b><small>${d}</small></div><strong>${p}</strong></button>`).join('')}
+    <div class="priv">${I('card')}<span>В выписке будет «KDR SERVICE». Без подписки и автосписаний.</span></div>`, `<div class="row"><button class="btn main" data-a="pay">СБП</button><button class="btn soft" data-a="pay">Карта</button></div>`);
+}
+function sheetSign() {
+  sheet('Сохранить работы', `<p class="sub">Чтобы они остались при вас и на другом телефоне</p><button class="btn main wide" data-a="signed">${I('send')}Через Telegram</button><button class="btn soft wide" style="margin-top:10px" data-a="signed">${I('mail')}По почте, без пароля</button><div class="priv">${I('lock')}<span>Имя и номер телефона не спрашиваем. Удалить всё можно одной кнопкой.</span></div>`, `<button class="txt wide" data-a="closeSheet">Пока без входа</button>`);
+}
+function sheetPin() {
+  sheet('Скрытое', `<p class="sub" style="text-align:center">Введите PIN</p><div class="pin">${[0, 1, 2, 3].map(i => `<i class="${S.pin.length > i ? 'on' : ''}"></i>`).join('')}</div><div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-a="pin" data-v="${n}">${n}</button>`).join('')}<button class="e" data-a="closeSheet">Отмена</button><button data-a="pin" data-v="0">0</button><button class="e" data-a="pinDel">Стереть</button></div>`);
+}
+function sheetIcon() {
+  const ic = { 'Заметки': ['#F6D365', '#5b4a00', 'З'], 'Погода': ['#6EA8E5', '#fff', 'П'], 'Kadro': ['#B32445', 'var(--powder)', 'K'] };
+  sheet('На экран «Домой»', `<p class="sub">Откроется как приложение. Значок и подпись выберите сами</p><div class="icons">${Object.entries(ic).map(([t, [b, c, l]]) => `<button data-a="icon" data-v="${t}" aria-pressed="${S.opts.icon === t}"><i style="background:${b};color:${c}">${l}</i>${t}</button>`).join('')}</div><div class="priv">${I('home')}<span>В меню браузера нажмите «Поделиться», потом «На экран „Домой“».</span></div>`, `<button class="btn main wide" data-a="iconOk">Готово</button>`);
+}
+
+// ---------- Мои работы ----------
+function drawWorks() {
+  const F = [['all','Все'],['photo','Фото'],['video','Видео'],['face','Лицо'],['series','Сериалы'],['fav','Избранное']];
+  const l = S.works.map((w, i) => [w, i]).filter(([w]) => S.wf === 'all' || (S.wf === 'fav' ? w.fav : w.mode === S.wf));
+  const days = [...new Set(l.map(([w]) => w.day))];
+  $('#t-works').innerHTML = `<div class="pad${S.sel ? ' sel' : ''}"><h1 class="yes">${S.sel ? `Выбрано ${S.sel.size}` : 'Мои работы'}</h1>
+    <div class="chips">${F.map(([k, t]) => `<button class="chip" data-a="wf" data-v="${k}" aria-pressed="${S.wf === k}">${t}</button>`).join('')}</div>
+    <button class="hid" data-a="hidden">${I('lock')}<span>Скрытое</span><small>по PIN-коду</small></button>
+    ${l.length ? days.map(d => `<h3>${d}</h3><div class="grid">${l.filter(([w]) => w.day === d).map(([w, i]) => `<button class="w${S.sel && S.sel.has(i) ? ' picked' : ''}" data-a="work" data-v="${i}" aria-label="${esc(w.t)}">${w.q ? `${CURTAIN('sway')}<span class="msg"><b>${esc(w.t)}</b><small>Готово на ${w.q}%</small></span>` : w.bad ? `<span class="msg"><b>Не получилось</b><small>Лица не видно. Кредиты вернули</small></span>` : `${pic(w.img)}${w.dur ? `<span class="b">${I('play')}${w.dur}</span>` : ''}${w.fav ? `<span class="k">${I('lips')}</span>` : ''}<span class="tick">${I('check')}</span>`}</button>`).join('')}</div>`).join('') : `<div class="empty"><h2 class="yes">Здесь пока темно</h2><p>Выберите сцену, и зажжём свет</p><button class="btn main" data-a="tab" data-v="scenes">К сценам</button></div>`}
+    <div class="selbar"><button data-a="selLoad">${I('load')}Скачать</button><button data-a="selHide">${I('lock')}Скрыть</button><button data-a="selDel">${I('trash')}Удалить</button><button data-a="selEnd">${I('x')}Отмена</button></div></div>`;
+}
+function endSelect() { S.sel = null; }
+let hold;
+document.addEventListener('pointerdown', e => { const w = e.target.closest('.w'); if (!w || S.sel) return; hold = setTimeout(() => { hold = 'done'; S.sel = new Set([+w.dataset.v]); drawWorks(); navigator.vibrate?.(12); }, 480); });
+['pointerup', 'pointercancel', 'scroll'].forEach(n => document.addEventListener(n, () => { if (hold !== 'done') clearTimeout(hold); }, true));
+
+// ---------- Профиль ----------
+function drawMe() {
+  const sw = (a, i, t, d, on) => `<button class="opt" data-a="${a}" role="switch" aria-checked="${on}">${I(i)}<div>${t}<small>${d}</small></div><span class="sw"></span></button>`;
+  const ln = (a, i, t, d, v = '') => `<button class="opt" data-a="${a}">${I(i)}<div>${t}<small>${d}</small></div>${v ? `<span class="val">${v}</span>` : I('right')}</button>`;
+  $('#t-me').innerHTML = `<div class="pad">
+    <div class="mebox">${pic('klimt-lady')}<div><h1 class="yes">Мой образ</h1><p>Три фото, лицо подтверждено</p><button class="txt" style="padding:0" data-a="meAdd">Добавить фото</button></div></div>
+    <div class="wallet"><div><b><i class="lamp"></i>${S.bal}</b><small>кредитов, не сгорают</small></div><button class="btn main" data-a="topup">Пополнить</button></div>
+    <h3>Только для вас</h3>
+    ${sw('quiet', 'eyeoff', 'Тихий режим', 'Картинки размыты, посмотреть — удержанием', S.quiet)}
+    ${sw('pinOn', 'lock', 'PIN при входе', 'Спросим код, если свернули больше минуты', S.opts.pin)}
+    ${sw('wipeOn', 'clock', 'Удалять исходники', 'Через 24 часа после генерации', S.opts.wipe)}
+    ${ln('notes', 'file', 'Быстро спрятать', 'Двойное касание логотипа откроет «Заметки»')}
+    ${ln('iconSheet', 'home', 'На экран «Домой»', 'С нейтральным значком', S.opts.icon)}
+    <h3>Люди</h3>
+    ${ln('meAdd', 'user', '@марк', 'Согласие получено 2 декабря')}
+    ${ln('meAdd', 'plus', 'Добавить человека', 'Отправим ссылку, чтобы подтвердил')}
+    <h3>Остальное</h3>
+    ${ln('sign', 'send', 'Вход', S.signed ? 'Через Telegram' : 'Чтобы не потерять работы', S.signed ? 'Вы вошли' : '')}
+    ${ln('rules', 'check', 'Правила', 'Что можно загружать')}
+    ${ln('wipeAll', 'trash', 'Удалить всё', 'Работы, фото и аккаунт')}
+  </div>`;
+}
+
+// ---------- Маскировка и вход ----------
+function notes(on) {
+  const n = $('#notes'); n.hidden = !on;
+  if (on) n.innerHTML = `<h1>Заметки</h1><ul><li><b>Список покупок</b><small>Молоко, хлеб, батарейки, корм коту</small></li><li><b>Показания счётчиков</b><small>Холодная 214, горячая 131</small></li><li><b>Шиномонтаж</b><small>Записаться до пятницы</small></li><li><b>Фильмы на выходные</b><small>Спросить у Лены</small></li></ul>`;
+}
+$('#notes').addEventListener('dblclick', () => notes(false));
+let lt = 0;
+$('#logo').addEventListener('click', () => { const t = Date.now(); if (t - lt < 380) notes(true); lt = t; });
+function gate() {
+  const el = $('#gate'); el.hidden = false; el.className = '';
+  el.innerHTML = `${CURTAIN()}<div class="valance"></div><div class="plaque"><div class="yes big">18+</div><h1 class="yes">Вход для взрослых</h1><p>Вечернее заведение. Вам уже есть восемнадцать?</p><button class="btn main wide" data-a="enter">Мне есть 18</button><button class="btn line wide" data-a="exit">Выйти</button><small>Ответ запомним на этом устройстве</small></div>`;
+}
+function enter() {
+  try { localStorage.setItem('kadro-d-18', '1'); } catch (e) {}
+  const el = $('#gate'); el.classList.add('go');
+  setTimeout(() => $('.curtain', el).classList.add('open'), 160);
+  setTimeout(() => { el.hidden = true; }, 1750);
+}
+
+// ---------- Действия ----------
+const A = {
+  tab: el => setTab(el.dataset.v), mode: el => { S.mode = el.dataset.v; S.hist = []; S.scene = null; drawScenes(); if (desk.matches) { S.scene = S.mode === 'series' ? null : list().find(x => !x.own); if (S.mode === 'series') openSeries(list()[0]); else openFit(S.scene); } $(`[data-a=mode][data-v=${S.mode}]`)?.focus({ preventScroll: true }); },
+  skip, undo: () => { if (S.hist.length) { S.idx[S.mode] = S.hist.pop(); drawDeck(); } }, try: () => tryScene(),
+  save: () => { const s = top0(); S.saved.has(s.img) ? S.saved.delete(s.img) : S.saved.add(s.img); drawDeck(); toast(S.saved.has(s.img) ? 'Отложили на потом' : 'Убрали из отложенных'); },
+  pickTile: el => { const s = list()[+el.dataset.v]; S.idx[S.mode] = +el.dataset.v; drawScenes(); tryScene(s); $$('.wall .tile').forEach((t, i) => t.setAttribute('aria-pressed', i === +el.dataset.v)); },
+  watch: () => { const s = top0(); S.shot = work(s.img, 'series', s.t, { dur: '0:32' }); playP = 0; drawShow(); page('show'); startPlay(); },
+  back: () => { if (S.page === 'show') S.fresh = null; closePage(); if (S.tab === 'works') drawWorks(); },
+  openJob: () => { if (S.fresh) { S.shot = S.fresh; S.fresh = null; drawShow(true); } else drawShow(); page('show'); },
+  notify: () => toast('Напишем в Telegram, когда откроется занавес'),
+  quiet: () => { S.quiet = !S.quiet; document.body.classList.toggle('quiet', S.quiet); drawNav(); $$('[data-a=quiet].ib').forEach(b => { b.innerHTML = I(S.quiet ? 'eyeoff' : 'eye'); b.setAttribute('aria-pressed', S.quiet); }); if (S.tab === 'me') drawMe(); toast(S.quiet ? 'Тихий режим. Удерживайте картинку, чтобы посмотреть' : 'Картинки снова видно'); },
+  slot: el => { const k = el.dataset.v, f = S.slots[k]; if (f && !f.scene) { S.up = { items: [], ctx: 'fit', want: k, step: 'adjust' }; const it = addItem({ src: f.src, p: 100, role: k, fx: '' , kind: f.video ? 'video' : 'photo', poster: f.poster }); S.up.cur = it.id; S.up.step = f.video ? 'trim' : 'adjust'; drawUpload(); } else openUpload('fit', k); },
+  upload: () => openUpload('fit', 'me'), addStart: () => { if (S.mode === 'series') S.mode = 'photo'; openUpload('start', 'me'); }, meAdd: () => openUpload('me', 'me'), heroAdd: () => openUpload('me', 'me'),
+  gallery: () => $('#f-any').click(), cam: () => $('#f-cam').click(),
+  paste: async () => { try { const its = await navigator.clipboard.read(); const fs = []; for (const it of its) { const t = it.types.find(x => x.startsWith('image/')); if (t) fs.push(new File([await it.getType(t)], 'paste.png', { type: t })); } fs.length ? addFiles(fs) : toast('В буфере нет картинки. Скопируйте фото и попробуйте ещё раз'); } catch (e) { toast('Скопируйте фото и разрешите вставку'); } },
+  quick: el => { S.slots[SLOTS[S.mode].find(x => x.need).k] = { src: el.dataset.v, note: 'Подходит', fresh: 1 }; drawFit(); },
+  past: el => { addItem({ src: el.dataset.v, p: 100, note: 'Подходит' }); drawUpload(); },
+  rm: el => { const U = S.up, i = U.items.findIndex(x => x.id === +el.dataset.v), [it] = U.items.splice(i, 1); U.step = 'pick'; const was = it.role; if (!U.items.length && S.slots[was] && S.slots[was].src === it.src) { delete S.slots[was]; drawFit(); } drawUpload(); toast('Фото убрали', { t: 'Вернуть', fn: () => { U.items.splice(i, 0, it); drawUpload(); } }); },
+  role: el => { const it = S.up.items.find(x => x.id === +el.dataset.v), r = roles(); it.role = r[(r.findIndex(x => x.k === it.role) + 1) % r.length].k; drawUpload(); },
+  light: el => { const it = S.up.items.find(x => x.id === +el.dataset.v); it.fx = 'filter:brightness(1.45) contrast(.95)'; it.warn = ''; it.note = 'Осветлили'; drawUpload(); },
+  closer: el => { const it = S.up.items.find(x => x.id === +el.dataset.v); it.z = 1.6; it.warn = ''; it.note = 'Приблизили'; drawUpload(); },
+  adjust: el => { S.up.step = 'adjust'; S.up.cur = +el.dataset.v; drawUpload(); }, trim: el => { S.up.step = 'trim'; S.up.cur = +el.dataset.v; drawUpload(); },
+  aLight: () => { const it = S.up.items.find(x => x.id === S.up.cur); it.fx = it.fx ? '' : 'filter:brightness(1.4) contrast(.95)'; drawUpload(); }, aTurn: () => { const it = S.up.items.find(x => x.id === S.up.cur); it.rot = (it.rot + 90) % 360; drawUpload(); },
+  upBack: () => { if (S.up.items.length === 1 && S.page === 'fit' && S.slots[S.up.items[0].role]?.src === S.up.items[0].src) return placeItems(); S.up.step = 'pick'; drawUpload(); },
+  trimOk: () => { const it = S.up.items.find(x => x.id === S.up.cur); it.warn = ''; it.note = `${Math.round(it.b - it.a)} секунд`; A.upBack(); },
+  place: placeItems,
+  prompt: sheetPrompt, wishOk: () => { S.wish = $('#wish').value.trim(); closeSheet(); drawFit(); if (S.page !== 'fit') page('fit'); },
+  at: el => { const t = $('#wish'); t.value = (t.value.trimEnd() + (t.value.trim() ? (el.dataset.v[0] === '@' ? ' ' : ', ') : '') + el.dataset.v).trimStart(); t.focus(); },
+  params: sheetParams, pN: el => { S.n = +el.dataset.v; sheetParams(); }, pRatio: el => { S.ratio = el.dataset.v; sheetParams(); }, pDur: el => { S.dur = +el.dataset.v; sheetParams(); }, pModel: el => { S.model = el.dataset.v; sheetParams(); }, pSound: () => { S.sound = !S.sound; sheetParams(); }, flip: el => el.setAttribute('aria-checked', el.getAttribute('aria-checked') !== 'true'), paramsOk: () => { closeSheet(); drawFit(); },
+  catalog: () => sheetCatalog(), cat: el => sheetCatalog(el.dataset.v), catPick: el => { closeSheet(); S.idx[S.mode] = +el.dataset.v; drawScenes(); tryScene(list()[+el.dataset.v]); }, own: () => { closeSheet(); S.scene = null; openFit(null); sheetPrompt(); },
+  rules: sheetRules, topup: () => sheetTop(S.page === 'fit' && S.bal < cost()), pack: el => { packI = +el.dataset.v; sheetTop(S.bal < cost()); }, pay: () => { S.bal += +PACKS[packI][0]; closeSheet(); drawNav(); if (S.page === 'fit') drawFit(); if (S.tab === 'me') drawMe(); toast('Кредиты на счету. Оплата в концепте не подключена'); },
+  create, var: el => { S.vi = +el.dataset.v; drawShow(); }, cmp: () => compare(), cmpoff: () => drawShow(),
+  fav: () => { const w = S.shot; w.fav = !w.fav; drawShow(); if (w.fav) { $('#showstage .kissmark')?.classList.add('pop'); if (w.before) { $('#showstage').insertAdjacentHTML('beforeend', `<span class="kissmark pop" style="bottom:66px">${I('lips')}</span>`); } } },
+  download: () => { toast('Сохраняем в полном размере'); if (!S.signed && !S.asked) { S.asked = 1; setTimeout(sheetSign, 900); } }, share: () => toast('Ссылка на сутки скопирована'), longer: () => toast('Продлим ещё на 5 секунд за 24 кредита'),
+  toVideo: () => { const w = S.shot; S.mode = 'video'; S.slots = { me: { src: w.img, note: 'Из вашей работы', fresh: 1 } }; S.tab = 'scenes'; drawScenes(); openFit(SC.video[0]); }, toFace: () => { const w = S.shot; S.mode = 'face'; S.slots = { me: { src: 'klimt-lady', note: 'Мой образ' }, place: { src: w.img, note: 'Из работы', fresh: 1 } }; drawScenes(); openFit({ ...SC.face[0], img: w.img, t: w.t }); },
+  again: () => { const w = S.shot; S.mode = w.mode; drawScenes(); if (w.mode === 'series') return openSeries(list()[0]); openFit(SC[w.mode].find(x => x.img === w.img) || SC[w.mode][0]); },
+  hero: el => { const n = el.dataset.v; S.heroes = S.heroes.includes(n) ? S.heroes.filter(x => x !== n) : [...S.heroes, n]; S.idea = $('#idea').value; drawSeries(); }, split: () => { S.idea = $('#idea').value || 'Кто каждую ночь занимает третий столик в «Диване»'; S.board = PLOT.map(x => [...x]); drawSeries(); $('#p-series .scroll').scrollTo({ top: 250, behavior: still.matches ? 'auto' : 'smooth' }); },
+  idea: el => { S.idea = el.textContent; drawSeries(); },
+  scEdit: el => { const i = +el.dataset.v; if (S.edit >= 0) { const t = $('#sced'); if (t) S.board[S.edit][1] = t.value; } S.edit = S.edit === i ? -1 : i; keepScroll(drawSeries); $('#sced')?.focus({ preventScroll: true }); }, scShot: el => { const p = ['loge', 'stairs', 'disco-red', 'klimt-hat', 'jewel'], i = +el.dataset.v; S.board[i][0] = p[(p.indexOf(S.board[i][0]) + 1) % p.length]; keepScroll(drawSeries); }, scDel: el => { const i = +el.dataset.v, [x] = S.board.splice(i, 1); S.edit = -1; keepScroll(drawSeries); toast('Сцену убрали', { t: 'Вернуть', fn: () => { S.board.splice(i, 0, x); keepScroll(drawSeries); } }); }, scAdd: () => { S.board.push(['stairs', 'Новая сцена: @лидия спускается по лестнице и всё понимает']); S.edit = S.board.length - 1; keepScroll(drawSeries); },
+  voice: el => { S.voice = el.dataset.v; keepScroll(drawSeries); }, music: el => { S.music = el.dataset.v; keepScroll(drawSeries); }, seriesEdit: () => { S.mode = 'series'; S.board = S.board || PLOT.map(x => [...x]); drawScenes(); drawSeries(); page('series'); }, seriesNext: () => { S.mode = 'series'; S.ep = 2; S.board = null; S.idea = 'Ключ подошёл, но не к той двери'; drawScenes(); drawSeries(); page('series'); },
+  play: () => { playT ? stopPlay() : startPlay(); },
+  wf: el => { S.wf = el.dataset.v; drawWorks(); }, work: el => { if (hold === 'done') { hold = 0; return; } const i = +el.dataset.v, w = S.works[i]; if (S.sel) { S.sel.has(i) ? S.sel.delete(i) : S.sel.add(i); if (!S.sel.size) S.sel = null; return drawWorks(); } if (w.q) return toast('Ещё снимаем, осталось меньше минуты'); if (w.bad) return toast('Возьмите фото, где лицо видно целиком', { t: 'Заменить', fn: () => { S.mode = 'photo'; openFit(SC.photo[0]); openUpload('fit', 'me'); } }); S.shot = w; S.vi = 1; playP = 0; drawShow(); page('show'); },
+  selEnd: () => { S.sel = null; drawWorks(); }, selLoad: () => { toast('Скачиваем выбранное'); S.sel = null; drawWorks(); }, selHide: () => { toast('Убрали в скрытое'); S.sel = null; drawWorks(); }, selDel: () => { const old = S.works; S.works = S.works.filter((_, i) => !S.sel.has(i)); S.sel = null; drawWorks(); toast('Удалили', { t: 'Вернуть', fn: () => { S.works = old; drawWorks(); } }); },
+  hidden: () => { S.pin = ''; sheetPin(); }, pin: el => { S.pin += el.dataset.v; sheetPin(); if (S.pin.length >= 4) setTimeout(() => { closeSheet(); toast('Скрытое открыто на 5 минут'); }, 220); }, pinDel: () => { S.pin = S.pin.slice(0, -1); sheetPin(); },
+  pinOn: () => { S.opts.pin = !S.opts.pin; drawMe(); }, wipeOn: () => { S.opts.wipe = !S.opts.wipe; drawMe(); }, notes: () => notes(true), iconSheet: sheetIcon, icon: el => { S.opts.icon = el.dataset.v; sheetIcon(); }, iconOk: () => { closeSheet(); drawMe(); }, sign: sheetSign, signed: () => { S.signed = true; closeSheet(); if (S.tab === 'me') drawMe(); toast('Вы вошли, работы сохранены'); }, wipeAll: () => toast('В настоящем сервисе спросим ещё раз и удалим всё'),
+  closeSheet, enter, exit: () => { $('#gate .plaque').innerHTML = '<h1 class="yes" style="margin-top:0">Возвращайтесь взрослыми</h1><p>До восемнадцати сюда нельзя</p><button class="btn line wide" data-a="regate">Я нажал по ошибке</button>'; }, regate: gate,
+};
+A.cam = el => el.classList.contains('chip') ? (S.cam = el.dataset.v, keepScroll(drawFit)) : $('#f-cam').click();
+function keepScroll(fn) { const p = $('.page.on .scroll'), y = p ? p.scrollTop : 0; fn(); const q = $('.page.on .scroll'); if (q) q.scrollTop = y; }
+
+document.addEventListener('click', e => { const el = e.target.closest('[data-a]'); if (!el) return; const fn = A[el.dataset.a]; if (fn) fn(el, e); });
+document.addEventListener('change', e => {
+  if (e.target.name === 'who') { S.who = e.target.value; S.ok = false; keepScroll(drawFit); }
+  if (e.target.id === 'ok') { S.ok = e.target.checked; keepScroll(drawFit); }
+  if (e.target.type === 'file') { addFiles(e.target.files); e.target.value = ''; }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (!$('#notes').hidden) notes(false); else if (sh.classList.contains('on')) closeSheet(); else if (S.page && !desk.matches) A.back(); }
+  if (S.tab === 'scenes' && !S.page && !sh.classList.contains('on') && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { if (e.key === 'ArrowLeft') skip(); if (e.key === 'ArrowRight') tryScene(); }
+});
+addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])]; if (f.length) addFiles(f); });
+let dz = 0;
+addEventListener('dragenter', e => { if (e.dataTransfer?.types?.includes('Files')) { dz++; document.body.classList.add('dropzone'); } });
+addEventListener('dragleave', () => { if (--dz <= 0) { dz = 0; document.body.classList.remove('dropzone'); } });
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => { e.preventDefault(); dz = 0; document.body.classList.remove('dropzone'); if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+// Тихий режим: пока палец на картинке — видно.
+document.addEventListener('pointerdown', e => { if (!S.quiet) return; const el = e.target.closest('.card,.stage,.w,.tile,.it,.slot,.cast button,.past button,.sc,.mebox'); if (!el) return; const t = setTimeout(() => el.classList.add('peek'), 160); const off = () => { clearTimeout(t); el.classList.remove('peek'); removeEventListener('pointerup', off); removeEventListener('pointercancel', off); }; addEventListener('pointerup', off); addEventListener('pointercancel', off); });
+document.addEventListener('contextmenu', e => { if (e.target.closest('.w,.card,.stage')) e.preventDefault(); });
+
+// ---------- Готовые состояния: для карты экранов и прямых ссылок (#имя) ----------
+const me = () => S.slots = { me: { src: 'klimt-lady', note: 'Лицо видно' } };
+const D = {
+  gate, scenes: () => {}, mode: m => { S.mode = m || 'photo'; drawScenes(); },
+  fit: m => { if (m) S.mode = m; drawScenes(); openFit(SC[S.mode][0]); }, ready: m => { if (m) S.mode = m; drawScenes(); me(); openFit(SC[S.mode][0]); },
+  upload: () => { D.fit(); openUpload('fit', 'me'); },
+  wait: m => { D.ready(m); S.slots = m === 'series' ? {} : S.slots; create(); S.job.p = 46; drawShow(); progress(); }, waitSeries: () => { S.mode = 'series'; drawScenes(); openSeries(list()[0]); S.board = PLOT.map(x => [...x]); drawSeries(); create(); S.job.p = 58; drawShow(); progress(); },
+  result: m => { D.wait(m); done(); drawShow(); }, series: () => { S.mode = 'series'; drawScenes(); openSeries(list()[0]); }, board: () => { D.series(); S.board = PLOT.map(x => [...x]); drawSeries(); }, player: () => { D.waitSeries(); done(); drawShow(); },
+  works: () => setTab('works'), me: () => setTab('me'), topup: () => sheetTop(), sign: sheetSign, catalog: () => sheetCatalog(), rules: sheetRules, notes: () => notes(true),
+};
+window.demo = (name, arg) => { S.frozen = true; $('#gate').hidden = true; D[name]?.(arg); };
+window.kadro = { S, A, addItem, drawUpload, drawFit, drawShow, drawSeries, drawWorks, drawDeck, drag, compare, openUpload, openFit, sheetTop, sheetCatalog, sheetPin, paint, startPlay, setPlay: v => { playP = v; paint(); }, drawPill, closePage, page, done, SC };
+
+drawNav(); drawScenes();
+if (desk.matches) { S.scene = SC.photo[0]; drawScenes(); openFit(S.scene); }
+desk.addEventListener('change', () => location.reload());
+const hash = location.hash.slice(1), skipGate = /gate=0/.test(location.search) || self !== top;
+let seen; try { seen = localStorage.getItem('kadro-d-18'); } catch (e) {}
+if (hash && D[hash]) window.demo(hash); else if (!seen && !skipGate) gate();
+})();
+</script>
+</body>
+</html>

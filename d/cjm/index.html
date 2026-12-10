@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Весь путь на телефоне, большим пальцем: занавес, сцены карточками, своё фото за два касания, результат, видео, замена лица и серия. И отдельно — всё, что помогает пользоваться сервисом незаметно.">
+<title>CJM · вариант D «Кабаре» — Kadro</title>
+<style>
+  :root { --ground: #E9EAEE; --panel: #F3F4F6; --ink: #212124; --ink2: #55565B; --muted: #65666B; --pill: #FFFFFF; --pill-hover: #F2F3F5; --sep: #E3E4E8;
+    --main: #96979B; --sub: #A9AAAF; --rail: #C6C7CC; --focus: #1F5EEA; --font: -apple-system, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif; color-scheme: light; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--ground); }
+  body { font-family: var(--font); color: var(--ink); letter-spacing: -0.012em; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+  button { font: inherit; color: inherit; letter-spacing: inherit; }
+  a { color: inherit; }
+  button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  [hidden] { display: none !important; }
+
+  /* ---------- Телефон: снимок, а поверх него при приближении — живой экран ---------- */
+  .slot { position: relative; display: block; overflow: hidden; background: #fff; box-shadow: 0 10px 28px rgba(18,22,40,.14); }
+  .device { position: absolute; left: 0; top: 0; width: 390px; height: 844px; transform-origin: 0 0; overflow: hidden; border-radius: 48px; display: block; }
+  .device > img, .device > iframe { position: absolute; left: 0; top: 44px; width: 390px; height: 778px; border: 0; display: block; }
+  .device > iframe { opacity: 0; transition: opacity .2s; background: transparent; }
+  .device > iframe.ready { opacity: 1; }
+  .ios, .home { position: absolute; left: 0; right: 0; display: block; pointer-events: none; }
+  .ios { top: 0; height: 44.5px; color: #000; }
+  .ios.dark { color: #fff; }
+  .ios b { position: absolute; left: 34px; top: 13px; font: 600 16px/20px -apple-system, 'SF Pro', system-ui, sans-serif; }
+  .ios svg { position: absolute; right: 28px; top: 17px; fill: currentColor; stroke: none; }
+  .home { bottom: 0; height: 22.5px; }
+  .home::after { content: ''; position: absolute; left: 50%; bottom: 8px; width: 136px; height: 5px; margin-left: -68px; border-radius: 9px; background: #000; opacity: .28; }
+  .home.dark::after { background: #fff; opacity: .4; }
+
+  /* ---------- Карта ---------- */
+  #vp { position: fixed; inset: 0; overflow: auto; touch-action: pan-x pan-y; overscroll-behavior: contain; cursor: grab; scrollbar-width: none; }
+  #vp::-webkit-scrollbar { display: none; }
+  #vp.drag { cursor: grabbing; }
+  #vp:focus, #feed:focus { outline: none; }
+  #sizer { position: relative; }
+  #map { position: absolute; left: 0; top: 0; transform-origin: 0 0; user-select: none; -webkit-user-select: none; }
+  #map img { -webkit-user-drag: none; }
+  /* Мелкий масштаб: нажатие открывает экран крупно, а не попадает в кнопку размером с точку. */
+  #map.still iframe, #vp.drag iframe { pointer-events: none; }
+  #map.still .slot { cursor: zoom-in; }
+  #map > * { position: absolute; }
+  .head { left: 90px; top: 128px; width: 900px; }
+  .head h1 { margin: 0; font-size: 38px; font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
+  .head p { margin: 14px 0 0; font-size: 17px; line-height: 1.5; color: var(--ink2); }
+  .head p + p { margin-top: 10px; font-size: 15px; color: var(--muted); }
+  .chapter { left: 90px; width: 380px; }
+  .chapter h2, .fch h2 { margin: 0; display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 700; letter-spacing: -.03em; line-height: 1.15; }
+  .chapter h2 i, .fch h2 i { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: #fff; font: 700 16px var(--font); display: flex; align-items: center; justify-content: center; }
+  .chapter p { margin: 10px 0 0 50px; max-width: 310px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+  .panel { background: var(--panel); border-radius: 26px; }
+  .panel b { position: absolute; left: 54px; top: 22px; font-size: 15px; font-weight: 700; letter-spacing: -.02em; color: #3B3C40; white-space: nowrap; }
+  #lines { left: 0; top: 0; overflow: visible; pointer-events: none; }
+  #lines .hit { stroke: transparent; stroke-width: 18; pointer-events: stroke; cursor: pointer; }
+  .card { z-index: 1; }
+  .cap { position: absolute; bottom: calc(100% + min(9px, 14px / var(--z, 1))); left: 0; padding: 0; font-size: min(13.5px, calc(24px / var(--z, 1))); font-weight: 600; line-height: 1.45; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: zoom-in; }
+  .cap:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
+  #map .slot { border-radius: 21px; transition: box-shadow .25s; }
+  .card.on .slot { box-shadow: 0 0 0 calc(2.5px / var(--z, 1)) var(--focus), 0 10px 28px rgba(18,22,40,.18); }
+
+  /* ---------- Лента ---------- */
+  #feed { position: fixed; inset: 0; overflow: hidden auto; overscroll-behavior: contain; }
+  .fin { max-width: 1260px; margin: 0 auto; padding: calc(92px + env(safe-area-inset-top, 0px)) 24px 120px; }
+  .fin > h1 { margin: 0; font-size: clamp(27px, 4.4vw, 38px); line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
+  .fin > h1 + p { margin: 12px 0 0; max-width: 62ch; font-size: 16px; line-height: 1.5; color: var(--ink2); }
+  .fch { margin-top: 56px; }
+  .fch h2 { font-size: clamp(22px, 3vw, 26px); }
+  .fch > p { margin: 10px 0 0; max-width: 60ch; font-size: 15px; line-height: 1.45; color: var(--ink2); }
+  .fch h3 { margin: 30px 0 0; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--ink2); }
+  .row { display: flex; flex-wrap: wrap; gap: 28px 22px; margin-top: 18px; }
+  .group { display: flex; flex-direction: column; background: var(--panel); border-radius: 24px; padding: 16px 18px 18px; }
+  .group > b { font-size: 14px; line-height: 1.35; }
+  .group > div { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 14px; }
+  .shot { width: 172px; flex: none; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; border-radius: 22px; }
+  .shot:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
+  .shot .slot { width: 172px; height: 372.2px; flex: none; border-radius: 21.2px; }
+  .shot .device { transform: scale(.44103); }
+  .shot strong { display: block; margin-top: 12px; font-size: 14px; line-height: 1.35; font-weight: 600; }
+  .shot small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--muted); letter-spacing: 0; }
+  .shot em { display: block; margin-top: 6px; font-size: 13px; line-height: 1.4; font-style: normal; font-weight: 600; color: var(--ink2); }
+
+  /* ---------- Просмотр одного экрана ---------- */
+  #viewer { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #17181B; color: #fff; overflow: hidden; }
+  #viewer[open] { display: grid; grid-template-rows: auto 1fr auto; }
+  #viewer::backdrop { background: #17181B; }
+  .vtop { display: flex; align-items: center; gap: 8px; padding: calc(8px + env(safe-area-inset-top, 0px)) 8px 8px 18px; font-size: 14px; color: #C9CACF; }
+  .vtop span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .vtop button, .vnav button { height: 44px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 22px; background: #2A2B30; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .vnav button svg, .vtop button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .vnav button:disabled { opacity: .35; cursor: default; }
+  .vtop button:focus-visible, .vnav button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  @media (hover: hover) { .vtop button:hover, .vnav button:not(:disabled):hover { background: #3A3B41; } }
+  #stage { position: relative; min-height: 0; overflow: hidden; }
+  #stage .slot { position: absolute; left: 50%; top: 50%; box-shadow: none; background: none; }
+  .vnav { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; width: 100%; max-width: 620px; margin: 0 auto; min-height: 92px; padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px)); touch-action: pan-y; }
+  .vnav div { min-width: 0; text-align: center; }
+  .vnav strong { display: block; font-size: 15px; line-height: 1.3; font-weight: 600; }
+  .vnav p { margin: 3px 0 0; font-size: 13px; line-height: 1.38; color: #C9CACF; letter-spacing: 0; text-wrap: pretty; }
+
+  /* ---------- Плашки управления ---------- */
+  .ui { position: fixed; z-index: 10; display: flex; align-items: center; gap: 2px; padding: 4px; background: var(--pill); border-radius: 999px; box-shadow: 0 6px 20px rgba(18,22,40,.16); font-size: 13.5px; font-weight: 600; }
+  .ui :is(button, a) { background: transparent; border: 0; border-radius: 999px; height: 36px; min-width: 36px; padding: 0 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; text-decoration: none; }
+  @media (hover: hover) { .ui :is(button, a):hover { background: var(--pill-hover); } }
+  .ui :is(button, a):focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .ui [aria-pressed="true"], .ui [aria-current], .ui [aria-pressed="true"]:hover, .ui [aria-current]:hover { background: var(--ink); color: #fff; }
+  #where { left: calc(16px + env(safe-area-inset-left, 0px)); top: calc(16px + env(safe-area-inset-top, 0px)); }
+  #tabs { right: calc(16px + env(safe-area-inset-right, 0px)); top: calc(16px + env(safe-area-inset-top, 0px)); }
+  #zoom { right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  #zoom .sym { font-size: 19px; font-weight: 500; line-height: 1; padding: 0 10px; }
+  #zpct { min-width: 60px; font-variant-numeric: tabular-nums; }
+  .sep { width: 1px; height: 18px; background: var(--sep); margin: 0 3px; }
+  #info { position: fixed; z-index: 10; left: 16px; bottom: 16px; max-width: min(400px, calc(50vw - 230px)); padding: 12px 18px 13px; background: var(--pill); border-radius: 18px; box-shadow: 0 6px 20px rgba(18,22,40,.16); pointer-events: none; }
+  #info strong { display: block; font-size: 14px; line-height: 1.35; }
+  #info span { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.42; color: var(--ink2); letter-spacing: 0; }
+  @media (max-width: 960px) { #info { display: none; } }
+
+  @media (max-width: 760px) {
+    #where { left: 10px; top: calc(10px + env(safe-area-inset-top, 0px)); } #tabs { right: 10px; top: calc(10px + env(safe-area-inset-top, 0px)); } #zoom { right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+    .ui :is(button, a) { height: 40px; padding: 0 12px; }
+    /* Пять вариантов и «Карта / Лента» помещаются в строку и на 360 px. */
+    #where { gap: 0; } #where :is(button, a) { padding: 0; min-width: 0; width: clamp(29px, 8.8vw, 38px); } #tabs :is(button, a) { padding: 0 9px; }
+    #where span.w, #zfit, #zfit-sep { display: none; }
+    .fin { padding: calc(84px + env(safe-area-inset-top, 0px)) 16px 64px; }
+    .fch { margin-top: 48px; }
+    /* Ряды листаются вбок, как на карте: путь — слева направо. */
+    .row { flex-wrap: nowrap; gap: 16px; margin: 16px -16px 0; padding: 4px 16px 14px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 16px; overscroll-behavior-x: contain; scrollbar-width: none; }
+    .row::-webkit-scrollbar { display: none; }
+    .row > * { scroll-snap-align: start; flex: none; }
+    .group > div { flex-wrap: nowrap; gap: 14px; }
+    .group { padding: 14px 14px 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main id="vp" tabindex="-1" aria-label="Карта экранов"><div id="sizer"><div id="map"></div></div></main>
+<main id="feed" tabindex="-1" aria-label="Экраны лентой" hidden></main>
+<nav id="where" class="ui" aria-label="Варианты концепта">
+  <a href="../../" title="Все варианты" aria-label="Все варианты">‹<span class="w">&nbsp;Варианты</span></a>
+  <span class="sep"></span>
+  <a href="../../a/cjm/" data-v="a">A<span class="w">&nbsp;Диалог</span></a><a href="../../b/cjm/" data-v="b">B<span class="w">&nbsp;Студия</span></a><a href="../../c/cjm/" data-v="c">C<span class="w">&nbsp;Витрина</span></a><a href="../../d/cjm/" data-v="d" aria-current="page">D<span class="w">&nbsp;Кабаре</span></a><a href="../../e/cjm/" data-v="e">E<span class="w">&nbsp;Полночь</span></a>
+</nav>
+<div id="tabs" class="ui" role="group" aria-label="Вид">
+  <button type="button" data-view="map" aria-pressed="true">Карта</button>
+  <button type="button" data-view="feed" aria-pressed="false">Лента</button>
+</div>
+<div id="info" hidden></div>
+<div id="zoom" class="ui" role="group" aria-label="Масштаб">
+  <button type="button" id="back" hidden title="Вернуться к предыдущему экрану (Esc)">‹ Назад</button>
+  <span class="sep" id="back-sep" hidden></span>
+  <button type="button" id="zout" class="sym" aria-label="Уменьшить" title="Уменьшить">−</button>
+  <button type="button" id="zpct" title="Масштаб 100%">100%</button>
+  <button type="button" id="zin" class="sym" aria-label="Увеличить" title="Увеличить">+</button>
+  <span class="sep" id="zfit-sep"></span>
+  <button type="button" id="zfit" title="Показать всю карту">Вся карта</button>
+</div>
+<dialog id="viewer" aria-labelledby="vname">
+  <div class="vtop"><span id="vpos"></span><button type="button" id="vback" hidden>Назад</button><button type="button" id="vclose" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="stage"></div>
+  <div class="vnav"><button type="button" id="vprev" aria-label="Предыдущий экран"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div aria-live="polite"><strong id="vname"></strong><p id="vnote"></p></div><button type="button" id="vnext" aria-label="Следующий экран"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</dialog>
+<script>
+const MODEL = {"meta":{"letter":"D","title":"CJM · вариант D «Кабаре»","accent":"#FF3A60","start":"01","lead":"Весь путь на телефоне, большим пальцем: занавес, сцены карточками, своё фото за два касания, результат, видео, замена лица и серия. И отдельно — всё, что помогает пользоваться сервисом незаметно."},"screens":{"10":{"t":"Кем станешь","note":"Портреты, маски, античность. Примеряешь на себя.","top":"#370716","bottom":"#22040d","dark":true,"darkB":true},"11":{"t":"Моё лицо","note":"Слева лицо, справа куда. Своё лицо подтверждено заранее.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"12":{"t":"Сравнить","note":"Было и стало на одном кадре. Метку «Создано ИИ» убрать нельзя.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"13":{"t":"Премьеры","note":"Чужие серии можно посмотреть, а любую — снять по-своему.","top":"#370716","bottom":"#22040d","dark":true,"darkB":true},"14":{"t":"Герои и идея","note":"Выбрал, кто играет, и написал одну фразу. Герои не меняются от серии к серии.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"15":{"t":"Сцены","note":"Четыре сцены с кадрами. Раскладка бесплатная, платишь только за съёмку.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"16":{"t":"Серия готова","note":"Полоска разбита на сцены, снизу субтитры.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"17":{"t":"Новая серия","note":"Те же герои, идея уже предложена.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"18":{"t":"Мои работы","note":"По дням. Что ещё снимается — за занавесом, что не вышло — с причиной.","top":"#370716","bottom":"#22040d","dark":true,"darkB":true},"19":{"t":"Открыл работу","note":"Крупно, с теми же кнопками, что и сразу после съёмки.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"20":{"t":"Профиль","note":"Мой образ, кредиты и всё про приватность — первым блоком.","top":"#370716","bottom":"#22040d","dark":true,"darkB":true},"01":{"t":"Вход 18+","note":"Спрашиваем один раз и запоминаем. Две кнопки разного вида, чтобы не промахнуться.","top":"#560c20","bottom":"#450b1a","dark":true,"darkB":true},"01a":{"t":"Ещё нет 18","note":"Внутрь не пускаем. Если нажал по ошибке — можно вернуться.","top":"#560c20","bottom":"#450b1a","dark":true,"darkB":true},"01b":{"t":"Занавес открывается","note":"Единственная большая анимация, меньше двух секунд. Дальше она встретится только в результате.","top":"#ffc07a","bottom":"#22040d","darkB":true},"02":{"t":"Сцены","note":"Одна сцена на весь экран. Вправо или «Примерить» — взять, влево — дальше, помада — отложить.","top":"#370716","bottom":"#22040d","dark":true,"darkB":true},"02a":{"t":"Жест","note":"Карточка идёт за пальцем и подсказывает, что будет. Не дотянул — вернётся на место.","top":"#370716","bottom":"#22040d","dark":true,"darkB":true},"02b":{"t":"Все сцены","note":"Если знаешь, что ищешь: поиск и разделы.","top":"#1d030b","bottom":"#430b1d","dark":true,"darkB":true},"02c":{"t":"Ничего не нашлось","note":"Не тупик: предлагаем описать сцену словами.","top":"#1d030b","bottom":"#430b1d","dark":true,"darkB":true},"02d":{"t":"Своя сцена","note":"Пятая карточка в колоде — за занавесом. Фото для неё не обязательно.","top":"#370716","bottom":"#22040d","dark":true,"darkB":true},"03":{"t":"Примерка","note":"Сцена выбрана, осталось фото. Прошлые снимки — сразу под ячейками, в одно касание.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"03a":{"t":"Описать словами","note":"Героев зовут кнопками, настроение добавляется подсказками.","top":"#1d030b","bottom":"#430b1d","dark":true,"darkB":true},"03b":{"t":"Настройки","note":"Всё уже выбрано за вас. Цена на кнопке меняется сразу.","top":"#1d030b","bottom":"#430b1d","dark":true,"darkB":true},"03c":{"t":"Что можно загружать","note":"Коротко и до загрузки: только взрослые, только с согласия.","top":"#1d030b","bottom":"#430b1d","dark":true,"darkB":true},"04":{"t":"Откуда взять фото","note":"Галерея, камера и вставка — внизу, под большим пальцем. Прошлые фото ставятся одним касанием.","top":"#1d030b","bottom":"#430b1d","dark":true,"darkB":true},"04a":{"t":"Сразу несколько","note":"Разложили по местам сами. Ждать загрузку не нужно: «Готово, догрузим сами».","top":"#1d030b","bottom":"#430b1d","dark":true,"darkB":true},"04b":{"t":"Фото не идеальное","note":"Не отказываем, а предлагаем поправить в одно касание.","top":"#1d030b","bottom":"#430b1d","dark":true,"darkB":true},"04c":{"t":"Подправить в овале","note":"Двигаешь пальцем, сводишь два — крупнее. Осветлить и повернуть тут же.","top":"#1d030b","bottom":"#430b1d","dark":true,"darkB":true},"04d":{"t":"Убрал случайно","note":"Без вопроса «вы уверены?»: четыре секунды можно вернуть.","top":"#1d030b","bottom":"#430b1d","dark":true,"darkB":true},"04e":{"t":"Длинное видео","note":"Ролик длиннее десяти секунд — не ошибка: выбираешь кусок рамкой.","top":"#1d030b","bottom":"#430b1d","dark":true,"darkB":true},"05":{"t":"Всё готово","note":"Фото на месте, на кнопке — цена. Больше ничего не нужно.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"05a":{"t":"Второй человек","note":"Кнопка откроется после согласия. Человеку уйдёт ссылка, чтобы подтвердил.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"05b":{"t":"Кончились кредиты","note":"Видно, сколько не хватает. Всё собранное сохранится.","top":"#1d030b","bottom":"#430b1d","dark":true,"darkB":true},"05c":{"t":"Пополнить","note":"Три пакета, без подписки. В выписке нейтральное название.","top":"#1d030b","bottom":"#430b1d","dark":true,"darkB":true},"06":{"t":"За занавесом","note":"Занавес, луч прожектора и честное время. Экран можно свернуть.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"06a":{"t":"Свернул","note":"Генерация едет плашкой внизу, а ты листаешь сцены дальше.","top":"#370716","bottom":"#22040d","dark":true,"darkB":true},"06b":{"t":"Готово","note":"Плашка сообщает, что занавес открыт. Картинку на чужих глазах не показываем крупно.","top":"#370716","bottom":"#22040d","dark":true,"darkB":true},"07":{"t":"Результат","note":"Занавес раздвинулся. Четыре варианта и главное действие — «Скачать».","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"07a":{"t":"Было и стало","note":"Шторку между кадрами двигают пальцем.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"07b":{"t":"Другой вариант","note":"Варианты переключаются снизу, под пальцем.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"07c":{"t":"Понравилось","note":"Вместо сердечка — след помады на кадре.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"07d":{"t":"Сохранить работы","note":"Вход просим только здесь, когда уже есть что терять. Имя и телефон не нужны.","top":"#1d030b","bottom":"#430b1d","dark":true,"darkB":true},"08":{"t":"Сцены с движением","note":"Та же колода: карточка на экране слегка движется.","top":"#370716","bottom":"#22040d","dark":true,"darkB":true},"08a":{"t":"Видео из фото","note":"Первый кадр, движение камеры одним касанием — и всё.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"08b":{"t":"Настройки видео","note":"Длина, формат, звук.","top":"#1d030b","bottom":"#430b1d","dark":true,"darkB":true},"08c":{"t":"Видео снимается","note":"Около двух минут. Можно попросить позвать в Telegram.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"09":{"t":"Ролик готов","note":"Играет на месте. Можно продлить или сделать лицо.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"09a":{"t":"Просмотр","note":"Полоска показывает, сколько осталось.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"11a":{"t":"Лицо другого","note":"Без согласия кнопка не работает. Галочка — не формальность: человек подтверждает сам.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"11b":{"t":"Лицо меняется","note":"Меньше минуты.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"13a":{"t":"Ваша премьера","note":"Вторая карточка — за занавесом: снять свою с нуля.","top":"#370716","bottom":"#22040d","dark":true,"darkB":true},"15a":{"t":"Правка сцены","note":"Текст, другой кадр или убрать — не уходя со страницы.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"15b":{"t":"Голос и музыка","note":"Под сценами, тоже чипами. Можно озвучить своим голосом.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"15c":{"t":"Серия снимается","note":"Сцены готовятся по очереди, экран можно свернуть.","top":"#370716","bottom":"#370716","dark":true,"darkB":true},"18a":{"t":"Фильтр","note":"Только фото, видео, лица или сериалы.","top":"#370716","bottom":"#22040d","dark":true,"darkB":true},"18b":{"t":"Пока пусто","note":"Сразу ведём к сценам.","top":"#370716","bottom":"#22040d","dark":true,"darkB":true},"18c":{"t":"Выбрать несколько","note":"Долгое нажатие. Скачать, спрятать или удалить разом.","top":"#370716","bottom":"#22040d","dark":true,"darkB":true},"18d":{"t":"Скрытое","note":"Отдельная папка по PIN-коду.","top":"#1d030b","bottom":"#430b1d","dark":true,"darkB":true},"18e":{"t":"Не получилось","note":"Почему не вышло и что делать. Кредиты вернулись сами.","top":"#370716","bottom":"#22040d","dark":true,"darkB":true},"20a":{"t":"Тихий режим","note":"Глаз в углу размывает все картинки. Подержал палец — видно, убрал — снова размыто.","top":"#370716","bottom":"#22040d","dark":true,"darkB":true},"20b":{"t":"Быстро спрятать","note":"Двойное касание логотипа — и на экране обычные заметки. Вернуться — так же.","top":"#f4f4f2","bottom":"#f4f4f2"},"20c":{"t":"Нейтральный значок","note":"На экране «Домой» сервис может называться «Заметки».","top":"#1d030b","bottom":"#430b1d","dark":true,"darkB":true},"20d":{"t":"Остальные настройки","note":"Люди с подтверждённым согласием, правила и «Удалить всё».","top":"#370716","bottom":"#22040d","dark":true,"darkB":true}},"map":{"w":170,"h":368,"devW":390,"devH":844,"caption":240,"W":3369,"H":11156,"cards":[{"k":"01","x":560,"y":464},{"k":"01a","x":757,"y":995,"g":"Вход"},{"k":"01b","x":1010,"y":995,"g":"Вход"},{"k":"02","x":1193,"y":464},{"k":"02a","x":1390,"y":995,"g":"Листать и искать"},{"k":"02b","x":1643,"y":995,"g":"Листать и искать"},{"k":"02c","x":1896,"y":995,"g":"Листать и искать"},{"k":"02d","x":2149,"y":995,"g":"Листать и искать"},{"k":"03","x":2332,"y":464},{"k":"03a","x":2529,"y":995,"g":"Если хочется подробнее"},{"k":"03b","x":2782,"y":995,"g":"Если хочется подробнее"},{"k":"03c","x":3035,"y":995,"g":"Если хочется подробнее"},{"k":"04","x":560,"y":1561},{"k":"04a","x":757,"y":2092,"g":"Загрузка"},{"k":"04b","x":1010,"y":2092,"g":"Загрузка"},{"k":"04c","x":1263,"y":2092,"g":"Загрузка"},{"k":"04d","x":757,"y":2643,"g":"Исправить и обрезать"},{"k":"04e","x":1010,"y":2643,"g":"Исправить и обрезать"},{"k":"05","x":1446,"y":1561},{"k":"05a","x":1643,"y":2092,"g":"Что ещё может понадобиться"},{"k":"05b","x":1896,"y":2092,"g":"Что ещё может понадобиться"},{"k":"05c","x":2149,"y":2092,"g":"Что ещё может понадобиться"},{"k":"06","x":560,"y":3209},{"k":"06a","x":757,"y":3740,"g":"Не хочет ждать"},{"k":"06b","x":1010,"y":3740,"g":"Не хочет ждать"},{"k":"07","x":1193,"y":3209},{"k":"07a","x":1390,"y":3740,"g":"Рассмотреть и сохранить"},{"k":"07b","x":1643,"y":3740,"g":"Рассмотреть и сохранить"},{"k":"07c","x":1390,"y":4184,"g":"Рассмотреть и сохранить"},{"k":"07d","x":1643,"y":4184,"g":"Рассмотреть и сохранить"},{"k":"08","x":560,"y":4750},{"k":"08a","x":880,"y":4750},{"k":"08b","x":1077,"y":5281,"g":"Настройки"},{"k":"08c","x":1253,"y":4750},{"k":"09","x":1573,"y":4750},{"k":"09a","x":1770,"y":5281,"g":"Посмотреть"},{"k":"10","x":560,"y":5847},{"k":"11","x":880,"y":5847},{"k":"11a","x":1077,"y":6378,"g":"Не моё лицо"},{"k":"11b","x":1260,"y":5847},{"k":"12","x":1580,"y":5847},{"k":"13","x":560,"y":6944},{"k":"13a","x":757,"y":7475,"g":"Своя история"},{"k":"14","x":905,"y":6944},{"k":"15","x":1285,"y":6944},{"k":"15a","x":1482,"y":7475,"g":"Правка"},{"k":"15b","x":1735,"y":7475,"g":"Правка"},{"k":"15c","x":1658,"y":6944},{"k":"16","x":1978,"y":6944},{"k":"17","x":2309,"y":6944},{"k":"18","x":560,"y":8041},{"k":"18a","x":757,"y":8572,"g":"Найти"},{"k":"18b","x":1010,"y":8572,"g":"Найти"},{"k":"18c","x":757,"y":9123,"g":"Навести порядок"},{"k":"18d","x":1010,"y":9123,"g":"Навести порядок"},{"k":"18e","x":1263,"y":9123,"g":"Навести порядок"},{"k":"19","x":898,"y":8041},{"k":"20","x":560,"y":9689},{"k":"20a","x":757,"y":10220,"g":"Приватность"},{"k":"20b","x":1010,"y":10220,"g":"Приватность"},{"k":"20c","x":757,"y":10664,"g":"Приватность"},{"k":"20d","x":1010,"y":10664,"g":"Приватность"}],"panels":[{"x":703,"y":907,"w":531,"h":490,"t":"Вход"},{"x":1336,"y":907,"w":1037,"h":490,"t":"Листать и искать"},{"x":2475,"y":907,"w":784,"h":490,"t":"Если хочется подробнее"},{"x":703,"y":2004,"w":784,"h":490,"t":"Загрузка"},{"x":703,"y":2555,"w":531,"h":490,"t":"Исправить и обрезать"},{"x":1589,"y":2004,"w":784,"h":490,"t":"Что ещё может понадобиться"},{"x":703,"y":3652,"w":531,"h":490,"t":"Не хочет ждать"},{"x":1336,"y":3652,"w":531,"h":934,"t":"Рассмотреть и сохранить"},{"x":1023,"y":5193,"w":278,"h":490,"t":"Настройки"},{"x":1716,"y":5193,"w":278,"h":490,"t":"Посмотреть"},{"x":1023,"y":6290,"w":278,"h":490,"t":"Не моё лицо"},{"x":703,"y":7387,"w":278,"h":490,"t":"Своя история"},{"x":1428,"y":7387,"w":531,"h":490,"t":"Правка"},{"x":703,"y":8484,"w":531,"h":490,"t":"Найти"},{"x":703,"y":9035,"w":784,"h":490,"t":"Навести порядок"},{"x":703,"y":10132,"w":531,"h":934,"t":"Приватность"}],"chapters":[{"num":"1","t":"Вход и сцены","desc":"Открыл занавес, пролистал сцены пальцем и взял одну","y":430},{"num":"2","t":"Своё фото","desc":"Самое важное место: добавить фото или видео с телефона за два касания","y":1527},{"num":"3","t":"Результат","desc":"Подождал за занавесом и получил четыре варианта","y":3175},{"num":"4","t":"Видео","desc":"Оживил удачный кадр","y":4716},{"num":"5","t":"Замена лица","desc":"Только своё лицо или взрослого, который согласился","y":5813},{"num":"6","t":"Мини-сериал","desc":"Одна фраза превращается в сцены, а сцены — в серию","y":6910},{"num":"7","t":"Мои работы","desc":"Вернулся, нашёл, скачал или спрятал","y":8007},{"num":"8","t":"Только для вас","desc":"Чтобы пользоваться спокойно, даже когда рядом люди","y":9655}],"main":[{"d":"M736 648 L1187 648","to":"02"},{"d":"M1369 648 L2326 648","to":"03"},{"d":"M933 2276 L1004 2276","to":"04b"},{"d":"M1186 2276 L1257 2276","to":"04c"},{"d":"M736 1745 L1440 1745","to":"05"},{"d":"M933 3924 L1004 3924","to":"06b"},{"d":"M736 3393 L1187 3393","to":"07"},{"d":"M736 4934 L874 4934","to":"08a"},{"d":"M1056 4934 L1247 4934","to":"08c"},{"d":"M1429 4934 L1567 4934","to":"09"},{"d":"M736 6031 L874 6031","to":"11"},{"d":"M1056 6031 L1254 6031","to":"11b"},{"d":"M1436 6031 L1574 6031","to":"12"},{"d":"M736 7128 L899 7128","to":"14"},{"d":"M1081 7128 L1279 7128","to":"15"},{"d":"M1461 7128 L1652 7128","to":"15c"},{"d":"M1834 7128 L1972 7128","to":"16"},{"d":"M2154 7128 L2303 7128","to":"17"},{"d":"M736 8225 L892 8225","to":"19"}],"sub":[{"d":"M645 836 L645 896 Q645 940 689 940 L697 940","to":"01a"},{"d":"M1278 836 L1278 896 Q1278 940 1322 940 L1330 940","to":"02a"},{"d":"M2417 836 L2417 896 Q2417 940 2461 940 L2469 940","to":"03a"},{"d":"M645 1933 L645 1993 Q645 2037 689 2037 L697 2037","to":"04a"},{"d":"M645 1993 L645 2544 Q645 2588 689 2588 L697 2588","to":"04d"},{"d":"M1531 1933 L1531 1993 Q1531 2037 1575 2037 L1583 2037","to":"05a"},{"d":"M645 3581 L645 3641 Q645 3685 689 3685 L697 3685","to":"06a"},{"d":"M1278 3581 L1278 3641 Q1278 3685 1322 3685 L1330 3685","to":"07a"},{"d":"M965 5122 L965 5182 Q965 5226 1009 5226 L1017 5226","to":"08b"},{"d":"M1658 5122 L1658 5182 Q1658 5226 1702 5226 L1710 5226","to":"09a"},{"d":"M965 6219 L965 6279 Q965 6323 1009 6323 L1017 6323","to":"11a"},{"d":"M645 7316 L645 7376 Q645 7420 689 7420 L697 7420","to":"13a"},{"d":"M1370 7316 L1370 7376 Q1370 7420 1414 7420 L1422 7420","to":"15a"},{"d":"M645 8413 L645 8473 Q645 8517 689 8517 L697 8517","to":"18a"},{"d":"M645 8473 L645 9024 Q645 9068 689 9068 L697 9068","to":"18c"},{"d":"M645 10061 L645 10121 Q645 10165 689 10165 L697 10165","to":"20a"}],"rail":["M108 474 L108 1519","M108 1571 L108 3167","M108 3219 L108 4708","M108 4760 L108 5805","M108 5857 L108 6902","M108 6954 L108 7999","M108 8051 L108 9647"],"labels":[{"x":961.5,"y":635,"t":"«Мне есть 18»"},{"x":1847.5,"y":635,"t":"вправо или «Примерить»"},{"x":1088,"y":1732,"t":"выбрать и «Готово»"},{"x":961.5,"y":3380,"t":"~40 секунд"},{"x":805,"y":4921,"t":"«Примерить»"},{"x":1151.5,"y":4921,"t":"«Снять видео за 24»"},{"x":1498,"y":4921,"t":"~2 минуты"},{"x":805,"y":6018,"t":"«Примерить»"},{"x":1155,"y":6018,"t":"«Заменить лицо за 8»"},{"x":1505,"y":6018,"t":"~50 секунд"},{"x":817.5,"y":7115,"t":"«Снять похожую»"},{"x":1180,"y":7115,"t":"«Разложить на сцены»"},{"x":1556.5,"y":7115,"t":"«Снять серию за 40»"},{"x":1903,"y":7115,"t":"~2 минуты"},{"x":2228.5,"y":7115,"t":"«Новая серия»"},{"x":814,"y":8212,"t":"открыть работу"}]},"chapters":[{"num":"1","title":"Вход и сцены","desc":"Открыл занавес, пролистал сцены пальцем и взял одну","steps":[{"key":"01","arrow":"«Мне есть 18»","panels":[{"title":"Вход","rows":[["01a","01b"]]}]},{"key":"02","arrow":"вправо или «Примерить»","panels":[{"title":"Листать и искать","rows":[["02a","02b","02c","02d"]]}]},{"key":"03","panels":[{"title":"Если хочется подробнее","rows":[["03a","03b","03c"]]}]}]},{"num":"2","title":"Своё фото","desc":"Самое важное место: добавить фото или видео с телефона за два касания","steps":[{"key":"04","arrow":"выбрать и «Готово»","panels":[{"title":"Загрузка","rows":[["04a","04b","04c"]],"links":[["04a","04b",""],["04b","04c",""]]},{"title":"Исправить и обрезать","rows":[["04d","04e"]]}]},{"key":"05","panels":[{"title":"Что ещё может понадобиться","rows":[["05a","05b","05c"]]}]}]},{"num":"3","title":"Результат","desc":"Подождал за занавесом и получил четыре варианта","steps":[{"key":"06","arrow":"~40 секунд","panels":[{"title":"Не хочет ждать","rows":[["06a","06b"]],"links":[["06a","06b",""]]}]},{"key":"07","panels":[{"title":"Рассмотреть и сохранить","rows":[["07a","07b"],["07c","07d"]]}]}]},{"num":"4","title":"Видео","desc":"Оживил удачный кадр","steps":[{"key":"08","arrow":"«Примерить»"},{"key":"08a","arrow":"«Снять видео за 24»","panels":[{"title":"Настройки","rows":[["08b"]]}]},{"key":"08c","arrow":"~2 минуты"},{"key":"09","panels":[{"title":"Посмотреть","rows":[["09a"]]}]}]},{"num":"5","title":"Замена лица","desc":"Только своё лицо или взрослого, который согласился","steps":[{"key":"10","arrow":"«Примерить»"},{"key":"11","arrow":"«Заменить лицо за 8»","panels":[{"title":"Не моё лицо","rows":[["11a"]]}]},{"key":"11b","arrow":"~50 секунд"},{"key":"12"}]},{"num":"6","title":"Мини-сериал","desc":"Одна фраза превращается в сцены, а сцены — в серию","steps":[{"key":"13","arrow":"«Снять похожую»","panels":[{"title":"Своя история","rows":[["13a"]]}]},{"key":"14","arrow":"«Разложить на сцены»"},{"key":"15","arrow":"«Снять серию за 40»","panels":[{"title":"Правка","rows":[["15a","15b"]]}]},{"key":"15c","arrow":"~2 минуты"},{"key":"16","arrow":"«Новая серия»"},{"key":"17"}]},{"num":"7","title":"Мои работы","desc":"Вернулся, нашёл, скачал или спрятал","steps":[{"key":"18","arrow":"открыть работу","panels":[{"title":"Найти","rows":[["18a","18b"]]},{"title":"Навести порядок","rows":[["18c","18d","18e"]]}]},{"key":"19"}]},{"num":"8","title":"Только для вас","desc":"Чтобы пользоваться спокойно, даже когда рядом люди","steps":[{"key":"20","panels":[{"title":"Приватность","rows":[["20a","20b"],["20c","20d"]]}]}]}]};
+const $ = (id) => document.getElementById(id);
+const vp = $('vp'), sizer = $('sizer'), map = $('map'), feed = $('feed'), viewer = $('viewer'), stage = $('stage');
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const L = MODEL.map, MARGIN = 28;
+// small — мельче этого экраны не нажимаются; near — крупнее этого масштаб при переходе не трогаем; big — крупнее не приближаем; first — начальный масштаб не мельче.
+const VIEW = { small: .6, near: .7, big: 2.1, first: .4 };
+let view = innerWidth <= 760 ? 'feed' : 'map', scale = .35, ox = MARGIN, oy = MARGIN, touched = false;
+let active = null;   // экран, на котором сейчас клиент
+const trail = [];    // пройденные экраны для «Назад»
+
+// ---------- Телефон ----------
+const BARS = '<b>9:41</b><svg width="66" height="13" viewBox="0 0 66 13"><rect y="8" width="3" height="4.5" rx="1"/><rect x="5" y="5.5" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="9.5" rx="1"/><rect x="15" y=".5" width="3" height="12" rx="1"/><path d="M23 5.3a8.6 8.6 0 0 1 13.2 0M25.8 7.7a5 5 0 0 1 7.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="29.6" cy="10.5" r="1.6"/><rect x="41.5" y=".5" width="22" height="12" rx="4" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="43.5" y="2.5" width="18" height="8" rx="2.2"/><path d="M65 4.7v3.6c.7-.3 1-1 1-1.8s-.3-1.5-1-1.8z" opacity=".5"/></svg>';
+function device(key, style) {
+  const m = MODEL.screens[key];
+  return `<span class="device" style="background:${m.bottom};${style || ''}"><img src="shots/${key}.webp" width="390" height="778" loading="lazy" decoding="async" alt="" draggable="false">` +
+    `<span class="ios${m.dark ? ' dark' : ''}" style="background:${m.top}">${BARS}</span><span class="home${m.darkB ? ' dark' : ''}" style="background:${m.bottom}"></span></span>`;
+}
+/** Положить поверх снимка живой экран. */
+function live(dev, key) {
+  if (!dev || dev.querySelector('iframe')) return;
+  const f = document.createElement('iframe');
+  f.title = key + ' · ' + MODEL.screens[key].t;
+  f.dataset.key = key;
+  f.src = 'screens/' + key + '.html';
+  loading++;
+  f.addEventListener('load', () => { loading = Math.max(0, loading - 1); f.classList.add('ready'); pump(); }, { once: true });
+  dev.insertBefore(f, dev.querySelector('.ios'));
+}
+
+// ---------- Карта ----------
+{
+  const s = L.w / L.devW;
+  const line = (list) => list.map((p) => `<path d="${p.d}"/>`).join('');
+  const hits = [...L.main, ...L.sub].map((p) => `<path class="hit" d="${p.d}" fill="none" data-to="${p.to}"><title>${esc(p.to + ' · ' + MODEL.screens[p.to].t)}</title></path>`).join('');
+  map.style.width = L.W + 'px';
+  map.style.height = L.H + 'px';
+  map.innerHTML =
+    L.panels.map((p) => `<section class="panel" style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px"><b>${esc(p.t)}</b></section>`).join('') +
+    `<svg id="lines" width="${L.W}" height="${L.H}" fill="none" stroke-linecap="round"><defs>` +
+    ['main', 'sub'].map((n) => `<marker id="a-${n}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--${n})"/></marker>`).join('') +
+    `</defs><g style="stroke:var(--rail)" stroke-width="1.75">${L.rail.map((d) => `<path d="${d}"/>`).join('')}</g>` +
+    `<g style="stroke:var(--sub)" stroke-width="1.75" marker-end="url(#a-sub)">${line(L.sub)}</g><g style="stroke:var(--main)" stroke-width="2" marker-end="url(#a-main)">${line(L.main)}</g>` +
+    `<g font-family="var(--font)" font-size="12.5" text-anchor="middle" stroke-width="6" paint-order="stroke" style="fill:var(--muted)">${L.labels.map((t) => `<text x="${t.x}" y="${t.y}" style="stroke:var(--${t.panel ? 'panel' : 'ground'})">${esc(t.t)}</text>`).join('')}</g>${hits}</svg>` +
+    `<header class="head"><h1>${esc(MODEL.meta.title)}</h1><p>${esc(MODEL.meta.lead)}</p><p>Путь идёт слева направо, состояния экрана лежат под ним. Нажмите на экран, чтобы приблизить: вблизи кнопки внутри работают и ведут дальше.</p></header>` +
+    L.chapters.map((c) => `<div class="chapter" style="top:${c.y}px"><h2><i>${c.num}</i>${esc(c.t)}</h2><p>${esc(c.desc)}</p></div>`).join('') +
+    L.cards.map((c) => {
+      const m = MODEL.screens[c.k], name = c.k + ' · ' + m.t;
+      return `<div class="card" id="screen-${c.k}" style="left:${c.x}px;top:${c.y}px;width:${L.w}px">` +
+        `<a class="cap" style="max-width:${L.caption}px" href="screens/${c.k}.html" target="_blank" title="${esc(m.note)}">${esc(name)}</a>` +
+        `<div class="slot" style="width:${L.w}px;height:${L.h}px">${device(c.k, `transform:scale(${s})`)}</div></div>`;
+    }).join('');
+}
+const cards = new Map([...map.querySelectorAll('.card')].map((el) => [el.id.slice(7), el]));
+
+// Живой экран грузится, когда карточка видна и показана достаточно крупно, — по четыре сразу.
+let loading = 0, flight = 0;
+const seen = new Set();
+const watch = new IntersectionObserver((list) => {
+  for (const { target, isIntersecting } of list) isIntersecting ? seen.add(target.id.slice(7)) : seen.delete(target.id.slice(7));
+  pump();
+}, { root: vp, rootMargin: '40px' });
+for (const el of cards.values()) watch.observe(el);
+function pump() {
+  if (view !== 'map' || scale < VIEW.small || flight) return;
+  for (const key of seen) {
+    if (loading >= 4) return;
+    live(cards.get(key).querySelector('.device'), key);
+  }
+}
+
+// ---------- Масштаб и движение ----------
+function draw() {
+  ox = Math.max(MARGIN, (vp.clientWidth - L.W * scale) / 2);
+  oy = Math.max(MARGIN, (vp.clientHeight - L.H * scale) / 2);
+  sizer.style.width = L.W * scale + ox * 2 + 'px';
+  sizer.style.height = L.H * scale + oy * 2 + 'px';
+  map.style.transform = `translate(${ox}px,${oy}px) scale(${scale})`;
+  map.style.setProperty('--z', scale);
+  map.classList.toggle('still', scale < VIEW.small);
+  $('zpct').textContent = Math.round(scale * 100) + '%';
+  pump();
+}
+function start() { scale = Math.min(1, Math.max(VIEW.first, (vp.clientWidth - MARGIN * 2) / L.W)); draw(); }
+function fitAll() { touched = true; stop(); scale = Math.max(.018, Math.min((vp.clientWidth - 56) / L.W, (vp.clientHeight - 56) / L.H)); draw(); vp.scrollTo(0, 0); }
+function zoom(value, x = vp.clientWidth / 2, y = vp.clientHeight / 2) {
+  stop();
+  const px = (vp.scrollLeft + x - ox) / scale, py = (vp.scrollTop + y - oy) / scale;
+  scale = Math.max(.025, Math.min(5, value));
+  touched = true;
+  draw();
+  vp.scrollTo(px * scale + ox - x, py * scale + oy - y);
+}
+function stop() { cancelAnimationFrame(flight); flight = 0; }
+/** Плавно перенести карту: точка карты (mx, my) встаёт в точку окна (sx, sy) при масштабе to. */
+function fly(mx, my, to, sx, sy) {
+  stop();
+  touched = true;
+  const s0 = scale, x0 = (vp.scrollLeft + sx - ox) / scale, y0 = (vp.scrollTop + sy - oy) / scale;
+  const at = (k) => {
+    scale = s0 * Math.pow(to / s0, k);
+    // При смене масштаба точка едет по карте быстрее там, где мельче, — иначе цель успевает улететь за край.
+    const m = Math.abs(to - s0) < .001 ? k : (1 / s0 - 1 / scale) / (1 / s0 - 1 / to);
+    draw();
+    vp.scrollTo((x0 + (mx - x0) * m) * scale + ox - sx, (y0 + (my - y0) * m) * scale + oy - sy);
+  };
+  if (calm) return at(1);
+  const t0 = performance.now(), ms = 520;
+  const tick = (t) => {
+    const p = Math.min(1, (t - t0) / ms);
+    at(p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+    flight = p < 1 ? requestAnimationFrame(tick) : 0;
+    if (!flight) pump();
+  };
+  flight = requestAnimationFrame(tick);
+}
+/** Показать экран целиком. big — приблизить, даже если карта уже крупная. */
+function center(key, big, instant) {
+  const c = L.cards.find((x) => x.k === key);
+  if (!c) return;
+  if (active) cards.get(active)?.classList.remove('on');
+  active = key;
+  const card = cards.get(key);
+  card.classList.add('on');
+  card.querySelector('img').loading = 'eager';
+  const m = MODEL.screens[key];
+  $('info').innerHTML = `<strong>${esc(key + ' · ' + m.t)}</strong><span>${esc(m.note)}</span>`;
+  $('info').hidden = false;
+  const floor = $('zoom').getBoundingClientRect().top, ceil = vp.clientWidth < 1100 ? $('tabs').getBoundingClientRect().bottom : 0;
+  const top = c.y - 34, h = L.h + 34;
+  const fit = Math.min((vp.clientWidth - 32) / L.w, (floor - ceil - 24) / h);
+  const to = Math.min(fit, big || scale < VIEW.near ? VIEW.big : scale);
+  const go = [c.x + L.w / 2, top + h / 2, to, vp.clientWidth / 2, ceil + (floor - ceil) / 2];
+  if (instant) { scale = to; touched = true; draw(); vp.scrollTo(go[0] * to + ox - go[3], go[1] * to + oy - go[4]); }
+  else fly(...go);
+  live(card.querySelector('.device'), key);
+  address(key);
+}
+function address(key) { try { history.replaceState(history.state, '', key ? '#' + key : location.pathname + location.search); } catch (err) {} }
+
+// ---------- Переходы по карте ----------
+function open(key, { from, big } = {}) {
+  if (!MODEL.screens[key]) return;
+  if (from && from !== key) { trail.push(from); if (trail.length > 60) trail.shift(); }
+  else if (!from) trail.length = 0;
+  center(key, big);
+  backButton();
+}
+function back() {
+  const key = trail.pop();
+  if (key) center(key);
+  backButton();
+}
+function backButton() { $('back').hidden = $('back-sep').hidden = !trail.length; }
+addEventListener('message', (e) => {
+  const d = e.data || {};
+  if (!d.proto) return;
+  const f = [...document.querySelectorAll('iframe')].find((x) => x.contentWindow === e.source);
+  if (!f) return;
+  const inViewer = viewer.contains(f);
+  if (d.proto === 'go') inViewer ? follow(d.to) : open(d.to, { from: f.dataset.key });
+  else if (d.proto === 'back') inViewer ? closeViewer() : back();
+  else if (inViewer) return;
+  else if (d.proto === 'zoomkey') zoomKey(d.sign);
+  else if (d.proto === 'zoom') { const r = f.getBoundingClientRect(); wheelZoom(d.dy, r.left + d.x * r.width / f.offsetWidth, r.top + d.y * r.height / f.offsetHeight); }
+});
+map.addEventListener('click', (e) => {
+  const cap = e.target.closest('.cap');
+  if (cap) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return; // открыть страницу экрана отдельно
+    e.preventDefault();
+    return open(cap.parentNode.id.slice(7), { big: true });
+  }
+  const hit = e.target.closest('.hit');
+  if (hit) return open(hit.dataset.to, { big: true });
+  const card = e.target.closest('.card');
+  if (card && map.classList.contains('still')) open(card.id.slice(7), { big: true });
+});
+
+// ---------- Лента ----------
+const order = []; // все экраны по порядку: шаг, затем его состояния
+const chapterOf = {};
+feed.innerHTML = '<div class="fin">' + `<h1>${esc(MODEL.meta.title)}</h1><p>${esc(MODEL.meta.lead)}</p>` + MODEL.chapters.map((ch) => {
+  const shot = (key, arrow) => {
+    const m = MODEL.screens[key];
+    return `<button type="button" class="shot" data-key="${key}"><span class="slot">${device(key)}</span><strong>${esc(key + ' · ' + m.t)}</strong><small>${esc(m.note)}</small>${arrow ? `<em>${esc(arrow)} →</em>` : ''}</button>`;
+  };
+  for (const st of ch.steps) for (const key of [st.key, ...(st.panels ?? []).flatMap((p) => p.rows.flat())]) { order.push(key); chapterOf[key] = ch; }
+  return `<section class="fch"><h2><i>${ch.num}</i>${esc(ch.title)}</h2><p>${esc(ch.desc)}</p><div class="row">${ch.steps.map((s) => shot(s.key, s.arrow)).join('')}</div>` +
+    ch.steps.filter((s) => s.panels?.length).map((s) => `<h3>Состояния экрана ${esc(s.key + ' · ' + MODEL.screens[s.key].t)}</h3><div class="row">` +
+      s.panels.map((p) => `<div class="group"><b>${esc(p.title)}</b><div>${p.rows.flat().map((k) => shot(k)).join('')}</div></div>`).join('') + '</div>').join('') + '</section>';
+}).join('') + '</div>';
+feed.addEventListener('click', (e) => { const b = e.target.closest('.shot'); if (b) openViewer(b.dataset.key); });
+
+// ---------- Просмотр одного экрана ----------
+let shown = null;
+const vtrail = [];
+function showScreen(key) {
+  shown = key;
+  const m = MODEL.screens[key], i = order.indexOf(key);
+  $('vpos').textContent = `${chapterOf[key].title} · ${i + 1} из ${order.length}`;
+  $('vname').textContent = key + ' · ' + m.t;
+  $('vnote').textContent = m.note;
+  $('vprev').disabled = i === 0;
+  $('vnext').disabled = i === order.length - 1;
+  $('vback').hidden = !vtrail.length;
+  stage.innerHTML = `<div class="slot">${device(key).replace('loading="lazy"', 'fetchpriority="high"')}</div>`;
+  fitStage();
+  live(stage.querySelector('.device'), key);
+  // Соседний снимок заранее: листается без белой вспышки.
+  for (const k of [order[i + 1], order[i - 1]]) if (k) new Image().src = 'shots/' + k + '.webp';
+  address(key);
+}
+function fitStage() {
+  const slot = stage.firstElementChild;
+  if (!slot) return;
+  const k = Math.min(1, (stage.clientWidth - 24) / 390, (stage.clientHeight - 8) / 844);
+  slot.style.cssText = `width:${390 * k}px;height:${844 * k}px;margin:${-422 * k}px 0 0 ${-195 * k}px;border-radius:${48 * k}px`;
+  slot.firstElementChild.style.transform = `scale(${k})`;
+}
+function openViewer(key) {
+  vtrail.length = 0;
+  if (!viewer.open) {
+    // Кнопка «назад» телефона закрывает просмотр, а не уводит со страницы.
+    history.pushState({ viewer: true }, '', '#' + key);
+    viewer.showModal();
+  }
+  showScreen(key);
+  $('vclose').focus({ preventScroll: true });
+}
+function closeViewer() { if (history.state?.viewer) history.back(); else hideViewer(); }
+function hideViewer() {
+  if (!viewer.open) return;
+  const key = shown;
+  viewer.close();
+  stage.innerHTML = '';
+  address(null);
+  const b = feed.querySelector(`.shot[data-key="${key}"]`);
+  b?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+  b?.focus({ preventScroll: true });
+}
+function follow(key) { if (!MODEL.screens[key] || key === shown) return; vtrail.push(shown); showScreen(key); }
+function step(d) { const k = order[order.indexOf(shown) + d]; if (k) { vtrail.length = 0; showScreen(k); } }
+addEventListener('popstate', () => { if (viewer.open && !history.state?.viewer) hideViewer(); });
+viewer.addEventListener('cancel', (e) => { e.preventDefault(); closeViewer(); });
+viewer.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); });
+$('vclose').onclick = closeViewer;
+$('vprev').onclick = () => step(-1);
+$('vnext').onclick = () => step(1);
+$('vback').onclick = () => { const k = vtrail.pop(); if (k) showScreen(k); };
+{ // смахивание по подписи
+  const nav = viewer.querySelector('.vnav');
+  let x0 = null;
+  nav.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  nav.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 48) step(dx < 0 ? 1 : -1); }, { passive: true });
+}
+
+// ---------- Вид, кнопки, мышь, касания ----------
+function setView(next) {
+  view = next;
+  for (const b of $('tabs').children) b.setAttribute('aria-pressed', String(b.dataset.view === view));
+  vp.hidden = $('zoom').hidden = view !== 'map';
+  feed.hidden = view !== 'feed';
+  if (view !== 'map') $('info').hidden = true;
+  if (view === 'map' && !touched) { start(); vp.scrollTo(0, 0); }
+  // Остальные снимки карты догружаются следом, чтобы при движении по ней не мелькали пустые экраны.
+  if (view === 'map') setTimeout(() => { for (const i of map.querySelectorAll('img')) i.loading = 'eager'; }, 1500);
+}
+$('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.dataset.view !== view) { address(null); setView(b.dataset.view); } });
+$('back').onclick = back;
+$('zout').onclick = () => zoom(scale / 1.25);
+$('zin').onclick = () => zoom(scale * 1.25);
+$('zpct').onclick = () => zoom(1);
+$('zfit').onclick = fitAll;
+function zoomKey(k) { k === '0' ? fitAll() : zoom(scale * (k === '-' ? .8 : 1.25)); }
+function wheelZoom(dy, x, y) { zoom(scale * Math.exp(-Math.max(-55, Math.min(55, dy)) * .008), x, y); }
+document.addEventListener('keydown', (e) => {
+  if (view !== 'map' || viewer.open) return;
+  if (e.key === 'Escape') return back();
+  if ((e.ctrlKey || e.metaKey) && ['=', '+', '-', '0'].includes(e.key)) { e.preventDefault(); zoomKey(e.key); }
+});
+vp.addEventListener('wheel', (e) => {
+  stop();
+  if (!e.ctrlKey && !e.metaKey) return;
+  e.preventDefault();
+  wheelZoom(e.deltaY, e.clientX, e.clientY);
+}, { passive: false });
+let drag = null, dragged = false;
+vp.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a, .hit')) return;
+  stop();
+  drag = { x: e.clientX, y: e.clientY, l: vp.scrollLeft, t: vp.scrollTop, moved: false };
+});
+addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 4) return;
+  if (!drag.moved) { drag.moved = true; touched = true; vp.classList.add('drag'); try { vp.setPointerCapture(e.pointerId); } catch (err) {} }
+  vp.scrollTo(drag.l + drag.x - e.clientX, drag.t + drag.y - e.clientY);
+});
+// Протащили карту — это не нажатие на экран под курсором.
+for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { dragged = !!drag?.moved; drag = null; vp.classList.remove('drag'); setTimeout(() => { dragged = false; }); });
+vp.addEventListener('click', (e) => { if (dragged) { e.stopPropagation(); e.preventDefault(); } }, true);
+let pinch = null;
+vp.addEventListener('touchstart', (e) => {
+  if (e.touches.length !== 2) return;
+  const [a, b] = e.touches;
+  pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), scale };
+}, { passive: true });
+vp.addEventListener('touchmove', (e) => {
+  if (!pinch || e.touches.length !== 2) return;
+  e.preventDefault();
+  const [a, b] = e.touches;
+  zoom(pinch.scale * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pinch.d, (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+}, { passive: false });
+vp.addEventListener('touchend', () => { pinch = null; }, { passive: true });
+
+const first = (/^#([0-9]{2}[a-z]?)$/.exec(location.hash) || [])[1];
+setView(view);
+if (first && MODEL.screens[first]) {
+  if (view === 'map') center(first, true, true);
+  else { address(null); openViewer(first); }
+}
+new ResizeObserver(() => { if (view === 'map') touched ? draw() : start(); }).observe(vp);
+new ResizeObserver(fitStage).observe(stage);
+</script>
+</body>
+</html>

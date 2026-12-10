@@ -121,6 +121,8 @@
   @media (max-width: 760px) {
     #where { left: 10px; top: calc(10px + env(safe-area-inset-top, 0px)); } #tabs { right: 10px; top: calc(10px + env(safe-area-inset-top, 0px)); } #zoom { right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
     .ui :is(button, a) { height: 40px; padding: 0 12px; }
+    /* Пять вариантов и «Карта / Лента» помещаются в строку и на 360 px. */
+    #where { gap: 0; } #where :is(button, a) { padding: 0; min-width: 0; width: clamp(29px, 8.8vw, 38px); } #tabs :is(button, a) { padding: 0 9px; }
     #where span.w, #zfit, #zfit-sep { display: none; }
     .fin { padding: calc(84px + env(safe-area-inset-top, 0px)) 16px 64px; }
     .fch { margin-top: 48px; }
@@ -140,7 +142,7 @@
 <nav id="where" class="ui" aria-label="Варианты концепта">
   <a href="../../" title="Все варианты" aria-label="Все варианты">‹<span class="w">&nbsp;Варианты</span></a>
   <span class="sep"></span>
-  <a href="../../a/cjm/" data-v="a" aria-current="page">A<span class="w">&nbsp;Диалог</span></a><a href="../../b/cjm/" data-v="b">B<span class="w">&nbsp;Студия</span></a><a href="../../c/cjm/" data-v="c">C<span class="w">&nbsp;Витрина</span></a>
+  <a href="../../a/cjm/" data-v="a" aria-current="page">A<span class="w">&nbsp;Диалог</span></a><a href="../../b/cjm/" data-v="b">B<span class="w">&nbsp;Студия</span></a><a href="../../c/cjm/" data-v="c">C<span class="w">&nbsp;Витрина</span></a><a href="../../d/cjm/" data-v="d">D<span class="w">&nbsp;Кабаре</span></a><a href="../../e/cjm/" data-v="e">E<span class="w">&nbsp;Полночь</span></a>
 </nav>
 <div id="tabs" class="ui" role="group" aria-label="Вид">
   <button type="button" data-view="map" aria-pressed="true">Карта</button>
