@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>01b · Как это работает — Kadro A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Piazzolla:ital,opsz,wght@0,8..30,400..700;1,8..30,400..600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="proto.css">
+<style>#toast{visibility:hidden!important}</style>
+</head>
+<body data-py="0">
+
+
+<header class="cbar">
+  <p>Концепт · вариант A · рабочее название Kadro<span class="credit"> · Фото-заглушки: Wikimedia Commons, CC0 / общественное достояние</span></p>
+  <nav aria-label="Варианты концепта">
+    <a href="../index.html">← Все варианты</a>
+    <span class="cur" aria-current="page">A «Диалог»</span>
+    <a href="../b/">Вариант B</a>
+    <a href="../c/">Вариант C</a>
+  </nav>
+</header>
+
+<div class="app">
+  <aside class="sb" id="sb" aria-label="Навигация и история" inert="">
+    <div class="sb-top">
+      <a class="brand" href="#" data-act="new" aria-label="Kadro, новая генерация"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 9.5V5.5A2.5 2.5 0 0 1 5.5 3h4M18.5 3h4A2.5 2.5 0 0 1 25 5.5v4M25 18.5v4a2.5 2.5 0 0 1-2.5 2.5h-4M9.5 25h-4A2.5 2.5 0 0 1 3 22.5v-4" fill="none" stroke="#1C1A17" stroke-width="2.3" stroke-linecap="round"></path><circle cx="14" cy="14" r="3.4" fill="#2340B8"></circle></svg>Kadro</a>
+      <button class="icon-btn sb-close" data-act="sb-close" aria-label="Закрыть меню"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+    </div>
+    <button class="new-btn" data-act="new"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>Новая генерация</button>
+    <nav class="sb-nav" aria-label="Разделы">
+      <button class="nav-item" data-act="library" id="navLib"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg>Библиотека</button>
+      <button class="nav-item" data-act="me"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>Мой образ<span class="ok-badge" title="Подтверждено селфи"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></span></button>
+      <button class="nav-item" data-act="chars"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Персонажи<span class="stack" id="charStack"><svg class="ava" width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#E8DDC6"></circle><path d="M8.9 36.6C10.5 30 15 26.6 20 26.6s9.5 3.4 11.1 10A20 20 0 0 1 8.9 36.6z" fill="#3B3730"></path><circle cx="20" cy="17" r="7.4" fill="#3B3730"></circle><path d="M12 13.6c.8-5.4 15.2-5.4 16 0z" fill="#2340B8"></path><path d="M26 13.6h5.5" stroke="#2340B8" stroke-width="2.4" stroke-linecap="round"></path></svg><svg class="ava" width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#E6DACF"></circle><path d="M8.9 36.6C10.5 30 15 26.6 20 26.6s9.5 3.4 11.1 10A20 20 0 0 1 8.9 36.6z" fill="#3B3730"></path><circle cx="20" cy="17" r="7.4" fill="#3B3730"></circle><circle cx="20" cy="8.4" r="4" fill="#3B3730"></circle></svg><svg class="ava" width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#EBDCC2"></circle><path d="M8.9 36.6C10.5 30 15 26.6 20 26.6s9.5 3.4 11.1 10A20 20 0 0 1 8.9 36.6z" fill="#3B3730"></path><circle cx="20" cy="17" r="7.4" fill="#3B3730"></circle><path d="M13.4 13.5 13.6 5.6l5.2 4.4zM26.6 13.5l-.2-7.9-5.2 4.4z" fill="#3B3730"></path><path d="M10 19h5M10 21.5l5-1M30 19h-5M30 21.5l-5-1" stroke="#3B3730" stroke-width="1" stroke-linecap="round"></path></svg></span></button>
+    </nav>
+    <div class="sb-scroll" id="sbScroll"><div class="sb-h">Проекты</div><button class="hist-item" data-act="project" data-p="zerno"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg><span class="t">Кофейня «Зерно»</span><span class="cnt">1</span></button><button class="hist-item" data-act="project" data-p="courier"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg><span class="t">Сериал про курьера</span><span class="cnt">1</span></button><button class="hist-item" data-act="project" data-p="family"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg><span class="t">Семейный альбом</span><span class="cnt">2</span></button><div class="sb-h">История</div><div class="sb-sub">Сегодня</div><button class="hist-item" data-act="open" data-id="coffee"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"></path></svg><span class="t">Реклама кофейни «Зерно»</span><span class="run" title="Идёт генерация"></span><span class="sr-only">идёт генерация</span></button><button class="hist-item" data-act="open" data-id="courier"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"></path><path d="m6.2 5.3 3.1 3.9"></path><path d="m12.4 3.4 3.1 4"></path><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path></svg><span class="t">Курьер Макс. Серия 1</span></button><div class="sb-sub">Вчера</div><button class="hist-item" data-act="open" data-id="cat"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"></path></svg><span class="t">Рыжий кот в вечернем парке</span></button><button class="hist-item" data-act="open" data-id="family"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9h.01"></path><path d="M15 9h.01"></path></svg><span class="t">Семейное фото в стиле 60-х</span></button><div class="sb-sub">На этой неделе</div><button class="hist-item" data-act="open" data-id="cafe"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"></path></svg><span class="t">Портрет в кафе у окна</span></button><button class="hist-item" data-act="open" data-id="ny"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"></path></svg><span class="t">Открытка к Новому году</span></button></div>
+    <div class="balance">
+      <div class="bonus" id="bonus">
+        <svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"></path></svg>
+        <p><b>+30% кредитов</b> к первому пополнению. Покажем один раз.</p>
+        <button data-act="bonus-x" aria-label="Скрыть предложение"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+      </div>
+      <div class="bal-row">
+        <span class="bal-num" id="balNum">238</span><svg class="i i-fill " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14a1 1 0 0 1-.8-1.6l9.9-10.2a.5.5 0 0 1 .9.5l-1.9 6A1 1 0 0 0 13 10h7a1 1 0 0 1 .8 1.6l-9.9 10.2a.5.5 0 0 1-.9-.5l1.9-6A1 1 0 0 0 11 14z"></path></svg><span class="lbl">кредитов</span>
+        <button class="topup" data-act="topup">Пополнить</button>
+      </div>
+      <p class="plan">План «Старт»: 300 кредитов в месяц, следующее начисление 1 января</p>
+    </div>
+  </aside>
+  <div class="scrim" data-act="sb-close"></div>
+
+  <main class="main" id="main">
+    <header class="top">
+      <button class="icon-btn menu-btn" data-act="sb-open" aria-label="Открыть меню" aria-controls="sb" data-go="01c"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></button>
+      <div class="top-title"><h1 id="topTitle">Новая генерация</h1><span class="proj" id="topProj"></span></div>
+      <div class="top-right">
+        <button class="icon-btn newchat-btn" data-act="new" aria-label="Новая генерация" data-go="01"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.4 2.6a2.1 2.1 0 1 1 3 3L12 15l-4 1 1-4Z"></path></svg></button>
+        <button class="bal-pill" data-act="topup" aria-label="Баланс, пополнить" data-go="01f"><span id="balPill">238</span><svg class="i i-fill " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14a1 1 0 0 1-.8-1.6l9.9-10.2a.5.5 0 0 1 .9.5l-1.9 6A1 1 0 0 0 13 10h7a1 1 0 0 1 .8 1.6l-9.9 10.2a.5.5 0 0 1-.9-.5l1.9-6A1 1 0 0 0 11 14z"></path></svg></button>
+      </div>
+    </header>
+
+    <div class="view" id="view" tabindex="-1" data-st="1059"><div class="col new">
+    <section class="hello">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 9.5V5.5A2.5 2.5 0 0 1 5.5 3h4M18.5 3h4A2.5 2.5 0 0 1 25 5.5v4M25 18.5v4a2.5 2.5 0 0 1-2.5 2.5h-4M9.5 25h-4A2.5 2.5 0 0 1 3 22.5v-4" fill="none" stroke="#1C1A17" stroke-width="2.3" stroke-linecap="round"></path><circle cx="14" cy="14" r="3.4" fill="#2340B8"></circle></svg>
+      <h1 class="display">Что снимем сегодня?</h1>
+      <p class="lede">Опишите кадр своими словами. Kadro сделает фото, оживит его в видео или соберёт целую серию с вашими героями.</p>
+    </section>
+    <aside class="promo" aria-label="Бонус"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"></path></svg><p><b>Первая генерация — бесплатно.</b> Кредиты начнём списывать со второй.</p><button class="x" data-act="promo-x" aria-label="Скрыть"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></aside>
+    <section aria-label="С чего начать">
+      <div class="entries">
+        <button class="entry" data-act="entry" data-mode="photo" data-go="02"><span class="entry-pic ep-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Woman_with_to-go_coffee_%28Unsplash%29.jpg/330px-Woman_with_to-go_coffee_%28Unsplash%29.jpg" alt="" loading="lazy"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Two_Hands_Cafe_latte_art_%28Unsplash%29.jpg/330px-Two_Hands_Cafe_latte_art_%28Unsplash%29.jpg" alt="" loading="lazy"></span><span class="entry-name">Фото</span><span class="entry-desc">Портрет, открытка, реклама. По описанию или по вашему фото</span></button>
+        <button class="entry" data-act="entry" data-mode="video" data-go="05a"><span class="entry-pic ep-video"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sunset_reflected_in_the_sea%27s_waves_%28Unsplash%29.jpg/500px-Sunset_reflected_in_the_sea%27s_waves_%28Unsplash%29.jpg" alt="" loading="lazy"><span class="pl"><svg class="i i-fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.9l11.6-7.4a1 1 0 0 0 0-1.7L8.5 3.7A1 1 0 0 0 7 4.6z"></path></svg></span></span><span class="entry-name">Видео</span><span class="entry-desc">Оживит фото или снимет ролик по описанию, 5–10 секунд</span></button>
+        <button class="entry" data-act="entry" data-mode="face" data-go="08"><span class="entry-pic ep-face"><svg class="ava" width="52" height="52" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#DFE3F2"></circle><path d="M8.9 36.6C10.5 30 15 26.6 20 26.6s9.5 3.4 11.1 10A20 20 0 0 1 8.9 36.6z" fill="#3B3730"></path><circle cx="20" cy="17" r="7.4" fill="#3B3730"></circle></svg><span class="arrow"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span><span class="tgt"><svg class="illu" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Иллюстрация: семейное фото на даче в стиле 60-х">
+  <rect width="240" height="300" fill="#F6F1E6"></rect>
+  <rect x="16" y="16" width="208" height="238" fill="#D7C7A4"></rect>
+  <rect x="16" y="16" width="208" height="128" fill="#E1D4B5"></rect>
+  <circle cx="64" cy="58" r="15" fill="#ECE2C8"></circle>
+  <path d="M16 176c44-10 104-4 208-14v92H16z" fill="#B9A27A"></path>
+  <path d="M146 160v-48l32-24 32 24v48z" fill="#A58D66"></path>
+  <path d="M140 114l38-30 38 30" fill="none" stroke="#6E5B40" stroke-width="5" stroke-linejoin="round"></path>
+  <rect x="168" y="118" width="20" height="20" fill="#E7DAB9"></rect>
+  <path d="M72 254c-2-48 8-86 26-88 18 2 26 40 24 88z" fill="#4C3F2D"></path>
+  <circle cx="97" cy="146" r="15" fill="#4C3F2D"></circle>
+  <ellipse cx="97" cy="127" rx="15.5" ry="13" fill="#3A2F21"></ellipse>
+  <path d="M120 254c0-52 8-84 28-86 20 2 26 34 26 86z" fill="#3F3527"></path>
+  <circle cx="148" cy="142" r="15" fill="#3F3527"></circle>
+  <path d="M133 138c2-13 28-13 30 0z" fill="#2E261B"></path>
+  
+  
+</svg></span></span><span class="entry-name">Замена лица</span><span class="entry-desc">Ваше лицо в любом кадре. Только с вашего согласия</span></button>
+        <button class="entry" data-act="entry" data-mode="series" data-go="12"><span class="entry-pic ep-series"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Speeding_Scooters_%28Unsplash%29.jpg/330px-Speeding_Scooters_%28Unsplash%29.jpg" alt="" loading="lazy"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Brindle_cat_on_roof_%282020%3B_cropped_2025%29.jpg/330px-Brindle_cat_on_roof_%282020%3B_cropped_2025%29.jpg" alt="" loading="lazy"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Modified_Maverick_pizza_without_Italian_sausage_in_a_box_on_an_outdoor_table.jpg/330px-Modified_Maverick_pizza_without_Italian_sausage_in_a_box_on_an_outdoor_table.jpg" alt="" loading="lazy"></span><span class="entry-name">Мини-сериал</span><span class="entry-desc">Свои герои, раскадровка и озвучка. Серия за пару минут</span></button>
+      </div>
+    </section>
+    <section aria-labelledby="presetsH">
+      <div class="sec-h"><h2 id="presetsH">Готовые сцены</h2><span class="count">80+ сцен</span><button class="link" data-act="toast" data-msg="Здесь откроется каталог всех сцен с поиском" data-toast="Каталог всех сцен с поиском">Все сцены</button></div>
+      <div class="preset-row" role="list">
+        <article class="preset own" role="listitem">
+          <div class="preset-pic"><div><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.2 6.8a1 1 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8l-1.3 4.4a.5.5 0 0 0 .6.6l4.4-1.3a2 2 0 0 0 .8-.5z"></path><path d="m15 5 4 4"></path></svg>Любая идея своими словами</div></div>
+          <h3>Свой промпт</h3>
+          <span class="mode-tag"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"></path></svg>Фото</span>
+          <button class="use" data-act="own" data-go="02">Написать</button>
+        </article>
+        <article class="preset" role="listitem">
+      <div class="preset-pic"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Smiling_woman_by_a_window_%28Unsplash_NoRsyXmHGpI%29.jpg/500px-Smiling_woman_by_a_window_%28Unsplash_NoRsyXmHGpI%29.jpg" alt="" width="172" height="215" loading="eager"></div>
+      <h3>Портрет в кафе у окна</h3>
+      <span class="mode-tag"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"></path></svg>Фото</span>
+      <button class="use" data-act="preset" data-i="0" aria-label="Использовать сцену «Портрет в кафе у окна»" data-go="02">Использовать</button>
+    </article><article class="preset" role="listitem">
+      <div class="preset-pic"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Ginger_cat_on_the_street08.jpg/500px-Ginger_cat_on_the_street08.jpg" alt="" width="172" height="215" loading="eager"></div>
+      <h3>Рыжий кот в парке</h3>
+      <span class="mode-tag"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"></path></svg>Фото</span>
+      <button class="use" data-act="preset" data-i="1" aria-label="Использовать сцену «Рыжий кот в парке»" data-go="02">Использовать</button>
+    </article><article class="preset" role="listitem">
+      <div class="preset-pic"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Foamy_latte_art_%28Unsplash%29.jpg/500px-Foamy_latte_art_%28Unsplash%29.jpg" alt="" width="172" height="215" loading="eager"></div>
+      <h3>Реклама кофейни</h3>
+      <span class="mode-tag"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg>Видео</span>
+      <button class="use" data-act="preset" data-i="2" aria-label="Использовать сцену «Реклама кофейни»" data-go="02">Использовать</button>
+    </article><article class="preset" role="listitem">
+      <div class="preset-pic"><svg class="illu" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Иллюстрация: семейное фото на даче в стиле 60-х">
+  <rect width="240" height="300" fill="#F6F1E6"></rect>
+  <rect x="16" y="16" width="208" height="238" fill="#D7C7A4"></rect>
+  <rect x="16" y="16" width="208" height="128" fill="#E1D4B5"></rect>
+  <circle cx="64" cy="58" r="15" fill="#ECE2C8"></circle>
+  <path d="M16 176c44-10 104-4 208-14v92H16z" fill="#B9A27A"></path>
+  <path d="M146 160v-48l32-24 32 24v48z" fill="#A58D66"></path>
+  <path d="M140 114l38-30 38 30" fill="none" stroke="#6E5B40" stroke-width="5" stroke-linejoin="round"></path>
+  <rect x="168" y="118" width="20" height="20" fill="#E7DAB9"></rect>
+  <path d="M72 254c-2-48 8-86 26-88 18 2 26 40 24 88z" fill="#4C3F2D"></path>
+  <circle cx="97" cy="146" r="15" fill="#4C3F2D"></circle>
+  <ellipse cx="97" cy="127" rx="15.5" ry="13" fill="#3A2F21"></ellipse>
+  <path d="M120 254c0-52 8-84 28-86 20 2 26 34 26 86z" fill="#3F3527"></path>
+  <circle cx="148" cy="142" r="15" fill="#3F3527"></circle>
+  <path d="M133 138c2-13 28-13 30 0z" fill="#2E261B"></path>
+  
+  
+</svg></div>
+      <h3>Семейное фото, 60-е</h3>
+      <span class="mode-tag"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9h.01"></path><path d="M15 9h.01"></path></svg>Замена лица</span>
+      <button class="use" data-act="preset" data-i="3" aria-label="Использовать сцену «Семейное фото, 60-е»" data-go="02">Использовать</button>
+    </article><article class="preset" role="listitem">
+      <div class="preset-pic"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Speeding_Scooters_%28Unsplash%29.jpg/500px-Speeding_Scooters_%28Unsplash%29.jpg" alt="" width="172" height="215" loading="eager"></div>
+      <h3>Курьер-супергерой</h3>
+      <span class="mode-tag"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"></path><path d="m6.2 5.3 3.1 3.9"></path><path d="m12.4 3.4 3.1 4"></path><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path></svg>Мини-сериал</span>
+      <button class="use" data-act="preset" data-i="4" aria-label="Использовать сцену «Курьер-супергерой»" data-go="02">Использовать</button>
+    </article><article class="preset" role="listitem">
+      <div class="preset-pic"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Seasonal_lit_status.jpg/500px-Seasonal_lit_status.jpg" alt="" width="172" height="215" loading="eager"></div>
+      <h3>Открытка к Новому году</h3>
+      <span class="mode-tag"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"></path></svg>Фото</span>
+      <button class="use" data-act="preset" data-i="5" aria-label="Использовать сцену «Открытка к Новому году»" data-go="02">Использовать</button>
+    </article><article class="preset" role="listitem">
+      <div class="preset-pic"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Novovasilevka_sunset.JPG/500px-Novovasilevka_sunset.JPG" alt="" width="172" height="215" loading="eager"></div>
+      <h3>Дача на закате</h3>
+      <span class="mode-tag"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg>Видео</span>
+      <button class="use" data-act="preset" data-i="6" aria-label="Использовать сцену «Дача на закате»" data-go="02">Использовать</button>
+    </article>
+      </div>
+    </section>
+    <section aria-labelledby="howH">
+      <div class="sec-h"><h2 id="howH">Как это работает</h2></div>
+      <ol class="steps">
+        <li class="step"><span class="step-n">1</span><h3>Опишите кадр</h3><p>Словами, как другу. Или возьмите готовую сцену и поправьте под себя.</p></li>
+        <li class="step"><span class="step-n">2</span><h3>Выберите лучший</h3><p>Kadro покажет до четырёх вариантов. Нажмите на понравившийся — он будет обведён.</p></li>
+        <li class="step"><span class="step-n">3</span><h3>Оживите и поделитесь</h3><p>Превратите фото в видео или в серию и отправьте близким. Метка «Создано ИИ» сохранится.</p></li>
+      </ol>
+    </section>
+  </div></div>
+
+    <div class="dock" id="dock">
+      <form class="composer" id="composer" novalidate="">
+        <div class="modes" id="modes" role="radiogroup" aria-label="Режим генерации"><button type="button" class="mode" role="radio" aria-checked="true" data-act="mode" data-mode="photo" data-go="02"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"></path></svg><span>Фото</span></button><button type="button" class="mode" role="radio" aria-checked="false" data-act="mode" data-mode="video" data-go="05a"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg><span>Видео</span></button><button type="button" class="mode" role="radio" aria-checked="false" data-act="mode" data-mode="face" data-go="08"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9h.01"></path><path d="M15 9h.01"></path></svg><span>Замена лица</span></button><button type="button" class="mode" role="radio" aria-checked="false" data-act="mode" data-mode="series" data-go="12"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"></path><path d="m6.2 5.3 3.1 3.9"></path><path d="m12.4 3.4 3.1 4"></path><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path></svg><span>Мини-сериал</span></button></div>
+        <div class="extra" id="extra"></div>
+        <div class="field">
+          <label class="sr-only" for="prompt">Описание</label>
+          <textarea class="prompt" id="prompt" rows="1" enterkeyhint="send" autocomplete="off" aria-autocomplete="list" aria-controls="mention" placeholder="Опишите кадр. @ — вы или герой" data-go="02" style=""></textarea>
+          <div class="mention" id="mention" role="listbox" aria-label="Кого добавить в кадр" hidden=""></div>
+        </div>
+        <div class="cast" id="cast"></div>
+        <div class="bar">
+          <div class="tools">
+            <button type="button" class="tool" data-act="attach" aria-label="Прикрепить фото" title="Прикрепить фото" data-go="02c"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21.4 11.1-9.2 9.1a6 6 0 0 1-8.5-8.5l8.6-8.5a4 4 0 0 1 5.7 5.6l-8.6 8.6a2 2 0 0 1-2.8-2.8l8.5-8.5"></path></svg></button>
+            <button type="button" class="tool" data-act="at" aria-label="Добавить себя или персонажа" title="Добавить себя или персонажа (@)" data-go="02a"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"></path></svg></button>
+          </div>
+          <div class="params" id="params"><button type="button" class="pchip" data-act="param" data-k="model" aria-haspopup="menu" aria-expanded="false" aria-label="Модель: Авто" title="Модель"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg><span>Авто</span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></button><button type="button" class="pchip" data-act="param" data-k="ratio" aria-haspopup="menu" aria-expanded="false" aria-label="Формат: 4:5" title="Формат"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2v14a2 2 0 0 0 2 2h14"></path><path d="M18 22V8a2 2 0 0 0-2-2H2"></path></svg><span>4:5</span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></button><button type="button" class="pchip" data-act="param" data-k="count" aria-haspopup="menu" aria-expanded="false" aria-label="Вариантов: 4 варианта" title="Вариантов"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.8 2.2a2 2 0 0 0-1.6 0L2.6 6.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0l8.6-3.9a1 1 0 0 0 0-1.8z"></path><path d="m22 17.6-9.2 4.2a2 2 0 0 1-1.6 0L2 17.6"></path><path d="m22 12.6-9.2 4.2a2 2 0 0 1-1.6 0L2 12.6"></path></svg><span>4 варианта</span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></button><button type="button" class="pchip" data-act="param" data-k="style" aria-haspopup="menu" aria-expanded="false" aria-label="Стиль: Без стиля" title="Стиль"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="13.5" cy="6.5" r=".6"></circle><circle cx="17.5" cy="10.5" r=".6"></circle><circle cx="8.5" cy="7.5" r=".6"></circle><circle cx="6.5" cy="12.5" r=".6"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1a1.6 1.6 0 0 1 1.7-1.7h2c3 0 5.5-2.5 5.5-5.5C22 6 17.5 2 12 2z"></path></svg><span>Без стиля</span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></button></div>
+          <button type="button" class="params-btn" data-act="sheet-open" aria-haspopup="dialog" aria-controls="psheet" data-go="02d"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 4h-7"></path><path d="M10 4H3"></path><path d="M21 12h-9"></path><path d="M8 12H3"></path><path d="M21 20h-5"></path><path d="M12 20H3"></path><path d="M14 2v4"></path><path d="M8 10v4"></path><path d="M16 18v4"></path></svg><span id="paramsSum">4:5 ×4</span></button>
+          <button type="submit" class="send" id="send" aria-label="Создать, 12 кредитов"><span class="lbl">Создать</span><span class="sep" aria-hidden="true"></span><span class="cost"><b id="cost">12</b><svg class="i i-fill " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14a1 1 0 0 1-.8-1.6l9.9-10.2a.5.5 0 0 1 .9.5l-1.9 6A1 1 0 0 0 13 10h7a1 1 0 0 1 .8 1.6l-9.9 10.2a.5.5 0 0 1-.9-.5l1.9-6A1 1 0 0 0 11 14z"></path></svg><span class="sr-only">кредитов</span></span></button>
+        </div>
+      </form>
+      <p class="fine" id="fine">Не получилось или не прошло модерацию — кредиты вернутся автоматически.</p>
+    </div>
+  </main>
+</div>
+
+<div class="sheet-back" data-act="sheet-close"></div>
+<section class="psheet" id="psheet" role="dialog" aria-modal="true" aria-labelledby="psheetTitle" inert="">
+  <div class="psheet-head" id="psheetHead">
+    <span class="psheet-grip" aria-hidden="true"></span>
+    <h2 id="psheetTitle">Параметры</h2>
+    <button class="icon-btn" data-act="sheet-close" aria-label="Закрыть параметры"><svg class="i " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+  </div>
+  <div class="psheet-body" id="psheetBody"></div>
+  <div class="psheet-foot">
+    <p class="fine-s">Не получилось или не прошло модерацию — кредиты вернутся автоматически.</p>
+    <div class="row">
+      <button class="btn-line" data-act="sheet-close">Готово</button>
+      <button class="btn-primary" data-act="sheet-send">Создать<span class="cost"><b id="cost2">12</b><svg class="i i-fill " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14a1 1 0 0 1-.8-1.6l9.9-10.2a.5.5 0 0 1 .9.5l-1.9 6A1 1 0 0 0 13 10h7a1 1 0 0 1 .8 1.6l-9.9 10.2a.5.5 0 0 1-.9-.5l1.9-6A1 1 0 0 0 11 14z"></path></svg></span></button>
+    </div>
+  </div>
+</section>
+
+<dialog class="dlg" id="dlg" aria-labelledby="dlgTitle"><div class="dlg-in" id="dlgIn"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+
+
+
+<script>window.PROTO = "01b";</script>
+<script src="proto.js"></script>
+</body>
+</html>

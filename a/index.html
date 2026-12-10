@@ -481,7 +481,7 @@ dialog.dlg::backdrop{background:rgba(28,26,23,.45)}
 .pack .price{font-weight:600;color:var(--ink)}
 
 /* toast */
-.toast{position:fixed;left:50%;top:72px;z-index:90;transform:translate(-50%,-12px);max-width:min(440px,calc(100vw - 24px));padding:11px 16px;border-radius:12px;background:var(--ink);color:#F4F1EA;font-size:14px;line-height:1.4;box-shadow:0 14px 30px -16px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s var(--ease)}
+.toast{position:fixed;left:50%;top:72px;z-index:90;transform:translate(-50%,-12px);width:max-content;max-width:min(440px,calc(100vw - 24px));padding:11px 16px;border-radius:12px;background:var(--ink);color:#F4F1EA;font-size:14px;line-height:1.4;box-shadow:0 14px 30px -16px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s var(--ease)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- hover (mouse only) ---------- */
@@ -591,6 +591,7 @@ dialog.dlg::backdrop{background:rgba(28,26,23,.45)}
   .slot .slot-ico{width:36px;height:36px}
   .slot-cap{margin-bottom:2px}
   .extra{padding-top:8px}
+  .composer.mini :is(.extra,.cast){display:none}
   .rules{margin-top:6px;padding:8px 10px}
   .prompt{padding:10px 6px 6px;min-height:46px;max-height:140px}
   .params{display:none}
@@ -1093,6 +1094,7 @@ function renderTop() {
 function render(scrollEnd = true) {
   renderTop(); renderSidebar();
   $('#dock').hidden = S.view === 'library';
+  composer.classList.toggle('mini', S.view === 'thread');
   if (S.view === 'thread') renderThread(scrollEnd);
   else if (S.view === 'new') renderNew();
   else renderLibrary();
@@ -1461,6 +1463,7 @@ function renderComposer() {
   renderCast();
 }
 function setMode(mode, { focus = false } = {}) {
+  composer.classList.remove('mini');
   S.mode = mode; renderComposer(); closeMention();
   if (focus) ta.focus({ preventScroll:true });
 }
@@ -1652,6 +1655,7 @@ function charge(cost) {
   S.balance -= cost; updateBalance(); return true;
 }
 function pushTurns(tid, turns) {
+  composer.classList.add('mini');
   const th = THREADS[tid];
   turns.forEach(t => th.turns.push(mk(t, tid)));
   if (S.view === 'thread' && S.thread === tid) {
@@ -1688,6 +1692,7 @@ function submit() {
   if (created) { S.view = 'thread'; S.thread = tid; THREADS[tid].turns = []; render(); }
   pushTurns(tid, [u, a]);
 }
+for (const ev of ['pointerdown', 'focusin']) composer.addEventListener(ev, () => composer.classList.remove('mini'));
 composer.addEventListener('submit', e => { e.preventDefault(); submit(); });
 
 /* ================= episode player ================= */

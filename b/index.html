@@ -168,7 +168,7 @@ body[data-mode=series] [data-for]:not([data-for~=series]){display:none!important
 .seg input:checked + span{color:var(--text);border-color:var(--accent-line);background:var(--accent-soft)}
 .seg input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
 .arg{display:inline-block;border:1.5px solid currentColor;border-radius:2px}
-.sel{appearance:none;-webkit-appearance:none;width:100%;max-width:240px;height:34px;padding:0 32px 0 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A79E90' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center/15px;font-size:13.5px;cursor:pointer}
+select.sel{appearance:none;-webkit-appearance:none;width:100%;max-width:240px;height:34px;padding:0 32px 0 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A79E90' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center/15px;font-size:13.5px;cursor:pointer}
 .switch{display:inline-flex;align-items:center;gap:10px;font-size:13px;cursor:pointer}
 .switch input{appearance:none;-webkit-appearance:none;position:relative;width:38px;height:22px;margin:0;border-radius:999px;background:var(--line-2);cursor:pointer;transition:background .18s;flex:none}
 .switch input::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--text);transition:transform .18s var(--ease)}
@@ -237,7 +237,7 @@ body[data-mode=series] [data-for]:not([data-for~=series]){display:none!important
 .fm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .9s var(--ease),opacity .6s var(--ease)}
 .fm img.sc{opacity:0}
 .fm img.sc.on{opacity:1}
-.sketch{filter:grayscale(1) contrast(1.25) brightness(.62)}
+.fm .sketch{filter:grayscale(1) contrast(1.25) brightness(.62)}
 .c{position:absolute;width:18px;height:18px;border:2px solid var(--accent);pointer-events:none;z-index:3}
 .c-tl{left:-7px;top:-7px;border-right:0;border-bottom:0}
 .c-tr{right:-7px;top:-7px;border-left:0;border-bottom:0}
@@ -518,7 +518,9 @@ dialog li.y .ic{color:var(--accent)}
   .blk{margin-top:22px}
   .slot{min-height:92px}
   .pf-back,.pf-in{font-size:16px}
-  .sel{font-size:16px;height:44px;max-width:none}
+  .idea .pf-back,.idea .pf-in{white-space:pre-wrap;overflow-y:auto}
+  .idea .pf-in{height:auto;min-height:72px;field-sizing:content}
+  select.sel{font-size:16px;height:44px;max-width:none}
   .lnk{min-height:44px}
   .psum{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;margin-top:14px;padding:8px 12px;border:1px solid var(--line-2);border-radius:8px;text-align:left}
   .psum .ic{color:var(--muted)}
@@ -530,6 +532,7 @@ dialog li.y .ic{color:var(--accent)}
   .seg span{height:44px;padding:0 14px;font-size:14px}
   .switch{min-height:44px;font-size:14px}
   .pre-use{height:44px}
+  .pre-t{bottom:60px}
   .face-b{padding:12px 4px}
   .char{min-height:60px}
   .panel-foot{position:fixed;z-index:25;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));padding:10px 16px;border-top:1px solid var(--line);background:var(--bg)}
@@ -540,6 +543,7 @@ dialog li.y .ic{color:var(--accent)}
   .stage{padding:12px 16px 14px}
   .vf{height:min(60svh,520px)}
   .vf-r{font-size:11.5px;gap:8px}
+  .guide{display:none}
   .acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
   .act{flex-direction:column;justify-content:center;height:auto;min-height:60px;padding:8px 4px;gap:5px;font-size:12px;line-height:1.15;text-align:center}
   .act .ic{width:19px;height:19px}
@@ -751,7 +755,7 @@ dialog li.y .ic{color:var(--accent)}
         <div class="idea pf" id="ideaBox">
           <div class="pf-wrap">
             <div class="pf-back" aria-hidden="true"></div>
-            <input class="pf-in" id="idea" type="text" autocomplete="off" enterkeyhint="done" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="Например: @лёша спасает кота с крыши">
+            <textarea class="pf-in" id="idea" rows="2" autocomplete="off" enterkeyhint="done" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="Например: @лёша спасает кота с крыши"></textarea>
           </div>
         </div>
         <div class="row-tools">
@@ -1481,7 +1485,7 @@ function renderStoryboard() {
       ${s.editing ? `<textarea class="clip-ed" aria-label="Текст сцены ${i + 1}">${esc(s.text)}</textarea>` : `<p class="clip-txt">${markMentions(s.text)}</p>`}
       <div class="clip-tools">
         ${s.editing ? `<button type="button" class="mini hot" data-a="save">${ic('check')}Готово</button>` : `<button type="button" class="mini" data-a="edit"${series.building || busy ? ' disabled' : ''}>${ic('pen')}Править</button>`}
-        ${reshoot && !s.editing ? `<button type="button" class="mini${s.state === 'sketch' ? ' hot' : ''}" data-a="reshoot"${series.building || busy ? ' disabled' : ''} aria-label="Переснять только эту сцену, ${price} кредитов">${ic('refresh')}Переснять только эту сцену · ${price} ${BOLT}</button>` : ''}
+        ${reshoot && !s.editing ? `<button type="button" class="mini${s.state === 'sketch' ? ' hot' : ''}" data-a="reshoot"${series.building || busy ? ' disabled' : ''} aria-label="Переснять только эту сцену, ${price} кредитов">${ic('refresh')}<span>Переснять только эту сцену · ${price}&nbsp;${BOLT}</span></button>` : ''}
         ${!s.editing ? `<button type="button" class="mini icon" data-a="del" aria-label="Убрать сцену ${i + 1}"${n <= 3 || series.building || busy ? ' disabled' : ''}>${ic('trash')}</button>` : ''}
       </div></div>`;
   }).join('');
@@ -1758,7 +1762,7 @@ document.addEventListener('click', e => {
   toast(on ? 'Пришлём уведомление, когда будет готово. Страницу можно закрыть.' : 'Уведомление отменено');
 });
 function fitBox(ratio) {
-  const mob = MOBILE.matches, px = mob ? 14 : 44, py = mob ? 30 : 34;
+  const mob = MOBILE.matches, px = mob ? 14 : 44, py = mob ? 36 : 34;
   const W = vf.clientWidth - px * 2, H = vf.clientHeight - py * 2;
   if (W <= 0 || H <= 0) return null;
   const [a, b] = RATIO[ratio] || [4, 5]; let w = W, h = W * b / a; if (h > H) { h = H; w = H * a / b; }
@@ -2111,6 +2115,8 @@ $$('input[name=qual]').forEach(r => r.addEventListener('change', () => {
 }));
 promptEl.addEventListener('input', () => { autoGrow(); state.prompts[state.mode] = promptEl.value; $('#pCount').textContent = `${promptEl.value.length} / 800`; });
 ideaEl.addEventListener('input', () => { series.idea = ideaEl.value; renderChars(); if (state.mode === 'series' && !isSeriesItem(curItem())) renderInspector(); });
+ideaEl.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
+ideaEl.addEventListener('blur', () => { ideaEl.scrollLeft = 0; });
 $('#atBtn').onclick = () => promptM.trigger();
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && $('#panel').contains(document.activeElement) && !document.activeElement.classList.contains('clip-ed')) { e.preventDefault(); create(); }

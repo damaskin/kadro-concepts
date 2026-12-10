@@ -46,6 +46,9 @@
   .open { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; transition: background-color .2s ease; }
   .open:hover { background: var(--accent); }
   .open svg { width: 18px; height: 18px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .open.line { background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .open.line:hover { background: var(--ink); color: var(--bg); }
 
   .previews { display: flex; gap: 18px; align-items: flex-end; }
   .frame { position: relative; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); background: #e9e4d8; box-shadow: 0 20px 40px -24px rgba(23, 21, 15, .35); }
@@ -104,7 +107,10 @@
           <li>История и проекты — в боковой панели</li>
           <li>Мини-сериал собирается прямо в диалоге</li>
         </ul>
-        <a class="open" href="a/">Открыть вариант A <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        <div class="acts">
+          <a class="open" href="a/">Открыть вариант A <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+          <a class="open line" href="a/cjm/">CJM: все экраны на телефоне</a>
+        </div>
       </div>
       <div class="previews">
         <div class="frame desk"><iframe src="a/" title="Вариант A на компьютере" loading="lazy" tabindex="-1"></iframe><a class="cover" href="a/" aria-label="Открыть вариант A" tabindex="-1"></a><span class="tag">Компьютер</span></div>
@@ -122,7 +128,10 @@
           <li>Сетка готовых сцен «80+» прямо в форме</li>
           <li>Монтажный таймлайн для мини-сериалов</li>
         </ul>
-        <a class="open" href="b/">Открыть вариант B <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        <div class="acts">
+          <a class="open" href="b/">Открыть вариант B <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+          <a class="open line" href="b/cjm/">CJM: все экраны на телефоне</a>
+        </div>
       </div>
       <div class="previews">
         <div class="frame desk"><iframe src="b/" title="Вариант B на компьютере" loading="lazy" tabindex="-1"></iframe><a class="cover" href="b/" aria-label="Открыть вариант B" tabindex="-1"></a><span class="tag">Компьютер</span></div>
@@ -140,7 +149,10 @@
           <li>На телефоне — вертикальная лента, как в соцсетях</li>
           <li>Сериалы выглядят как стриминговая витрина</li>
         </ul>
-        <a class="open" href="c/">Открыть вариант C <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        <div class="acts">
+          <a class="open" href="c/">Открыть вариант C <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+          <a class="open line" href="c/cjm/">CJM: все экраны на телефоне</a>
+        </div>
       </div>
       <div class="previews">
         <div class="frame desk"><iframe src="c/" title="Вариант C на компьютере" loading="lazy" tabindex="-1"></iframe><a class="cover" href="c/" aria-label="Открыть вариант C" tabindex="-1"></a><span class="tag">Компьютер</span></div>

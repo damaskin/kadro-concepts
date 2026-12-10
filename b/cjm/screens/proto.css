@@ -1,0 +1,12 @@
+/* Служебное оформление живых экранов CJM: поверх стилей самого концепта. */
+[data-go], [data-toast] { cursor: pointer; }
+.proto-framed, .proto-framed * { scrollbar-width: none; }
+.proto-framed ::-webkit-scrollbar, .proto-framed::-webkit-scrollbar { display: none; }
+.proto-hint [data-go], .proto-hint [data-toast] { outline: 2px solid rgba(0, 91, 255, .65) !important; outline-offset: 2px; }
+/* Открытое окно в снимке — обычный блок: настоящий showModal сразу на полусотне экранов перетягивал бы фокус. */
+:where(dialog[data-modal]) { position: fixed; inset: 0; margin: auto; max-width: calc(100% - 38px); max-height: calc(100% - 38px); overflow: auto; }
+dialog[data-modal] { position: fixed; z-index: 9000; }
+.proto-backdrop { position: fixed; inset: 0; z-index: 8999; }
+.proto-toast { position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 16px); z-index: 9999; width: max-content; max-width: calc(100vw - 32px); padding: 12px 16px; border-radius: 14px;
+  background: rgba(20, 22, 28, .95); color: #fff; font: 500 14px/1.4 system-ui, sans-serif; text-align: center; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; }
+.proto-toast.on { opacity: 1; transform: translate(-50%, 0); }
