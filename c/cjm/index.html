@@ -369,7 +369,7 @@ function showScreen(key) {
   $('vprev').disabled = i === 0;
   $('vnext').disabled = i === order.length - 1;
   $('vback').hidden = !vtrail.length;
-  stage.innerHTML = `<div class="slot">${device(key)}</div>`;
+  stage.innerHTML = `<div class="slot">${device(key).replace('loading="lazy"', 'fetchpriority="high"')}</div>`;
   fitStage();
   live(stage.querySelector('.device'), key);
   // Соседний снимок заранее: листается без белой вспышки.
