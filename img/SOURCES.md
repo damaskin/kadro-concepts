@@ -2,6 +2,8 @@
 
 Все файлы — с Wikimedia Commons, CC0 или общественное достояние; обрезаны до 3:4.
 
+В папках `280/` и `600/` те же снимки, уменьшенные до этой ширины: их берёт вариант F на телефоне. Поменяли исходник — обновите обе копии.
+
 | Файл | Источник | Лицензия |
 |---|---|---|
 | `bal` | [(Albi) Bal au Moulin Rouge place Blanche 1889 - Jules Chéret.jpg](https://commons.wikimedia.org/wiki/File%3A%28Albi%29_Bal_au_Moulin_Rouge_place_Blanche_1889_-_Jules_Ch%C3%A9ret.jpg) | Public domain |
